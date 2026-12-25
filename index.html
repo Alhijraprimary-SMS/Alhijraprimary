@@ -1,307 +1,132 @@
-<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALHIJRA PRIMARY SCHOOL</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#eaf1fb;color:#17233b}
-.hidden{display:none!important}button{cursor:pointer;font-family:Arial}
-.logoImg{width:120px;height:95px;margin:0 auto 8px;border-radius:14px;background:#fff;
-background-image:url('Screenshot_20261226-004202.png');
-background-size:340%;background-position:50% 21%;background-repeat:no-repeat}
-.side .logoImg{width:62px;height:52px}
-.login{max-width:420px;margin:6vh auto;background:#fff;padding:28px;border-radius:20px;
-box-shadow:0 10px 35px #0003;text-align:center}
-.login h2{color:#063b8f;margin:4px 0}.login p{color:#667;margin:4px 0}
-label{display:block;font-weight:bold;font-size:13px;margin:13px 0 6px;text-align:left}
-input,select{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:10px;background:#fff}
-.btn{border:0;border-radius:10px;padding:12px 16px;background:#0b5ed7;color:#fff;font-weight:bold;margin-top:14px}
-.forgot{border:0;background:none;color:#0b5ed7;font-weight:bold;margin-top:14px}
-.msg{padding:11px;background:#e8f5ee;border-radius:10px;margin-top:12px;text-align:left}
-.error{background:#ffecec;color:#922}
-.layout{display:flex;min-height:100vh}
-.side{width:210px;background:linear-gradient(#041f52,#073b8f);color:#fff;padding:18px 12px;
-position:sticky;top:0;height:100vh;overflow:auto}
-.logo{text-align:center;font-weight:bold;line-height:1.3}.logo small{font-weight:normal;opacity:.85}
-.menu{margin-top:20px}.menu button{display:block;width:100%;text-align:left;border:0;
-background:transparent;color:#fff;padding:11px;border-radius:10px;font-size:14px;margin:2px 0}
-.menu button.active{background:#0b6cff}.logout{background:#e53935!important;margin-top:18px!important;font-weight:bold}
-.wrap2{flex:1;min-width:0}
-.header{background:linear-gradient(90deg,#063b8f,#0b6cff);color:#fff;padding:14px 20px;
-display:flex;justify-content:space-between;align-items:center;gap:10px}
-.header h1{font-size:21px;margin:0}.header small{font-style:italic;opacity:.9}
-.admin{text-align:right;font-size:13px}.admin b{display:block;font-size:15px}
-.main{padding:16px}
-.banner{background:linear-gradient(90deg,#fff 55%,#bcd9ff);border-radius:18px;padding:22px;box-shadow:0 4px 16px #0001}
-.banner h2{margin:0;color:#063b8f;font-size:27px}.banner p{color:#556}
-.ok{display:inline-block;background:#0b6cff;color:#fff;padding:7px 13px;border-radius:20px;font-weight:bold;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
-.card{border-radius:16px;padding:18px;color:#fff;box-shadow:0 5px 16px #0002}
-.card .ic{font-size:30px}.card b{font-size:31px;display:block}.card span{font-size:13px}
-.blue{background:linear-gradient(135deg,#0b6cff,#063b8f)}.green{background:linear-gradient(135deg,#20b653,#07823a)}
-.purple{background:linear-gradient(135deg,#7b2ff7,#4b12a8)}.orange{background:linear-gradient(135deg,#ffb300,#f57c00)}
-.cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
-.panel{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px #0001;margin-bottom:14px}
-.panel h3{margin-top:0;color:#063b8f}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.quick button{border:0;border-radius:13px;padding:15px 6px;color:#fff;font-weight:bold;font-size:13px}
-.act{padding:10px 0;border-bottom:1px solid #e6edf7;font-size:14px}.act small{color:#778;display:block}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e3e9f2}
-.scroll{overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.pill{background:#ffffff33;padding:5px 10px;border-radius:20px;font-size:12px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef5f0;color:#222}
+.logoImg{width:120px;height:95px;margin:0 auto 10px;border-radius:12px;background-image:url('Screenshot_20261226-004202.png');background-size:170%;background-position:50% 50%;background-repeat:no-repeat;background-color:#fff}
+.login{max-width:420px;margin:6vh auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.12);text-align:center}
+.login h1{font-size:22px;color:#0a7a42;margin:5px 0}
+.login p{color:#666;margin:5px 0 18px}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.btn{width:100%;padding:13px;border:0;border-radius:9px;background:#0a7a42;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.forgot{color:#0a7a42;cursor:pointer;margin-top:15px;display:inline-block}
+#err{color:red;min-height:20px}
+#app{display:none}
+.side{position:fixed;left:0;top:0;width:240px;height:100%;background:#075e33;color:#fff;padding:18px 12px;overflow:auto;z-index:99;transition:left .3s}
+.side .logoImg{width:95px;height:75px}
+.side h2{font-size:17px;text-align:center;margin:5px 0 18px}
+.nav{display:block;width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:13px 12px;font-size:16px;border-radius:9px;cursor:pointer}
+.nav:hover,.nav.active{background:#0a7a42}
+.main{margin-left:240px;padding:25px}
+.top{background:#fff;border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top h1{margin:0;color:#075e33;font-size:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card b{font-size:30px;color:#0a7a42;display:block}
+.card span{color:#666}
+.page{display:none;background:#fff;border-radius:14px;padding:25px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+#menuBtn{display:none;position:fixed;top:12px;left:12px;z-index:100;background:#0a7a42;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:22px;cursor:pointer}
 @media(max-width:800px){
-.side{width:72px;padding:14px 7px}.logo{font-size:0}.side .logoImg{width:56px;height:48px}
-.menu button{font-size:0;text-align:center;padding:12px 2px}.menu button::first-letter{font-size:20px}
-.header h1{font-size:16px}.header small{font-size:11px}.admin{font-size:11px}
-.main{padding:10px}.cards{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}
-.banner h2{font-size:22px}}
-</style></head><body>
+.side{left:-260px}
+.side.open{left:0;box-shadow:2px 0 15px rgba(0,0,0,.3)}
+.main{margin-left:0;padding:65px 15px 15px}
+#menuBtn{display:block}
+}
+</style>
+</head>
+<body>
 
-<section id="loginView" class="login">
+<div class="login" id="loginBox">
 <div class="logoImg"></div>
-<h2>ALHIJRA PRIMARY SCHOOL</h2><p>Knowledge Today, Better Tomorrow</p>
-<label>Email</label><input id="email" type="email">
-<label>Nenosiri</label><input id="password" type="password">
-<button id="loginBtn" class="btn" style="width:100%">INGIA</button><br>
-<button id="forgotBtn" class="forgot">Umesahau nenosiri?</button>
-<div id="loginMsg" class="msg hidden"></div></section>
+<h1>ALHIJRA PRIMARY SCHOOL</h1>
+<p>Mfumo wa Usimamizi wa Shule</p>
+<input id="user" placeholder="Jina la mtumiaji">
+<input id="pass" type="password" placeholder="Nenosiri">
+<div id="err"></div>
+<button class="btn" onclick="login()">INGIA</button>
+<br>
+<span class="forgot" onclick="forgot()">Umesahau nenosiri?</span>
+</div>
 
-<section id="appView" class="layout hidden">
-<aside class="side">
-<div class="logo"><div class="logoImg"></div>ALHIJRA<br>PRIMARY SCHOOL<br>
-<small>Knowledge Today,<br>Better Tomorrow</small></div>
-<nav class="menu" id="menu">
-<button data-p="home" class="active">🏠 Dashboard</button>
-<button data-p="students">👨‍🎓 Student Registration</button>
-<button data-p="teachers">👥 Staff Management</button>
-<button data-p="teachers">👩‍🏫 Teacher Management</button>
-<button data-p="classes">🏫 Class Management</button>
-<button data-p="att">✅ Attendance</button>
-<button data-p="soon">📝 Exams</button>
-<button data-p="soon">📊 Results</button>
-<button data-p="soon">📷 QR Code</button>
-<button data-p="soon">📦 Classroom Assets</button>
-<button data-p="soon">✉️ Permissions</button>
-<button data-p="soon">📈 Reports</button>
-<button data-p="admin" id="adminMenu" class="hidden">⚙️ Settings</button>
-<button id="out" class="logout">⏻ Logout</button>
-</nav></aside>
+<div id="app">
+<button id="menuBtn" onclick="toggleMenu()">☰</button>
 
-<div class="wrap2">
-<header class="header"><div><h1>ALHIJRA PRIMARY SCHOOL</h1>
-<small>Knowledge Today, Better Tomorrow</small></div>
-<div class="admin"><b id="who">Admin</b><span id="roleLabel" class="pill"></span>
-<div id="today"></div></div></header>
+<div class="side" id="side">
+<div class="logoImg"></div>
+<h2>ALHIJRA PRIMARY SCHOOL</h2>
+<button class="nav active" onclick="showPage('dashboard',this)">🏠 <span>Dashboard</span></button>
+<button class="nav" onclick="showPage('students',this)">🎓 <span>Student Registration</span></button>
+<button class="nav" onclick="showPage('staff',this)">👥 <span>Staff Management</span></button>
+<button class="nav" onclick="showPage('attendance',this)">📋 <span>Attendance</span></button>
+<button class="nav" onclick="showPage('exams',this)">📝 <span>Exams &amp; Results</span></button>
+<button class="nav" onclick="showPage('fees',this)">💰 <span>Fees &amp; Payments</span></button>
+<button class="nav" onclick="showPage('reports',this)">📊 <span>Reports</span></button>
+<button class="nav" onclick="showPage('settings',this)">⚙️ <span>Settings</span></button>
+<button class="nav" onclick="logout()">🚪 <span>Logout</span></button>
+</div>
 
-<main class="main">
-<section id="home">
-<div class="banner"><h2 id="welcome">Welcome Back!</h2>
-<p>Here is your school overview dashboard.</p>
-<span class="ok">✓ System Running Smoothly</span></div>
+<div class="main">
+<div class="top"><h1 id="pageTitle">Dashboard</h1></div>
+
+<div id="dashboard">
 <div class="cards">
-<div class="card blue"><span class="ic">👨‍🎓👩‍🎓</span><b id="cStudents">0</b><span>Total Students</span></div>
-<div class="card green"><span class="ic">👩‍🏫</span><b id="cTeachers">0</b><span>Total Teachers</span></div>
-<div class="card purple"><span class="ic">💼</span><b id="cClasses">0</b><span>Total Classes</span></div>
-<div class="card orange"><span class="ic">📅</span><b id="cAtt">0</b><span>Attendance Today</span></div>
+<div class="card"><b>0</b><span>Wanafunzi</span></div>
+<div class="card"><b>0</b><span>Walimu</span></div>
+<div class="card"><b>0</b><span>Mahudhurio Leo</span></div>
+<div class="card"><b>0</b><span>Ada Zilizolipwa</span></div>
 </div>
-<div class="cols">
-<div class="panel"><h3>📊 Attendance Overview</h3>
-<svg viewBox="0 0 320 170" width="100%">
-<line x1="35" y1="15" x2="35" y2="140" stroke="#ccd"/><line x1="35" y1="140" x2="310" y2="140" stroke="#ccd"/>
-<polyline fill="none" stroke="#0b6cff" stroke-width="3" points="45,70 105,45 165,60 225,35 295,50"/>
-<polyline fill="none" stroke="#20b653" stroke-width="3" points="45,90 105,75 165,85 225,60 295,70"/>
-<polyline fill="none" stroke="#7b2ff7" stroke-width="3" points="45,105 105,95 165,110 225,85 295,95"/>
-<text x="40" y="160" font-size="12">Mon</text><text x="100" y="160" font-size="12">Tue</text>
-<text x="160" y="160" font-size="12">Wed</text><text x="220" y="160" font-size="12">Thu</text>
-<text x="285" y="160" font-size="12">Fri</text></svg>
-<small>🔵 Students &nbsp; 🟢 Teachers &nbsp; 🟣 Staff</small></div>
-<div class="panel"><h3>⚡ Quick Actions</h3><div class="quick">
-<button class="blue" onclick="go('students')">👨‍🎓<br>Register Student</button>
-<button class="green" onclick="go('teachers')">👩‍🏫<br>Add Teacher</button>
-<button class="purple" onclick="go('classes')">🏫<br>Classes</button>
-<button class="blue" onclick="go('att')">✅<br>Record Attendance</button>
-<button class="green" onclick="go('soon')">📝<br>Add Exam</button>
-<button class="purple" onclick="go('soon')">📊<br>View Results</button>
-</div></div>
-<div class="panel"><h3>🕐 Recent Activity</h3><div id="recent">
-<div class="act">✅ Mfumo umefunguka<small>Leo</small></div></div></div>
 </div>
-<div class="cols">
-<div class="panel"><h3>📷 QR Code Access</h3><p>QR inaongezwa hatua inayofuata.</p></div>
-<div class="panel"><h3>ℹ️ School Information</h3>
-<p>🏫 ALHIJRA PRIMARY SCHOOL<br>📍 Dar es Salaam, Tanzania</p></div>
-<div class="panel blue" style="color:#fff"><h3 style="color:#fff">🏆 Together for Quality Education</h3></div>
+
+<div class="page" id="students"><h2>Student Registration</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="staff"><h2>Staff Management</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="attendance"><h2>Attendance</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="exams"><h2>Exams &amp; Results</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="fees"><h2>Fees &amp; Payments</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="reports"><h2>Reports</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="settings"><h2>Settings</h2><p>Sehemu hii inakuja.</p></div>
+
 </div>
-</section>
+</div>
 
-<section id="students" class="panel hidden"><h3>👨‍🎓 Student Registration</h3>
-<div class="grid">
-<div><label>Jina kamili *</label><input id="sName"></div>
-<div><label>Namba ya usajili</label><input id="sAdm"></div>
-<div><label>Jinsia</label><select id="sGender"><option value="">Chagua</option><option>Mvulana</option><option>Msichana</option></select></div>
-<div><label>Darasa</label><select id="sClass"></select></div>
-<div><label>Mzazi/Mlezi</label><input id="sParent"></div>
-<div><label>Simu ya mzazi</label><input id="sPhone"></div></div>
-<button id="addStudent" class="btn">HIFADHI MWANAFUNZI</button>
-<div id="studentMsg" class="msg hidden"></div>
-<div class="scroll"><table><thead><tr><th>Jina</th><th>Usajili</th><th>Jinsia</th><th>Darasa</th><th>Mzazi</th><th>Simu</th></tr></thead>
-<tbody id="studentRows"></tbody></table></div></section>
-
-<section id="teachers" class="panel hidden"><h3>👩‍🏫 Teachers & Staff</h3>
-<div class="scroll"><table><thead><tr><th>Jina</th><th>Simu</th><th>Somo</th><th>Hali</th></tr></thead>
-<tbody id="teacherRows"></tbody></table></div></section>
-
-<section id="classes" class="panel hidden"><h3>🏫 Class Management</h3>
-<div class="scroll"><table><thead><tr><th>Darasa</th><th>Mwalimu wa darasa</th><th>Wanafunzi</th></tr></thead>
-<tbody id="classRows"></tbody></table></div></section>
-
-<section id="att" class="panel hidden"><h3>✅ Attendance</h3>
-<label>Aina</label><select id="attType">
-<option value="regular_in">Kuingia kazini</option><option value="regular_out">Kutoka kazini</option>
-<option value="remedial_am">Remedial asubuhi</option><option value="remedial_pm">Remedial jioni</option>
-<option value="madrasa">Madrasa</option><option value="saturday">Saturday Program</option>
-<option value="prep">Prep</option></select>
-<button id="saveAtt" class="btn">HIFADHI MAHUDHURIO SASA</button>
-<div id="attMsg" class="msg hidden"></div>
-<div class="scroll"><table><thead><tr><th>Tarehe/muda</th><th>Aina</th><th>Hali</th></tr></thead>
-<tbody id="attRows"></tbody></table></div></section>
-
-<section id="soon" class="panel hidden"><h3>Sehemu hii inakuja</h3>
-<p>Tunaiongeza baada ya Dashboard hii kukubali.</p></section>
-
-<section id="admin" class="panel hidden"><h3>⚙️ Settings: Majukumu</h3>
-<label>User UID (UUID)</label><input id="roleUid">
-<label>Jukumu</label><select id="newRole"><option value="teacher">Mwalimu</option>
-<option value="academic">Mtaaluma</option><option value="admin">Mkuu wa shule</option></select>
-<button id="addRole" class="btn">ONGEZA JUKUMU</button>
-<div id="roleMsg" class="msg hidden"></div></section>
-</main></div></section>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var db=window.supabase.createClient("https://bgfjosqaasyafnqddcsx.supabase.co",
-"sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d");
-var user=null,role=null,students=[],classes=[];
-function el(id){return document.getElementById(id)}
-function esc(v){return String(v==null?"—":v).replace(/[&<>"']/g,function(c){
-return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function msg(id,t,bad){var e=el(id);e.textContent=t;e.className="msg"+(bad?" error":"")}
-function roleName(r){return{admin:"Administrator",academic:"Mtaaluma",teacher:"Mwalimu"}[r]||r}
-function go(p){["home","students","teachers","classes","att","soon","admin"].forEach(function(x){
-el(x).classList.toggle("hidden",x!==p)});
-document.querySelectorAll("#menu button[data-p]").forEach(function(b){
-b.classList.toggle("active",b.dataset.p===p)});window.scrollTo(0,0)}
-document.querySelectorAll("#menu button[data-p]").forEach(function(b){
-b.onclick=function(){go(b.dataset.p)}});
-el("today").textContent=new Date().toLocaleDateString("en-GB",
-{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-
-el("forgotBtn").onclick=async function(){
-var email=el("email").value.trim();
-if(!email){msg("loginMsg","Andika email yako kwanza, kisha bonyeza Umesahau nenosiri.",true);return}
-var r=await db.auth.resetPasswordForEmail(email,{
-redirectTo:"https://zadymbowe85-collab.github.io/Alhijraprimary/"});
-if(r.error){msg("loginMsg",r.error.message,true);return}
-msg("loginMsg","Link ya kubadili nenosiri imetumwa kwenye email yako.");
-};
-db.auth.onAuthStateChange(async function(event){
-if(event==="PASSWORD_RECOVERY"){
-var p=prompt("Weka nenosiri jipya (angalau herufi 6):");
-if(p){var r=await db.auth.updateUser({password:p});
-alert(r.error?r.error.message:"Nenosiri limebadilishwa. Ingia kwa nenosiri jipya.");}
-}});
-
-async function enter(){
-var a=await db.auth.getUser();if(a.error||!a.data.user)throw new Error("Hujaingia.");
-user=a.data.user;
-var r=await db.from("user_roles").select("role").eq("user_id",user.id).limit(1);
-if(r.error)throw r.error;if(!r.data.length)throw new Error("Akaunti haina jukumu.");
-role=r.data[0].role;
-var p=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
-var name=(p.data&&p.data.full_name)||user.email;
-el("who").textContent=name;el("welcome").textContent="Welcome Back, "+name.split(" ")[0]+"!";
-el("roleLabel").textContent=roleName(role);
-if(role==="admin")el("adminMenu").classList.remove("hidden");
-el("loginView").classList.add("hidden");el("appView").classList.remove("hidden");
-await loadAll();
+function login(){
+let u=document.getElementById('user').value.trim();
+let p=document.getElementById('pass').value.trim();
+if(u==='admin'&&p==='admin123'){
+document.getElementById('loginBox').style.display='none';
+document.getElementById('app').style.display='block';
+}else{
+document.getElementById('err').textContent='Jina au nenosiri si sahihi.';
 }
-el("loginBtn").onclick=async function(){
-var r=await db.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});
-if(r.error){msg("loginMsg",r.error.message,true);return}
-try{await enter()}catch(e){msg("loginMsg",e.message,true);await db.auth.signOut()}};
-el("out").onclick=async function(){await db.auth.signOut();location.reload()};
-
-async function count(t,f){var q=db.from(t).select("*",{count:"exact",head:true});
-if(f)q=f(q);var r=await q;return r.count||0}
-async function loadAll(){
-el("cStudents").textContent=await count("students");
-el("cTeachers").textContent=await count("profiles");
-el("cClasses").textContent=await count("classes");
-var d=new Date();d.setHours(0,0,0,0);
-el("cAtt").textContent=await count("attendance",function(q){
-return q.gte("occurred_at",d.toISOString())});
-await loadStudents();await loadTeachers();await loadAtt();
 }
-async function loadClasses(){
-var r=await db.from("classes").select("*").order("id");classes=r.data||[];
-el("sClass").innerHTML=classes.map(function(c){
-return"<option>"+esc(c.class_name)+"</option>"}).join("");
-el("classRows").innerHTML=classes.map(function(c){
-var n=students.filter(function(s){return s.class_name===c.class_name}).length;
-return"<tr><td>"+esc(c.class_name)+"</td><td>"+esc(c.teacher_name)+"</td><td>"+n+"</td></tr>"}).join("");
+function forgot(){
+alert('Wasiliana na msimamizi wa mfumo ili kupewa nenosiri jipya.');
 }
-async function loadStudents(){
-var r=await db.from("students").select("*").order("created_at",{ascending:false});
-students=r.data||[];
-el("studentRows").innerHTML=students.map(function(s){
-return"<tr><td>"+esc(s.full_name)+"</td><td>"+esc(s.admission_number)+"</td><td>"+
-esc(s.gender)+"</td><td>"+esc(s.class_name)+"</td><td>"+esc(s.parent_name)+
-"</td><td>"+esc(s.parent_phone)+"</td></tr>"}).join("")
-||"<tr><td colspan='6'>Bado hakuna wanafunzi.</td></tr>";
-el("recent").innerHTML=students.slice(0,4).map(function(s){
-return"<div class='act'>👨‍🎓 New student registered<small>"+
-esc(s.full_name)+" • "+esc(s.class_name)+"</small></div>"}).join("")
-||"<div class='act'>✅ Mfumo umefunguka<small>Leo</small></div>";
-await loadClasses();
+function toggleMenu(){
+document.getElementById('side').classList.toggle('open');
 }
-el("addStudent").onclick=async function(){
-if(!el("sName").value.trim()){msg("studentMsg","Weka jina la mwanafunzi.",true);return}
-var r=await db.from("students").insert({
-full_name:el("sName").value.trim(),admission_number:el("sAdm").value.trim()||null,
-gender:el("sGender").value||null,class_name:el("sClass").value,
-parent_name:el("sParent").value.trim()||null,parent_phone:el("sPhone").value.trim()||null});
-if(r.error){msg("studentMsg","Imeshindikana: "+r.error.message,true);return}
-["sName","sAdm","sParent","sPhone"].forEach(function(id){el(id).value=""});
-msg("studentMsg","Mwanafunzi amehifadhiwa.");loadAll();
-};
-async function loadTeachers(){
-var r=await db.from("profiles").select("*").order("full_name");
-el("teacherRows").innerHTML=(r.data||[]).map(function(p){
-return"<tr><td>"+esc(p.full_name)+"</td><td>"+esc(p.phone)+"</td><td>"+
-esc(p.subject)+"</td><td>"+esc(p.status)+"</td></tr>"}).join("");
+function showPage(id,btn){
+document.getElementById('dashboard').style.display='none';
+document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
+if(id==='dashboard'){
+document.getElementById('dashboard').style.display='block';
+}else{
+document.getElementById(id).style.display='block';
 }
-function typeName(t){return{regular_in:"Kuingia kazini",regular_out:"Kutoka kazini",
-remedial_am:"Remedial asubuhi",remedial_pm:"Remedial jioni",madrasa:"Madrasa",
-saturday:"Saturday Program",prep:"Prep"}[t]||t}
-async function loadAtt(){
-var r=await db.from("attendance").select("*").eq("teacher_id",user.id)
-.order("occurred_at",{ascending:false}).limit(30);
-el("attRows").innerHTML=(r.data||[]).map(function(x){
-return"<tr><td>"+new Date(x.occurred_at).toLocaleString("sw-TZ")+"</td><td>"+
-esc(typeName(x.attendance_type))+"</td><td>"+esc(x.attendance_status)+"</td></tr>"}).join("")
-||"<tr><td colspan='3'>Bado hakuna mahudhurio.</td></tr>";
+document.getElementById('pageTitle').textContent=btn.textContent.trim();
+document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active')});
+btn.classList.add('active');
+document.getElementById('side').classList.remove('open');
 }
-el("saveAtt").onclick=async function(){
-var r=await db.from("attendance").insert({teacher_id:user.id,
-attendance_type:el("attType").value,occurred_at:new Date().toISOString(),
-attendance_status:"present"});
-if(r.error){msg("attMsg","Imeshindikana: "+r.error.message,true);return}
-msg("attMsg","Mahudhurio yamehifadhiwa.");loadAll();
-};
-el("addRole").onclick=async function(){
-var uid=el("roleUid").value.trim();
-if(!/^[0-9a-f-]{36}$/i.test(uid)){msg("roleMsg","Weka UUID sahihi.",true);return}
-var r=await db.from("user_roles").insert({user_id:uid,role:el("newRole").value});
-if(r.error){msg("roleMsg","Imeshindikana: "+r.error.message,true);return}
-el("roleUid").value="";msg("roleMsg","Jukumu limeongezwa.");
-};
-db.auth.getSession().then(function(r){if(r.data.session)enter().catch(function(){})});
-</script></body></html>
+function logout(){
+document.getElementById('app').style.display='none';
+document.getElementById('loginBox').style.display='block';
+document.getElementById('pass').value='';
+}
+</script>
+</body>
+</html>
