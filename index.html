@@ -1,3 +1,4 @@
+<!-- SUPABASE V2 -->
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -37,16 +38,10 @@ td{border-bottom:1px solid #ddd;padding:10px}
 .del{background:red;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
 .wrap{overflow-x:auto}
 #menuBtn{display:none;position:fixed;top:12px;left:12px;z-index:100;background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:22px;cursor:pointer}
-@media(max-width:800px){
-.side{left:-260px}
-.side.open{left:0;box-shadow:2px 0 15px rgba(0,0,0,.3)}
-.main{margin-left:0;padding:65px 15px 15px}
-#menuBtn{display:block}
-}
+@media(max-width:800px){.side{left:-260px}.side.open{left:0}.main{margin-left:0;padding:65px 15px 15px}#menuBtn{display:block}}
 </style>
 </head>
 <body>
-
 <div class="login" id="loginBox">
 <div class="logoImg"></div>
 <h1>ALHIJRA PRIMARY SCHOOL</h1>
@@ -54,161 +49,111 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <input id="user" placeholder="Jina la mtumiaji">
 <input id="pass" type="password" placeholder="Nenosiri">
 <div id="err"></div>
-<button class="btn" onclick="login()">INGIA</button>
-<br>
+<button class="btn" onclick="login()">INGIA</button><br>
 <span class="forgot" onclick="forgot()">Umesahau nenosiri?</span>
 </div>
-
 <div id="app">
 <button id="menuBtn" onclick="toggleMenu()">☰</button>
-
 <div class="side" id="side">
 <div class="logoImg"></div>
 <h2>ALHIJRA PRIMARY SCHOOL</h2>
-<button class="nav active" onclick="showPage('dashboard',this)">🏠 <span>Dashboard</span></button>
-<button class="nav" onclick="showPage('students',this)">🎓 <span>Student Registration</span></button>
-<button class="nav" onclick="showPage('staff',this)">👥 <span>Staff Management</span></button>
-<button class="nav" onclick="showPage('attendance',this)">📋 <span>Attendance</span></button>
-<button class="nav" onclick="showPage('exams',this)">📝 <span>Exams &amp; Results</span></button>
-<button class="nav" onclick="showPage('fees',this)">💰 <span>Fees &amp; Payments</span></button>
-<button class="nav" onclick="showPage('reports',this)">📊 <span>Reports</span></button>
-<button class="nav" onclick="showPage('settings',this)">⚙️ <span>Settings</span></button>
-<button class="nav" onclick="logout()">🚪 <span>Logout</span></button>
+<button class="nav active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+<button class="nav" onclick="showPage('students',this)">🎓 Student Registration</button>
+<button class="nav" onclick="showPage('staff',this)">👥 Staff Management</button>
+<button class="nav" onclick="showPage('attendance',this)">📋 Attendance</button>
+<button class="nav" onclick="showPage('exams',this)">📝 Exams &amp; Results</button>
+<button class="nav" onclick="showPage('fees',this)">💰 Fees &amp; Payments</button>
+<button class="nav" onclick="showPage('reports',this)">📊 Reports</button>
+<button class="nav" onclick="showPage('settings',this)">⚙️ Settings</button>
+<button class="nav" onclick="logout()">🚪 Logout</button>
 </div>
-
 <div class="main">
 <div class="top"><h1 id="pageTitle">Dashboard</h1></div>
-
-<div id="dashboard">
-<div class="cards">
+<div id="dashboard"><div class="cards">
 <div class="card"><b id="countStudents">0</b><span>Wanafunzi</span></div>
 <div class="card"><b>0</b><span>Walimu</span></div>
 <div class="card"><b>0</b><span>Mahudhurio Leo</span></div>
 <div class="card"><b>0</b><span>Ada Zilizolipwa</span></div>
-</div>
-</div>
-
+</div></div>
 <div class="page" id="students">
 <h2>Sajili Mwanafunzi</h2>
-<label>Jina kamili</label>
-<input id="sName" placeholder="Mfano: Amina Juma">
-<label>Jinsia</label>
-<select id="sGender">
-<option value="">Chagua jinsia</option>
-<option>Msichana</option>
-<option>Mvulana</option>
-</select>
-<label>Tarehe ya kuzaliwa</label>
-<input id="sDob" type="date">
-<label>Darasa</label>
-<select id="sClass">
-<option value="">Chagua darasa</option>
-<option>Nursery</option>
-<option>Darasa la 1</option>
-<option>Darasa la 2</option>
-<option>Darasa la 3</option>
-<option>Darasa la 4</option>
-<option>Darasa la 5</option>
-<option>Darasa la 6</option>
-<option>Darasa la 7</option>
-</select>
-<label>Jina la mzazi/mlezi</label>
-<input id="sParent" placeholder="Jina la mzazi">
-<label>Namba ya simu ya mzazi</label>
-<input id="sPhone" type="tel" placeholder="07XXXXXXXX">
-<label>Anuani</label>
-<input id="sAddress" placeholder="Mtaa / Eneo">
+<label>Jina kamili</label><input id="sName" placeholder="Mfano: Amina Juma">
+<label>Jinsia</label><select id="sGender"><option value="">Chagua jinsia</option><option>Msichana</option><option>Mvulana</option></select>
+<label>Tarehe ya kuzaliwa</label><input id="sDob" type="date">
+<label>Darasa</label><select id="sClass"><option value="">Inapakia madarasa...</option></select>
+<label>Jina la mzazi/mlezi</label><input id="sParent" placeholder="Jina la mzazi">
+<label>Namba ya simu ya mzazi</label><input id="sPhone" type="tel" placeholder="07XXXXXXXX">
+<label>Anuani</label><input id="sAddress" placeholder="Mtaa / Eneo">
 <button class="btn" onclick="addStudent()">HIFADHI MWANAFUNZI</button>
-
 <h2 style="margin-top:30px">Orodha ya Wanafunzi</h2>
-<input id="search" placeholder="Tafuta kwa jina au darasa..." oninput="renderStudents()">
-<div class="wrap">
-<table>
+<input id="search" placeholder="Tafuta kwa jina..." oninput="renderStudents()">
+<div class="wrap"><table>
 <thead><tr><th>Jina</th><th>Jinsia</th><th>Darasa</th><th>Mzazi</th><th>Simu</th><th>Futa</th></tr></thead>
 <tbody id="studentList"></tbody>
-</table>
+</table></div>
 </div>
-</div>
-
 <div class="page" id="staff"><h2>Staff Management</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="attendance"><h2>Attendance</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="exams"><h2>Exams &amp; Results</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="fees"><h2>Fees &amp; Payments</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="reports"><h2>Reports</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="settings"><h2>Settings</h2><p>Sehemu hii inakuja.</p></div>
-
-</div>
-</div>
-
+</div></div>
 <script>
-let students=JSON.parse(localStorage.getItem('students')||'[]');
+const SB_URL='https://bgfjosqaasyafnqddcsx.supabase.co';
+const SB_KEY='sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d';
+let students=[];
+function headers(extra){let h={'apikey':SB_KEY,'Content-Type':'application/json'};if(extra)for(let k in extra)h[k]=extra[k];return h;}
+async function loadClasses(){
+let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name',{headers:headers()});
+let data=await r.json();
+let sel=document.getElementById('sClass');
+sel.innerHTML='<option value="">Chagua darasa</option>';
+data.forEach(function(c){sel.innerHTML+='<option value="'+c.id+'">'+c.class_name+'</option>';});
+}
+async function loadStudents(){
+let r=await fetch(SB_URL+'/rest/v1/students?select=*,classes(class_name)&order=created_at.desc',{headers:headers()});
+students=await r.json();renderStudents();
+}
 function login(){
-let u=document.getElementById('user').value.trim();
-let p=document.getElementById('pass').value.trim();
-if(u==='admin'&&p==='admin123'){
+if(document.getElementById('user').value.trim()==='admin'&&document.getElementById('pass').value.trim()==='admin123'){
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
-renderStudents();
-}else{
-document.getElementById('err').textContent='Jina au nenosiri si sahihi.';
+loadClasses();loadStudents();
+}else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
-}
-function forgot(){alert('Wasiliana na msimamizi wa mfumo ili kupewa nenosiri jipya.');}
+function forgot(){alert('Wasiliana na msimamizi wa mfumo.');}
 function toggleMenu(){document.getElementById('side').classList.toggle('open');}
 function showPage(id,btn){
 document.getElementById('dashboard').style.display='none';
 document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
-if(id==='dashboard'){document.getElementById('dashboard').style.display='block';}
-else{document.getElementById(id).style.display='block';}
+if(id==='dashboard')document.getElementById('dashboard').style.display='block';
+else document.getElementById(id).style.display='block';
 document.getElementById('pageTitle').textContent=btn.textContent.trim();
 document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active')});
-btn.classList.add('active');
-document.getElementById('side').classList.remove('open');
+btn.classList.add('active');document.getElementById('side').classList.remove('open');
 }
-function addStudent(){
-let name=document.getElementById('sName').value.trim();
-let gender=document.getElementById('sGender').value;
-let dob=document.getElementById('sDob').value;
-let cls=document.getElementById('sClass').value;
-let parent=document.getElementById('sParent').value.trim();
-let phone=document.getElementById('sPhone').value.trim();
-let address=document.getElementById('sAddress').value.trim();
-if(!name||!gender||!cls){alert('Jaza jina, jinsia na darasa.');return;}
-students.push({name:name,gender:gender,dob:dob,cls:cls,parent:parent,phone:phone,address:address});
-localStorage.setItem('students',JSON.stringify(students));
-document.getElementById('sName').value='';
-document.getElementById('sGender').value='';
-document.getElementById('sDob').value='';
-document.getElementById('sClass').value='';
-document.getElementById('sParent').value='';
-document.getElementById('sPhone').value='';
-document.getElementById('sAddress').value='';
-renderStudents();
-alert('Mwanafunzi amehifadhiwa.');
+async function addStudent(){
+let body={admission_number:'AH-'+Date.now(),full_name:document.getElementById('sName').value.trim(),gender:document.getElementById('sGender').value,date_of_birth:document.getElementById('sDob').value||null,class_id:document.getElementById('sClass').value||null,parent_name:document.getElementById('sParent').value.trim(),parent_phone:document.getElementById('sPhone').value.trim(),address:document.getElementById('sAddress').value.trim()};
+if(!body.full_name||!body.gender||!body.class_id){alert('Jaza jina, jinsia na darasa.');return;}
+let r=await fetch(SB_URL+'/rest/v1/students',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+if(r.ok){alert('Mwanafunzi amehifadhiwa Supabase.');loadStudents();}
+else{alert('Imeshindikana: '+await r.text());}
 }
 function renderStudents(){
-let q=(document.getElementById('search').value||'').toLowerCase();
-let html='';
-students.forEach(function(s,i){
-if(s.name.toLowerCase().includes(q)||s.cls.toLowerCase().includes(q)){
-html+='<tr><td>'+s.name+'</td><td>'+s.gender+'</td><td>'+s.cls+'</td><td>'+s.parent+'</td><td>'+s.phone+'</td><td><button class="del" onclick="deleteStudent('+i+')">Futa</button></td></tr>';
-}
+let q=(document.getElementById('search').value||'').toLowerCase();let html='';
+students.forEach(function(s){
+let cls=s.classes?s.classes.class_name:'';
+if(s.full_name.toLowerCase().includes(q))html+='<tr><td>'+s.full_name+'</td><td>'+(s.gender||'')+'</td><td>'+cls+'</td><td>'+(s.parent_name||'')+'</td><td>'+(s.parent_phone||'')+'</td><td><button class="del" onclick="deleteStudent(\''+s.id+'\')">Futa</button></td></tr>';
 });
 document.getElementById('studentList').innerHTML=html||'<tr><td colspan="6">Hakuna mwanafunzi bado.</td></tr>';
 document.getElementById('countStudents').textContent=students.length;
 }
-function deleteStudent(i){
-if(confirm('Una uhakika unataka kumfuta mwanafunzi huyu?')){
-students.splice(i,1);
-localStorage.setItem('students',JSON.stringify(students));
-renderStudents();
-}
-}
-function logout(){
-document.getElementById('app').style.display='none';
-document.getElementById('loginBox').style.display='block';
-document.getElementById('pass').value='';
-}
+async function deleteStudent(id){
+if(confirm('Una uhakika unataka kumfuta?')){
+await fetch(SB_URL+'/rest/v1/students?id=eq.'+id,{method:'DELETE',headers:headers()});loadStudents();
+}}
+function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
 </script>
 </body>
 </html>
