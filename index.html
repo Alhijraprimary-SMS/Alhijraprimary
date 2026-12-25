@@ -11,7 +11,7 @@ body{margin:0;background:#eaf2fb;color:#222}
 .login{max-width:420px;margin:6vh auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.12);text-align:center}
 .login h1{font-size:22px;color:#0b5cad;margin:5px 0}
 .login p{color:#666;margin:5px 0 18px}
-input{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;border-radius:9px;font-size:16px}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;border-radius:9px;font-size:16px;background:#fff}
 .btn{width:100%;padding:13px;border:0;border-radius:9px;background:#0b5cad;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 .forgot{color:#0b5cad;cursor:pointer;margin-top:15px;display:inline-block}
 #err{color:red;min-height:20px}
@@ -28,7 +28,14 @@ input{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;border-radiu
 .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .card b{font-size:30px;color:#0b5cad;display:block}
 .card span{color:#666}
-.page{display:none;background:#fff;border-radius:14px;padding:25px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.page{display:none;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.page h2{color:#083f7d;margin-top:0}
+label{font-weight:bold;color:#083f7d}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
+th{background:#083f7d;color:#fff;padding:10px;text-align:left}
+td{border-bottom:1px solid #ddd;padding:10px}
+.del{background:red;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.wrap{overflow-x:auto}
 #menuBtn{display:none;position:fixed;top:12px;left:12px;z-index:100;background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:22px;cursor:pointer}
 @media(max-width:800px){
 .side{left:-260px}
@@ -74,14 +81,55 @@ input{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;border-radiu
 
 <div id="dashboard">
 <div class="cards">
-<div class="card"><b>0</b><span>Wanafunzi</span></div>
+<div class="card"><b id="countStudents">0</b><span>Wanafunzi</span></div>
 <div class="card"><b>0</b><span>Walimu</span></div>
 <div class="card"><b>0</b><span>Mahudhurio Leo</span></div>
 <div class="card"><b>0</b><span>Ada Zilizolipwa</span></div>
 </div>
 </div>
 
-<div class="page" id="students"><h2>Student Registration</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="students">
+<h2>Sajili Mwanafunzi</h2>
+<label>Jina kamili</label>
+<input id="sName" placeholder="Mfano: Amina Juma">
+<label>Jinsia</label>
+<select id="sGender">
+<option value="">Chagua jinsia</option>
+<option>Msichana</option>
+<option>Mvulana</option>
+</select>
+<label>Tarehe ya kuzaliwa</label>
+<input id="sDob" type="date">
+<label>Darasa</label>
+<select id="sClass">
+<option value="">Chagua darasa</option>
+<option>Nursery</option>
+<option>Darasa la 1</option>
+<option>Darasa la 2</option>
+<option>Darasa la 3</option>
+<option>Darasa la 4</option>
+<option>Darasa la 5</option>
+<option>Darasa la 6</option>
+<option>Darasa la 7</option>
+</select>
+<label>Jina la mzazi/mlezi</label>
+<input id="sParent" placeholder="Jina la mzazi">
+<label>Namba ya simu ya mzazi</label>
+<input id="sPhone" type="tel" placeholder="07XXXXXXXX">
+<label>Anuani</label>
+<input id="sAddress" placeholder="Mtaa / Eneo">
+<button class="btn" onclick="addStudent()">HIFADHI MWANAFUNZI</button>
+
+<h2 style="margin-top:30px">Orodha ya Wanafunzi</h2>
+<input id="search" placeholder="Tafuta kwa jina au darasa..." oninput="renderStudents()">
+<div class="wrap">
+<table>
+<thead><tr><th>Jina</th><th>Jinsia</th><th>Darasa</th><th>Mzazi</th><th>Simu</th><th>Futa</th></tr></thead>
+<tbody id="studentList"></tbody>
+</table>
+</div>
+</div>
+
 <div class="page" id="staff"><h2>Staff Management</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="attendance"><h2>Attendance</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="exams"><h2>Exams &amp; Results</h2><p>Sehemu hii inakuja.</p></div>
@@ -93,34 +141,68 @@ input{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;border-radiu
 </div>
 
 <script>
+let students=JSON.parse(localStorage.getItem('students')||'[]');
 function login(){
 let u=document.getElementById('user').value.trim();
 let p=document.getElementById('pass').value.trim();
 if(u==='admin'&&p==='admin123'){
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
+renderStudents();
 }else{
 document.getElementById('err').textContent='Jina au nenosiri si sahihi.';
 }
 }
-function forgot(){
-alert('Wasiliana na msimamizi wa mfumo ili kupewa nenosiri jipya.');
-}
-function toggleMenu(){
-document.getElementById('side').classList.toggle('open');
-}
+function forgot(){alert('Wasiliana na msimamizi wa mfumo ili kupewa nenosiri jipya.');}
+function toggleMenu(){document.getElementById('side').classList.toggle('open');}
 function showPage(id,btn){
 document.getElementById('dashboard').style.display='none';
 document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
-if(id==='dashboard'){
-document.getElementById('dashboard').style.display='block';
-}else{
-document.getElementById(id).style.display='block';
-}
+if(id==='dashboard'){document.getElementById('dashboard').style.display='block';}
+else{document.getElementById(id).style.display='block';}
 document.getElementById('pageTitle').textContent=btn.textContent.trim();
 document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active')});
 btn.classList.add('active');
 document.getElementById('side').classList.remove('open');
+}
+function addStudent(){
+let name=document.getElementById('sName').value.trim();
+let gender=document.getElementById('sGender').value;
+let dob=document.getElementById('sDob').value;
+let cls=document.getElementById('sClass').value;
+let parent=document.getElementById('sParent').value.trim();
+let phone=document.getElementById('sPhone').value.trim();
+let address=document.getElementById('sAddress').value.trim();
+if(!name||!gender||!cls){alert('Jaza jina, jinsia na darasa.');return;}
+students.push({name:name,gender:gender,dob:dob,cls:cls,parent:parent,phone:phone,address:address});
+localStorage.setItem('students',JSON.stringify(students));
+document.getElementById('sName').value='';
+document.getElementById('sGender').value='';
+document.getElementById('sDob').value='';
+document.getElementById('sClass').value='';
+document.getElementById('sParent').value='';
+document.getElementById('sPhone').value='';
+document.getElementById('sAddress').value='';
+renderStudents();
+alert('Mwanafunzi amehifadhiwa.');
+}
+function renderStudents(){
+let q=(document.getElementById('search').value||'').toLowerCase();
+let html='';
+students.forEach(function(s,i){
+if(s.name.toLowerCase().includes(q)||s.cls.toLowerCase().includes(q)){
+html+='<tr><td>'+s.name+'</td><td>'+s.gender+'</td><td>'+s.cls+'</td><td>'+s.parent+'</td><td>'+s.phone+'</td><td><button class="del" onclick="deleteStudent('+i+')">Futa</button></td></tr>';
+}
+});
+document.getElementById('studentList').innerHTML=html||'<tr><td colspan="6">Hakuna mwanafunzi bado.</td></tr>';
+document.getElementById('countStudents').textContent=students.length;
+}
+function deleteStudent(i){
+if(confirm('Una uhakika unataka kumfuta mwanafunzi huyu?')){
+students.splice(i,1);
+localStorage.setItem('students',JSON.stringify(students));
+renderStudents();
+}
 }
 function logout(){
 document.getElementById('app').style.display='none';
