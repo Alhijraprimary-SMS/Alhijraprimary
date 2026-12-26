@@ -154,6 +154,33 @@ if(confirm('Una uhakika unataka kumfuta?')){
 await fetch(SB_URL+'/rest/v1/students?id=eq.'+id,{method:'DELETE',headers:headers()});loadStudents();
 }}
 function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
-</script>
+async function addStaff(){
+  const full_name=document.getElementById('sName').value.trim();
+  const job_title=document.getElementById('sJob').value;
+  const phone=document.getElementById('sPhone').value.trim();
+  const email=document.getElementById('sEmail').value.trim();
+  const status=document.getElementById('sStatus').value;
+  if(!full_name||!job_title){alert('Jaza jina na kazi');return;}
+  const {error}=await sb.from('staff').insert({full_name,job_title,phone,email,status});
+  if(error){alert('Kosa: '+error.message);return;}
+  alert('Staff amehifadhiwa ✅');
+  document.getElementById('sName').value='';
+  document.getElementById('sPhone').value='';
+  document.getElementById('sEmail').value='';
+  loadStaff();
+}
+async function loadStaff(){
+  const {data,error}=await sb.from('staff').select('*').order('created_at',{ascending:false});
+  if(error){alert('Kosa: '+error.message);return;}
+  document.getElementById('staffList').innerHTML=data.map(s=>`<tr><td>${s.full_name}</td><td>${s.job_title||''}</td><td>${s.phone||''}</td><td>${s.status||''}</td><td><button onclick="deleteStaff('${s.id}')">🗑️</button></td></tr>`).join('');
+}
+async function deleteStaff(id){
+  if(!confirm('Una uhakika unataka kufuta?'))return;
+  const {error}=await sb.from('staff').delete().eq('id',id);
+  if(error){alert('Kosa: '+error.message);return;}
+  loadStaff();
+}
+const oldShowPage=showPage;
+showPage=function(id){oldShowPage(id);if(id==='staff')loadStaff();};</script>
 </body>
 </html>
