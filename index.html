@@ -924,6 +924,133 @@ h1,h2,h3{color:#063a75;text-shadow:2px 2px 0 #fff,4px 4px 8px rgba(6,58,117,.25)
   portal.appendChild(d);
   if(typeof loadReports==='function') loadReports();
 },1000);
+</script><style>
+body{background:#f4f7fb!important;font-family:Arial,sans-serif!important;color:#1e293b}
+.side{background:linear-gradient(180deg,#0d3157,#071f38)!important;box-shadow:4px 0 24px rgba(7,31,56,.18)!important}
+.nav{color:#cbd5e1!important;border-radius:11px!important;margin:3px 0!important;padding:12px 14px!important;font-weight:600;box-shadow:none!important}
+.nav:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+.nav.active{background:#1280f0!important;color:#fff!important}
+.main{padding:20px!important}
+.top,.page,.card{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:18px!important;box-shadow:0 6px 20px rgba(15,45,80,.06)!important}
+button,.btn{background:#0b5cad!important;color:#fff!important;border:none!important;border-radius:11px!important;box-shadow:none!important;font-weight:700;cursor:pointer}
+button:hover,.btn:hover{background:#1280f0!important}
+.btn2{background:#16a34a!important}.btn3{background:#ea580c!important}.btn4{background:#7e22ce!important}
+input,select,textarea{background:#fff!important;border:1px solid #cbd5e1!important;border-radius:11px!important;box-shadow:none!important;padding:12px 14px!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1280f0!important;box-shadow:0 0 0 4px rgba(18,128,240,.15)!important}
+table{border-collapse:separate!important;border-spacing:0;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}
+th{background:#0b2a4a!important;color:#fff!important;padding:13px 12px!important;text-transform:uppercase;font-size:12px}
+td{padding:12px!important;border-bottom:1px solid #eef2f7!important}
+tr:nth-child(even) td{background:#f8fafc}tr:hover td{background:#eff6ff}
+h1,h2,h3{color:#0b2a4a!important;text-shadow:none!important}
+#bottomNav{background:#fff!important;box-shadow:0 -6px 24px rgba(15,45,80,.13)!important;border-top:1px solid #e2e8f0!important;border-radius:0!important}
+#bottomNav button{background:transparent!important;color:#64748b!important;box-shadow:none!important;border-radius:0!important}
+#bottomNav button.active{background:transparent!important;color:#0b5cad!important;transform:none!important;box-shadow:inset 0 3px 0 #0b5cad!important}
+/* LOGIN BEMIS */
+#loginBox.bemis{max-width:920px!important;margin:34px auto!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:8px!important;box-shadow:0 10px 34px rgba(0,0,0,.16)!important;text-align:left}
+.loginLeft{min-height:540px;padding:34px 28px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(4,60,55,.12),rgba(4,60,55,.94)),linear-gradient(135deg,#0ea5a4,#0b2a4a 60%,#f59e0b)}
+.loginLeft .tag{background:#facc15;color:#111;padding:5px 12px;font-weight:800;font-size:12px;width:max-content;border-radius:3px}
+.loginLeft h2{color:#fff!important;font-size:30px;line-height:1.2;margin:14px 0 8px}
+.loginLeft p{color:#e2e8f0;margin:0;line-height:1.7;font-size:14px}
+.loginRight{padding:38px 42px;text-align:center}
+.loginRight .logoImg{width:100px;height:80px}
+.loginRight h1{font-size:13px!important;letter-spacing:1px;color:#475569!important}
+.loginRight p{color:#dc2626!important;font-weight:700;font-size:13px}
+.bemisBadge{background:#facc15;color:#111;font-weight:900;font-size:22px;padding:7px;margin:10px auto;max-width:290px}
+.loginRight input{border-radius:3px!important;margin:0 0 14px!important}
+.loginRight .btn{background:#00695c!important;border-radius:3px!important;padding:14px!important;letter-spacing:.5px}
+.loginRight .btn:hover{background:#00897b!important}
+.loginFoot{color:#64748b;font-size:12px;margin-top:22px;line-height:1.7}
+/* DASHBOARD */
+.dashHero{background:linear-gradient(90deg,#eaf4ff,#fff);border:1px solid #dbeafe;border-radius:20px;padding:24px;margin-bottom:16px}
+.dashHero h2{margin:0;font-size:27px}.dashHero p{color:#64748b}
+.dashOk{display:inline-block;background:#0b5cad;color:#fff;padding:7px 15px;border-radius:20px;font-size:13px;font-weight:700}
+.dashStats{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:16px}
+.dashStat{color:#fff;border-radius:18px;padding:20px;box-shadow:0 10px 22px rgba(15,45,80,.16)}
+.dashStat b{font-size:30px;display:block;color:#fff!important;word-break:break-word}
+.dashBlue{background:linear-gradient(135deg,#1d9bf0,#0b5cad)}.dashGreen{background:linear-gradient(135deg,#22c55e,#15803d)}
+.dashPurple{background:linear-gradient(135deg,#a855f7,#7e22ce)}.dashOrange{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.dashGrid{display:grid;grid-template-columns:1fr;gap:13px}
+.dashBox{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(15,45,80,.06)}
+.dashActions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dashActions button{padding:17px 5px!important;font-size:12px;line-height:1.5}
+.dashAct{padding:12px 0;border-bottom:1px solid #eef2f7;font-size:14px}
+@media(min-width:850px){.dashStats{grid-template-columns:repeat(4,1fr)}.dashGrid{grid-template-columns:2fr 1fr 1fr}}
+@media(max-width:700px){#loginBox.bemis{grid-template-columns:1fr;margin:14px!important}.loginLeft{min-height:230px}.loginRight{padding:28px 24px}.main{padding:65px 14px 14px!important}}
+</style>
+<script>
+(function(){
+/* LOGIN */
+var box=document.getElementById('loginBox');
+if(box&&!box.classList.contains('bemis')){
+  var right=document.createElement('div');right.className='loginRight';
+  while(box.firstChild)right.appendChild(box.firstChild);
+  var badge=document.createElement('div');badge.className='bemisBadge';badge.textContent='ALHIJRA-SMS';
+  var h=right.querySelector('h1');h.after(badge);
+  var foot=document.createElement('div');foot.className='loginFoot';
+  foot.innerHTML='ALHIJRA-SMS © 2026. All rights reserved.<br>For any Technical inquiry, please contact Admin';
+  right.appendChild(foot);
+  var left=document.createElement('div');left.className='loginLeft';
+  left.innerHTML='<span class="tag">KARIBU ALHIJRA</span><h2>MFUMO WA KUSIMAMIA SHULE</h2>'
+  +'<p>👥 Wanafunzi &nbsp; 🧑‍🏫 Walimu<br>📅 Mahudhurio &nbsp; 📝 Mitihani<br>📩 Ripoti &nbsp; 📊 Matokeo</p>'
+  +'<p style="margin-top:14px;font-weight:700;color:#facc15">🏆 Together for Quality Education</p>';
+  box.appendChild(left);box.appendChild(right);box.classList.add('bemis');
+  document.getElementById('user').placeholder='Username';
+  document.getElementById('pass').placeholder='Password';
+  box.querySelector('.btn').textContent='LOGIN';
+}
+/* DASHBOARD */
+var dash=document.getElementById('dashboard');
+if(dash&&!document.getElementById('newDash')){
+  dash.innerHTML='<div id="newDash">'
+  +'<div class="dashHero"><h2>Welcome Back, Admin! 👋</h2><p>Here is your school overview dashboard.</p><span class="dashOk">● System Running Smoothly</span></div>'
+  +'<div class="dashStats">'
+  +'<div class="dashStat dashBlue"><b id="countStudents">0</b><span>👥 Total Students</span></div>'
+  +'<div class="dashStat dashGreen"><b id="countStaff">0</b><span>🧑‍🏫 Total Staff</span></div>'
+  +'<div class="dashStat dashPurple"><b id="countAtt">0</b><span>📅 Attendance Today</span></div>'
+  +'<div class="dashStat dashOrange"><b id="countFees">0</b><span>💰 Fees Paid TZS</span></div></div>'
+  +'<div class="dashGrid"><div class="dashBox"><h3>⚡ Quick Actions</h3><div class="dashActions">'
+  +'<button onclick="dashGo(\'students\')">➕<br>Register Student</button>'
+  +'<button style="background:#16a34a!important" onclick="dashGo(\'staff\')">➕<br>Add Teacher</button>'
+  +'<button style="background:#7e22ce!important" onclick="dashGo(\'adminReports\')">📩<br>Reports</button>'
+  +'<button style="background:#0ea5e9!important" onclick="dashGo(\'attendance\')">✔<br>Attendance</button>'
+  +'<button style="background:#16a34a!important" onclick="dashGo(\'exams\')">📝<br>Add Exam</button>'
+  +'<button style="background:#7e22ce!important" onclick="dashGo(\'reports\')">📊<br>View Results</button>'
+  +'</div></div>'
+  +'<div class="dashBox"><h3>🕒 Recent Activity</h3><div id="dashActivity">Inapakia...</div></div>'
+  +'<div class="dashBox"><h3>🏫 School Information</h3><p><b>ALHIJRA PRIMARY SCHOOL</b><br><span style="color:#64748b">Dar es Salaam, Tanzania</span></p><p>🏆 Together for Quality Education</p></div>'
+  +'</div></div>';
+}
+window.dashGo=function(id){
+  if(!document.getElementById(id)){alert('Sehemu haijapatikana: '+id);return;}
+  showPage(id,null);
+  if(id==='adminReports'&&typeof loadAdminReports==='function')loadAdminReports();
+  document.getElementById('side').classList.remove('open');
+};
+/* PORTAL + BOTTOM NAV + SAFISHA DUPLICATE */
+setInterval(function(){
+  var lists=document.querySelectorAll('#reportList');
+  for(var i=1;i<lists.length;i++)lists[i].parentElement.remove();
+  var teacher=document.getElementById('teacherPortal');
+  var nav=document.getElementById('bottomNav');
+  var isTeacher=teacher&&teacher.style.display==='block';
+  if(nav)nav.style.display=isTeacher?'flex':'none';
+  var app=document.getElementById('app');
+  if(isTeacher||(app&&app.style.display==='block')){
+    var hash=isTeacher?'#teacherportal':'#adminportal';
+    if(location.hash!==hash)history.replaceState(null,'',hash);
+  }
+  var act=document.getElementById('dashActivity');
+  if(act&&!act.dataset.done&&typeof SB_URL!=='undefined'){
+    act.dataset.done='1';
+    fetch(SB_URL+'/rest/v1/lesson_reports?select=*&order=created_at.desc&limit=5',{headers:headers()})
+    .then(function(r){return r.json();}).then(function(d){
+      act.innerHTML=(Array.isArray(d)&&d.length)?d.map(function(x){
+        return '<div class="dashAct">📩 <b>'+esc(x.teacher_name||'Mwalimu')+'</b><br><span style="color:#64748b">'+esc(x.class_name||'')+' • Kwa: '+esc(x.sent_to||'')+'</span></div>';
+      }).join(''):'<div class="dashAct">🟢 Mfumo unafanya kazi</div>';
+    }).catch(function(){act.innerHTML='<div class="dashAct">🟢 Mfumo unafanya kazi</div>';});
+  }
+},800);
+})();
 </script>
 </body>
 </html>
