@@ -1102,6 +1102,21 @@ selectMyTeacher = function(){
   }
   _origSelect();
 };
+      </script><script>
+setInterval(function(){
+  var portal=document.getElementById('teacherPortal');
+  if(!portal||document.getElementById('teacherLogout'))return;
+  var b=document.createElement('button');
+  b.id='teacherLogout';
+  b.className='btn';
+  b.style.background='red';
+  b.textContent='🚪 LOGOUT / TOKA';
+  b.onclick=function(){
+    localStorage.removeItem('myTeacherId');
+    location.href=location.pathname+'?mode=teacher';
+  };
+  portal.prepend(b);
+},600);
       </script>
 </body>
 </html>
