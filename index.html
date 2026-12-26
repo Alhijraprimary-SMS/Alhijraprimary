@@ -71,7 +71,7 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <div id="dashboard"><div class="cards">
 <div class="card"><b id="countStudents">0</b><span>Wanafunzi / Students</span></div>
 <div class="card"><b id="countStaff">0</b><span>Wataaluma / Staff</span></div>
-<div class="card"><b>0</b><span>Mahudhurio Leo / Attendance Today</span></div>
+<div class="card"><b id="countAtt">0</b><span>Mahudhurio Leo / Attendance Today</span></div>
 <div class="card"><b>0</b><span>Ada Zilizolipwa / Fees Paid</span></div>
 </div></div>
 <div class="page" id="students">
@@ -105,7 +105,16 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <tbody id="staffList"></tbody>
 </table></div>
 </div>
-<div class="page" id="attendance"><h2>Attendance</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="attendance">
+<h2>Mahudhurio / Attendance</h2>
+<label>Darasa / Class</label><select id="aClass" onchange="loadAttStudents()"><option value="">Chagua darasa / Select class</option></select>
+<label>Tarehe / Date</label><input id="aDate" type="date">
+<div class="wrap"><table>
+<thead><tr><th>Jina / Name</th><th>Hali / Status</th></tr></thead>
+<tbody id="attList"><tr><td colspan="2">Chagua darasa kwanza.</td></tr></tbody>
+</table></div>
+<button class="btn" style="margin-top:15px" onclick="saveAttendance()">HIFADHI MAHUDHURIO / SAVE ATTENDANCE</button>
+</div>
 <div class="page" id="exams"><h2>Exams &amp; Results</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="fees"><h2>Fees &amp; Payments</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="reports"><h2>Reports</h2><p>Sehemu hii inakuja.</p></div>
@@ -119,9 +128,10 @@ function headers(extra){let h={'apikey':SB_KEY,'Content-Type':'application/json'
 async function loadClasses(){
 let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name',{headers:headers()});
 let data=await r.json();
-let sel=document.getElementById('sClass');
-sel.innerHTML='<option value="">Chagua darasa / Select class</option>';
-data.forEach(function(c){sel.innerHTML+='<option value="'+c.id+'">'+c.class_name+'</option>';});
+let opts='<option value="">Chagua darasa / Select class</option>';
+data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});
+document.getElementById('sClass').innerHTML=opts;
+document.getElementById('aClass').innerHTML=opts;
 }
 async function loadStudents(){
 let r=await fetch(SB_URL+'/rest/v1/students?select=*,classes(class_name)&order=created_at.desc',{headers:headers()});
@@ -140,6 +150,7 @@ function login(){
 if(document.getElementById('user').value.trim()==='admin'&&document.getElementById('pass').value.trim()==='admin123'){
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
+document.getElementById('aDate').value=new Date().toISOString().slice(0,10);
 loadClasses();loadStudents();loadStaff();
 }else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
@@ -166,6 +177,26 @@ let body={full_name:document.getElementById('tName').value.trim(),gender:documen
 if(!body.full_name||!body.staff_type||!body.role){alert('Chagua aina, andika jina na uchague kazi');return;}
 let r=await fetch(SB_URL+'/rest/v1/staff',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
 if(r.ok){alert('Amehifadhiwa');loadStaff();}
+else{alert('Imeshindikana: '+await r.text());}
+}
+function loadAttStudents(){
+let cid=document.getElementById('aClass').value;
+let list=students.filter(function(s){return s.class_id===cid;});
+document.getElementById('attList').innerHTML=list.map(function(s){
+return '<tr><td>'+s.full_name+'</td><td><select class="attStatus" data-id="'+s.id+'"><option value="Present">Yupo / Present</option><option value="Absent">Hayupo / Absent</option><option value="Late">Amechelewa / Late</option></select></td></tr>';
+}).join('')||'<tr><td colspan="2">Hakuna mwanafunzi darasa hili.</td></tr>';
+}
+async function saveAttendance(){
+let cid=document.getElementById('aClass').value;
+let dt=document.getElementById('aDate').value;
+if(!cid||!dt){alert('Chagua darasa na tarehe');return;}
+let rows=[];
+document.querySelectorAll('.attStatus').forEach(function(sel){
+rows.push({student_id:sel.getAttribute('data-id'),class_id:cid,attendance_date:dt,status:sel.value});
+});
+if(!rows.length){alert('Hakuna mwanafunzi');return;}
+let r=await fetch(SB_URL+'/rest/v1/attendance?on_conflict=student_id,attendance_date',{method:'POST',headers:headers({'Prefer':'return=minimal,resolution=merge-duplicates'}),body:JSON.stringify(rows)});
+if(r.ok){alert('Mahudhurio yamehifadhiwa');document.getElementById('countAtt').textContent=rows.filter(function(x){return x.status==='Present';}).length;}
 else{alert('Imeshindikana: '+await r.text());}
 }
 function renderStudents(){
