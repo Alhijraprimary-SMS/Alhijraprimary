@@ -174,6 +174,22 @@ async function deleteStaff(id){
   loadStaff();
 }
 const oldShowPage=showPage;
-showPage=function(id){oldShowPage(id);if(id==='staff')loadStaff();};</script>
+async function addStaff(){
+let body={full_name:document.querySelector('#staff #sName').value.trim(),job_title:document.getElementById('sJob').value,phone:document.getElementById('sPhone').value.trim(),email:document.getElementById('sEmail').value.trim(),status:document.getElementById('sStatus').value};
+if(!body.full_name||!body.job_title){alert('Jaza jina na kazi');return;}
+let r=await fetch(SB_URL+'/rest/v1/staff',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+if(r.ok){alert('Staff amehifadhiwa ✅');loadStaff();}
+else{alert('Imeshindikana: '+await r.text());}
+}
+async function loadStaff(){
+let r=await fetch(SB_URL+'/rest/v1/staff?select=*&order=created_at.desc',{headers:headers()});
+let data=await r.json();
+document.getElementById('staffList').innerHTML=data.map(s=>`<tr><td>${s.full_name}</td><td>${s.job_title||''}</td><td>${s.phone||''}</td><td>${s.status||''}</td><td><button onclick="deleteStaff('${s.id}')">🗑️</button></td></tr>`).join('');
+}
+async function deleteStaff(id){
+if(!confirm('Una uhakika unataka kufuta?'))return;
+await fetch(SB_URL+'/rest/v1/staff?id=eq.'+id,{method:'DELETE',headers:headers()});
+loadStaff();
+  }showPage=function(id){oldShowPage(id);if(id==='staff')loadStaff();};</script>
 </body>
 </html>
