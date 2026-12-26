@@ -2242,6 +2242,18 @@ window.printReport=function(){
 };
 var old=get('matokeo');if(old.length)showReport(old[0]);
 })();
+  </script><script>
+(function(){
+ var seen={};
+ document.querySelectorAll('[id]').forEach(function(e){
+  if(seen[e.id])seen[e.id].remove();
+  seen[e.id]=e;
+ });
+ ['.login','.sidebar','.topbar'].forEach(function(sel){
+  var a=document.querySelectorAll(sel);
+  for(var i=0;i<a.length-1;i++)a[i].remove();
+ });
+})();
   </script>
 </body>
 </html>
