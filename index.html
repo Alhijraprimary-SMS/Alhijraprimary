@@ -477,5 +477,160 @@ document.getElementById('repResults').innerHTML=Object.keys(rg).map(function(k){
 }
 function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
 </script>
+  <script>
+// ===== TEACHER PORTAL =====
+let myTeacher=null,myClass=null,timetableData=[];
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/</g,'&lt;')}
+// ongeza darasa kwenye kusajili mwalimu
+let tcDiv=document.createElement('div');
+tcDiv.innerHTML='<label>Darasa lake / Class Teacher wa</label><select id="tcClass"></select>';
+el('tcSubject').after(tcDiv);
+// tengeneza ukurasa wa mwalimu
+let navBtn=document.createElement('button');navBtn.className='nav';navBtn.textContent='👩‍🏫 Teacher Portal';
+navBtn.onclick=function(){showPage('teacherPortal',navBtn);initPortal()};
+el('side').insertBefore(navBtn,el('side').children[el('side').children.length-1]);
+let pg=document.createElement('div');pg.className='page';pg.id='teacherPortal';
+pg.innerHTML=`
+<h2>👩‍🏫 Teacher Portal</h2>
+<label>Chagua jina lako</label><select id="tpTeacher" onchange="selectMyTeacher()"></select>
+<p id="tpInfo"></p>
+<h3>👨‍🎓 Wanafunzi wa Darasa Langu</h3>
+<label>Tarehe</label><input id="tpDate" type="date">
+<div class="wrap"><table><thead><tr><th>Jina</th><th>Jinsia</th><th>Mahudhurio</th><th>Kidole</th></tr></thead><tbody id="tpStudents"></tbody></table></div>
+<button class="btn" onclick="saveMyAttendance()">HIFADHI MAHUDHURIO</button>
+<h3>📦 Inventory ya Darasa Langu</h3>
+<label>Kitu</label><select id="invItem"><option>Viti</option><option>Meza</option><option>Kalamu</option><option>Penseli</option><option>Madaftari</option><option>Vitabu</option><option>Nyingine</option></select>
+<label>Jina lingine (kama Nyingine)</label><input id="invOther" placeholder="Andika kitu">
+<label>Idadi</label><input id="invQty" type="number" min="0">
+<label>Maelezo</label><input id="invNotes">
+<button class="btn btn2" onclick="addInventory()">HIFADHI INVENTORY</button>
+<div class="wrap"><table><thead><tr><th>Kitu</th><th>Idadi</th><th>Maelezo</th><th>Futa</th></tr></thead><tbody id="invList"></tbody></table></div>
+<h3>🗓️ Timetable ya Darasa (Mon-Friday)</h3>
+<label>Siku</label><select id="ttDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select>
+<label>Kipindi</label><input id="ttPeriod" placeholder="Mfano: Kipindi cha 1">
+<label>Somo</label><input id="ttSubject" placeholder="Mfano: Hisabati">
+<label>Mwalimu wa kipindi</label><select id="ttTeacher"></select>
+<label>Muda kuanza</label><input id="ttStart" type="time">
+<label>Muda kuisha</label><input id="ttEnd" type="time">
+<button class="btn btn3" onclick="addTimetable()">ONGEZA KWENYE TIMETABLE</button>
+<div id="ttList"></div>`;
+document.querySelector('.main').appendChild(pg);
+
+async function initPortal(){
+ if(!classesData.length)await loadClasses();
+ if(!teachers.length)await loadTeachers();
+ if(!students.length)await loadStudents();
+ el('tcClass').innerHTML='<option value="">Chagua darasa lake</option>'+classesData.map(c=>'<option value="'+c.id+'">'+esc(c.class_name)+'</option>').join('');
+ let opts='<option value="">Chagua mwalimu</option>'+teachers.map(t=>'<option value="'+t.id+'">'+esc(t.full_name)+'</option>').join('');
+ el('tpTeacher').innerHTML=opts;el('ttTeacher').innerHTML=opts;
+ el('tpDate').value=todayStr();
+ let saved=localStorage.getItem('myTeacherId');
+ if(saved&&teachers.find(t=>t.id===saved)){el('tpTeacher').value=saved;selectMyTeacher()}
+}
+function selectMyTeacher(){
+ myTeacher=teachers.find(t=>t.id===el('tpTeacher').value)||null;
+ if(!myTeacher)return;
+ localStorage.setItem('myTeacherId',myTeacher.id);
+ myClass=classesData.find(c=>String(c.id)===String(myTeacher.class_id))||null;
+ el('tpInfo').innerHTML=myClass?'<b>'+esc(myTeacher.full_name)+' - Darasa: '+esc(myClass.class_name)+'</b>':'<b style="color:red">Mwalimu huyu hajaunganishwa na darasa. Admin amsajili upya akichagua darasa lake, au amhariri kwenye Supabase teachers.class_id</b>';
+ renderMyStudents();loadInventory();loadTimetable();
+}
+function renderMyStudents(){
+ if(!myClass){el('tpStudents').innerHTML='<tr><td colspan="4">Hakuna darasa.</td></tr>';return}
+ let list=students.filter(s=>String(s.class_id)===String(myClass.id));
+ el('tpStudents').innerHTML=list.map(s=>`<tr><td>${esc(s.full_name)}</td><td>${esc(s.gender)}</td>
+ <td><select class="tpStatus" data-id="${s.id}"><option>Amehudhuria</option><option>Mtoro</option><option>Amehama</option><option>Mgonjwa</option></select></td>
+ <td><button class="del" style="background:#6a1bb0" onclick="studentBio('${s.id}','register')">Sajili Kidole</button>
+ <button class="del" style="background:#0a8a4a" onclick="studentBio('${s.id}','sign')">👆 Sign</button></td></tr>`).join('')
+ ||'<tr><td colspan="4">Hakuna mwanafunzi darasa hili.</td></tr>';
+}
+async function saveMyAttendance(){
+ if(!myClass)return alert('Chagua mwalimu mwenye darasa');
+ let rows=[...document.querySelectorAll('.tpStatus')].map(x=>({student_id:x.dataset.id,class_id:myClass.id,attendance_date:el('tpDate').value,status:x.value}));
+ let r=await fetch(SB_URL+'/rest/v1/attendance?on_conflict=student_id,attendance_date',{method:'POST',headers:headers({'Prefer':'return=minimal,resolution=merge-duplicates'}),body:JSON.stringify(rows)});
+ alert(r.ok?'Mahudhurio yamehifadhiwa':'Imeshindikana: '+await r.text());
+}
+async function studentBio(sid,kind){
+ let s=students.find(x=>x.id===sid);let map=JSON.parse(localStorage.getItem('studentBioMap')||'{}');
+ try{
+  if(kind==='register'){
+   let cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'ALHIJRA PRIMARY SCHOOL'},user:{id:new TextEncoder().encode(sid),name:s.full_name,displayName:s.full_name},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+   map[sid]=bufToB64(cred.rawId);localStorage.setItem('studentBioMap',JSON.stringify(map));alert('Kidole kimesajiliwa: '+s.full_name);
+  }else{
+   if(!map[sid])return alert('Mwanafunzi huyu hajaisajili kidole kwenye simu hii bado.');
+   await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:b64ToBuf(map[sid])}],userVerification:'required',timeout:60000}});
+   document.querySelector('.tpStatus[data-id="'+sid+'"]').value='Amehudhuria';alert(s.full_name+': Amehudhuria ✅');
+  }
+ }catch(e){alert('Kidole kimeshindikana: '+e.message)}
+}
+async function loadInventory(){
+ if(!myClass)return;
+ let r=await fetch(SB_URL+'/rest/v1/inventory?select=*&class_name=eq.'+encodeURIComponent(myClass.class_name)+'&order=created.desc',{headers:headers()});
+ let d=await r.json();if(!Array.isArray(d))return;
+ el('invList').innerHTML=d.map(x=>'<tr><td>'+esc(x.item_name)+'</td><td>'+x.quantity+'</td><td>'+esc(x.notes)+'</td><td><button class="del" onclick="delInventory(\''+x.id+'\')">Futa</button></td></tr>').join('')||'<tr><td colspan="4">Hakuna inventory bado.</td></tr>';
+}
+async function addInventory(){
+ if(!myClass)return alert('Chagua mwalimu mwenye darasa');
+ let item=el('invItem').value==='Nyingine'?el('invOther').value.trim():el('invItem').value;
+ let body={item_name:item,quantity:Number(el('invQty').value),class_name:myClass.class_name,notes:el('invNotes').value.trim()};
+ if(!item||isNaN(body.quantity))return alert('Chagua kitu na andika idadi');
+ let r=await fetch(SB_URL+'/rest/v1/inventory',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+ if(r.ok){alert('Inventory imehifadhiwa');loadInventory()}else alert('Imeshindikana: '+await r.text());
+}
+async function delInventory(id){if(confirm('Futa?')){await fetch(SB_URL+'/rest/v1/inventory?id=eq.'+id,{method:'DELETE',headers:headers()});loadInventory()}}
+async function addTimetable(){
+ if(!myClass)return alert('Chagua mwalimu mwenye darasa');
+ let t=teachers.find(x=>x.id===el('ttTeacher').value);
+ let body={class_id:myClass.id,class_name:myClass.class_name,day:el('ttDay').value,period:el('ttPeriod').value.trim(),subject:el('ttSubject').value.trim(),teacher_id:el('ttTeacher').value||null,teacher_name:t?t.full_name:'',start_time:el('ttStart').value||null,end_time:el('ttEnd').value||null};
+ if(!body.period||!body.subject)return alert('Andika kipindi na somo');
+ let r=await fetch(SB_URL+'/rest/v1/timetable',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+ if(r.ok){alert('Timetable imehifadhiwa');loadTimetable()}else alert('Imeshindikana: '+await r.text());
+}
+async function loadTimetable(){
+ if(!myClass)return;
+ let r=await fetch(SB_URL+'/rest/v1/timetable?select=*&class_id=eq.'+myClass.id,{headers:headers()});
+ timetableData=await r.json();if(!Array.isArray(timetableData))timetableData=[];
+ let days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+ el('ttList').innerHTML=days.map(day=>{
+  let list=timetableData.filter(x=>x.day===day);
+  return '<h3>'+day+'</h3>'+(list.map(x=>`<div style="border:1px solid #b9d2ee;border-radius:10px;padding:12px;margin:8px 0">
+  <b>${esc(x.period)} - ${esc(x.subject)}</b><br>Mwalimu: ${esc(x.teacher_name)} | ${esc(x.start_time)} - ${esc(x.end_time)}
+  <select id="ls-${x.id}"><option>Taught</option><option>Not Taught</option></select>
+  <select id="lr-${x.id}"><option value="">Sababu (kama Not Taught)</option><option>Sick</option><option>Permission</option><option>No Reasons</option></select>
+  <button class="btn btn2" onclick="saveLesson('${x.id}')">HIFADHI</button></div>`).join('')||'<p>Hakuna kipindi.</p>');
+ }).join('');
+}
+async function saveLesson(id){
+ let x=timetableData.find(y=>y.id===id);let status=el('ls-'+id).value;let reason=el('lr-'+id).value;
+ if(status==='Not Taught'&&!reason)return alert('Chagua sababu: Sick / Permission / No Reasons');
+ let body={timetable_id:id,class_id:myClass.id,teacher_id:x.teacher_id,subject:x.subject,lesson_date:todayStr(),day:x.day,period:x.period,status:status,reason:status==='Not Taught'?reason:null};
+ let r=await fetch(SB_URL+'/rest/v1/lesson_logs',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+ alert(r.ok?'Imehifadhiwa: '+status+(reason?' - '+reason:''):'Imeshindikana: '+await r.text());
+}
+// rekebisha mahudhurio ya admin pia
+loadAttStudents=function(){
+ let cid=el('aClass').value;let list=students.filter(s=>String(s.class_id)===String(cid));
+ el('attList').innerHTML=list.map(s=>'<tr><td>'+esc(s.full_name)+'</td><td><select class="attStatus" data-id="'+s.id+'"><option>Amehudhuria</option><option>Mtoro</option><option>Amehama</option><option>Mgonjwa</option></select></td></tr>').join('')||'<tr><td colspan="2">Hakuna mwanafunzi.</td></tr>';
+};
+// sajili mwalimu pamoja na darasa lake
+addTeacher=async function(){
+ let body={full_name:el('tcName').value.trim(),phone:el('tcPhone').value.trim(),email:el('tcEmail').value.trim()||null,subject:el('tcSubject').value.trim(),class_id:el('tcClass').value||null,status:'active',active:true};
+ if(!body.full_name)return alert('Andika jina la mwalimu');
+ let r=await fetch(SB_URL+'/rest/v1/teachers',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+ if(r.ok){alert('Mwalimu amehifadhiwa na darasa lake');loadTeachers()}else alert('Imeshindikana: '+await r.text());
+};
+// link ya walimu: ?mode=teacher
+window.addEventListener('load',async function(){
+ await loadClasses();
+ el('tcClass').innerHTML='<option value="">Chagua darasa lake</option>'+classesData.map(c=>'<option value="'+c.id+'">'+esc(c.class_name)+'</option>').join('');
+ if(new URLSearchParams(location.search).get('mode')==='teacher'){
+  el('loginBox').style.display='none';el('app').style.display='block';
+  document.querySelectorAll('.nav').forEach(n=>{if(n.textContent.indexOf('Teacher Portal')<0&&n.textContent.indexOf('Teacher Attendance')<0)n.style.display='none'});
+  await loadStudents();await loadTeachers();await initPortal();
+  showPage('teacherPortal',navBtn);
+ }
+});
+  </script>
 </body>
 </html>
