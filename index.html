@@ -115,7 +115,21 @@ td{border-bottom:1px solid #ddd;padding:10px}
 </table></div>
 <button class="btn" style="margin-top:15px" onclick="saveAttendance()">HIFADHI MAHUDHURIO / SAVE ATTENDANCE</button>
 </div>
-<div class="page" id="exams"><h2>Exams &amp; Results</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="exams">
+<h2>Matokeo / Exams &amp; Results</h2>
+<label>Darasa / Class</label><select id="eClass" onchange="loadExamStudents()"><option value="">Chagua darasa</option></select>
+<label>Mwanafunzi / Student</label><select id="eStudent"><option value="">Chagua mwanafunzi</option></select>
+<label>Somo / Subject</label><select id="eSubject"><option value="">Chagua somo</option><option>Hisabati / Mathematics</option><option>Kiswahili</option><option>English</option><option>Sayansi / Science</option><option>Maarifa ya Jamii</option><option>Dini / Religion</option><option>Arabic</option></select>
+<label>Aina ya Mtihani / Exam Type</label><select id="eType"><option value="">Chagua</option><option>Test</option><option>Midterm</option><option>Terminal</option><option>Annual</option></select>
+<label>Muhula / Term</label><select id="eTerm"><option value="">Chagua</option><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Alama / Marks (0-100)</label><input id="eMarks" type="number" min="0" max="100" placeholder="Mfano: 85">
+<button class="btn" onclick="addResult()">HIFADHI MATOKEO / SAVE RESULT</button>
+<h2 style="margin-top:30px">Orodha ya Matokeo / Results List</h2>
+<div class="wrap"><table>
+<thead><tr><th>Mwanafunzi</th><th>Somo</th><th>Mtihani</th><th>Alama</th><th>Grade</th><th>Futa</th></tr></thead>
+<tbody id="resultList"></tbody>
+</table></div>
+</div>
 <div class="page" id="fees"><h2>Fees &amp; Payments</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="reports"><h2>Reports</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="settings"><h2>Settings</h2><p>Sehemu hii inakuja.</p></div>
@@ -132,6 +146,7 @@ let opts='<option value="">Chagua darasa / Select class</option>';
 data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});
 document.getElementById('sClass').innerHTML=opts;
 document.getElementById('aClass').innerHTML=opts;
+document.getElementById('eClass').innerHTML=opts;
 }
 async function loadStudents(){
 let r=await fetch(SB_URL+'/rest/v1/students?select=*,classes(class_name)&order=created_at.desc',{headers:headers()});
@@ -151,7 +166,7 @@ if(document.getElementById('user').value.trim()==='admin'&&document.getElementBy
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
 document.getElementById('aDate').value=new Date().toISOString().slice(0,10);
-loadClasses();loadStudents();loadStaff();
+loadClasses();loadStudents().then(loadResults);loadStaff();
 }else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
 function forgot(){alert('Wasiliana na msimamizi wa mfumo.');}
@@ -198,6 +213,31 @@ if(!rows.length){alert('Hakuna mwanafunzi');return;}
 let r=await fetch(SB_URL+'/rest/v1/attendance?on_conflict=student_id,attendance_date',{method:'POST',headers:headers({'Prefer':'return=minimal,resolution=merge-duplicates'}),body:JSON.stringify(rows)});
 if(r.ok){alert('Mahudhurio yamehifadhiwa');document.getElementById('countAtt').textContent=rows.filter(function(x){return x.status==='Present';}).length;}
 else{alert('Imeshindikana: '+await r.text());}
+}
+function loadExamStudents(){
+let cid=document.getElementById('eClass').value;
+let list=students.filter(function(s){return s.class_id===cid;});
+document.getElementById('eStudent').innerHTML='<option value="">Chagua mwanafunzi</option>'+list.map(function(s){return '<option value="'+s.id+'">'+s.full_name+'</option>';}).join('');
+}
+function gradeOf(m){return m>=75?'A':m>=65?'B':m>=50?'C':m>=35?'D':'F';}
+async function addResult(){
+let marks=parseFloat(document.getElementById('eMarks').value);
+let body={student_id:document.getElementById('eStudent').value,class_id:document.getElementById('eClass').value,subject:document.getElementById('eSubject').value,exam_type:document.getElementById('eType').value,term:document.getElementById('eTerm').value,marks:marks,grade:gradeOf(marks)};
+if(!body.student_id||!body.subject||isNaN(marks)){alert('Chagua mwanafunzi, somo na andika alama');return;}
+let r=await fetch(SB_URL+'/rest/v1/exam_results',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+if(r.ok){alert('Matokeo yamehifadhiwa, Grade: '+body.grade);loadResults();}
+else alert('Imeshindikana: '+await r.text());
+}
+async function loadResults(){
+let r=await fetch(SB_URL+'/rest/v1/exam_results?select=*&order=created_at.desc',{headers:headers()});
+let data=await r.json();
+document.getElementById('resultList').innerHTML=data.map(function(x){
+let st=students.find(function(s){return s.id===x.student_id;});
+return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.subject+'</td><td>'+x.exam_type+'</td><td>'+x.marks+'</td><td><b>'+x.grade+'</b></td><td><button class="del" onclick="deleteResult(\''+x.id+'\')">Futa</button></td></tr>';
+}).join('')||'<tr><td colspan="6">Hakuna matokeo bado.</td></tr>';
+}
+async function deleteResult(id){
+if(confirm('Una uhakika?')){await fetch(SB_URL+'/rest/v1/exam_results?id=eq.'+id,{method:'DELETE',headers:headers()});loadResults();}
 }
 function renderStudents(){
 let q=(document.getElementById('search').value||'').toLowerCase();let html='';
