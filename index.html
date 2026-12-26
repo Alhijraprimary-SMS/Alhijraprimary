@@ -38,6 +38,7 @@ td{border-bottom:1px solid #ddd;padding:10px}
 .wrap{overflow-x:auto}
 #menuBtn{display:none;position:fixed;top:12px;left:12px;z-index:100;background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:22px;cursor:pointer}
 @media(max-width:800px){.side{left:-260px}.side.open{left:0}.main{margin-left:0;padding:65px 15px 15px}#menuBtn{display:block}}
+@media print{.side,#menuBtn,.top,.btn{display:none!important}.main{margin:0;padding:0}.page{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -91,7 +92,8 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <thead><tr><th>Jina / Name</th><th>Jinsia / Gender</th><th>Darasa / Class</th><th>Mzazi / Parent</th><th>Simu / Phone</th><th>Futa / Delete</th></tr></thead>
 <tbody id="studentList"></tbody>
 </table></div>
-</div><div class="page" id="classes"><h2>Madarasa / Classes</h2><label>Chagua Darasa</label><select id="cClass" onchange="renderClassStudents()"></select><p id="classSummary"></p><button class="btn" onclick="window.print()">PRINT LIST</button><div class="wrap"><table><thead><tr><th>Na.</th><th>Jina</th><th>Jinsia</th><th>Mzazi</th><th>Simu</th></tr></thead><tbody id="classList"></tbody></table></div></div>
+</div>
+<div class="page" id="classes"><h2>Madarasa / Classes</h2><label>Chagua Darasa</label><select id="cClass" onchange="renderClassStudents()"></select><p id="classSummary"></p><button class="btn" onclick="window.print()">PRINT LIST</button><div class="wrap"><table><thead><tr><th>Na.</th><th>Jina</th><th>Jinsia</th><th>Mzazi</th><th>Simu</th></tr></thead><tbody id="classList"></tbody></table></div></div>
 <div class="page" id="staff">
 <h2>Sajili Staff / Non-Staff</h2>
 <label>Aina / Category</label><select id="tType"><option value="">Chagua aina / Select category</option><option>Staff</option><option>Non-Staff</option></select>
@@ -131,37 +133,44 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <tbody id="resultList"></tbody>
 </table></div>
 </div>
-  <div class="page" id="fees"><h2>Ada na Malipo / Fees</h2><label>Darasa</label><select id="fClass" onchange="loadFeeStudents()"></select><label>Mwanafunzi</label><select id="fStudent"></select><label>Aina ya Malipo</label><select id="fType"><option>Ada / School Fees</option><option>Usajili / Registration</option><option>Usafiri / Transport</option><option>Chakula / Meals</option><option>Mtihani / Exam Fee</option><option>Uniform</option><option>Nyingine / Other</option></select><label>Muhula</label><select id="fTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select><label>Kiasi TZS</label><input id="fAmount" type="number"><label>Njia</label><select id="fMethod"><option>Cash</option><option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Bank</option></select><label>Tarehe</label><input id="fDate" type="date"><label>Jina la Mpokeaji</label><select id="fReceiver"><option value="">-- Chagua Mpokeaji --</option><option>ACCOUNTANT</option><option>SECRETARY</option><option>HEAD TEACHER</option><option>MANAGER</option></select><label>Bank</label><select id="fBank"><option value="">- Hakuna / Cash -</option><option>CRDB</option><option>NMB</option></select><button class="btn" onclick="addPayment()">HIFADHI MALIPO</button><h2>Orodha ya Malipo</h2><p><b>Jumla: TZS <span id="feeTotal">0</span></b></p><div class="wrap"><table><thead><tr><th>Mwanafunzi</th><th>Aina</th><th>Kiasi</th><th>Njia</th><th>Tarehe</th><th>Risiti Na.</th><th>Mpokeaji</th><th>Bank</th><th>Futa</th></tr></thead><tbody id="feeList"></tbody></table></div></div>
+<div class="page" id="fees"><h2>Ada na Malipo / Fees</h2><label>Darasa</label><select id="fClass" onchange="loadFeeStudents()"></select><label>Mwanafunzi</label><select id="fStudent"></select><label>Aina ya Malipo</label><select id="fType"><option>Ada / School Fees</option><option>Usajili / Registration</option><option>Usafiri / Transport</option><option>Chakula / Meals</option><option>Mtihani / Exam Fee</option><option>Uniform</option><option>Nyingine / Other</option></select><label>Muhula</label><select id="fTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select><label>Kiasi TZS</label><input id="fAmount" type="number"><label>Njia</label><select id="fMethod"><option>Cash</option><option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Bank</option></select><label>Tarehe</label><input id="fDate" type="date"><label>Jina la Mpokeaji</label><select id="fReceiver"><option value="">-- Chagua Mpokeaji --</option><option>ACCOUNTANT</option><option>SECRETARY</option><option>HEAD TEACHER</option><option>MANAGER</option></select><label>Bank</label><select id="fBank"><option value="">- Hakuna / Cash -</option><option>CRDB</option><option>NMB</option></select><button class="btn" onclick="addPayment()">HIFADHI MALIPO</button><h2>Orodha ya Malipo</h2><p><b>Jumla: TZS <span id="feeTotal">0</span></b></p><div class="wrap"><table><thead><tr><th>Mwanafunzi</th><th>Aina</th><th>Kiasi</th><th>Njia</th><th>Tarehe</th><th>Risiti Na.</th><th>Mpokeaji</th><th>Bank</th><th>Futa</th></tr></thead><tbody id="feeList"></tbody></table></div></div>
 <div class="page" id="reports"><h2>Reports</h2><p>Sehemu hii inakuja.</p></div>
 <div class="page" id="settings"><h2>Settings</h2><p>Sehemu hii inakuja.</p></div>
 </div></div>
 <script>
 const SB_URL='https://bgfjosqaasyafnqddcsx.supabase.co';
 const SB_KEY='sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d';
-let students=[];let staff=[];
+let students=[];let staff=[];let classesData=[];
 function headers(extra){let h={'apikey':SB_KEY,'Content-Type':'application/json'};if(extra)for(let k in extra)h[k]=extra[k];return h;}
 async function loadClasses(){
-let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name',{headers:headers()});
+let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name&order=class_name',{headers:headers()});
 let data=await r.json();
 let opts='<option value="">Chagua darasa / Select class</option>';
-data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});
+if(Array.isArray(data)){classesData=data;data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});}
 document.getElementById('sClass').innerHTML=opts;
 document.getElementById('aClass').innerHTML=opts;
-document.getElementById('eClass').innerHTML=opts;document.getElementById('fClass').innerHTML=opts;
-}
-async function loadClasses(){
-let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name',{headers:headers()});
-let data=await r.json();
-let opts='<option value="">Chagua darasa / Select class</option>';
-data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});
-document.getElementById('sClass').innerHTML=opts;
-document.getElementById('aClass').innerHTML=opts;
-document.getElementById('eClass').innerHTML=opts;document.getElementById('fClass').innerHTML=opts;
+document.getElementById('eClass').innerHTML=opts;
+document.getElementById('fClass').innerHTML=opts;
 document.getElementById('cClass').innerHTML=opts;
+}
+async function loadStudents(){
+let r=await fetch(SB_URL+'/rest/v1/students?select=*&order=full_name',{headers:headers()});
+students=await r.json();
+if(!Array.isArray(students)){alert(JSON.stringify(students));students=[];return;}
+renderStudents();renderClassStudents();
+}
+function renderStudents(){
+let q=(document.getElementById('search').value||'').toLowerCase();let html='';
+students.forEach(function(s){
+let fc=classesData.find(function(c){return String(c.id)===String(s.class_id);});let cls=fc?fc.class_name:'';
+if((s.full_name||'').toLowerCase().includes(q))html+='<tr><td>'+s.full_name+'</td><td>'+(s.gender||'')+'</td><td>'+cls+'</td><td>'+(s.parent_name||'')+'</td><td>'+(s.parent_phone||'')+'</td><td><button class="del" onclick="deleteStudent(\''+s.id+'\')">Futa</button></td></tr>';
+});
+document.getElementById('studentList').innerHTML=html||'<tr><td colspan="6">Hakuna mwanafunzi bado.</td></tr>';
+document.getElementById('countStudents').textContent=students.length;
 }
 function renderClassStudents(){
 let cid=document.getElementById('cClass').value;
-let list=students.filter(function(s){return s.class_id===cid;});
+let list=students.filter(function(s){return String(s.class_id)===String(cid);});
 let boys=list.filter(function(s){return s.gender==='Mvulana';}).length;
 let girls=list.filter(function(s){return s.gender==='Msichana';}).length;
 document.getElementById('classSummary').innerHTML='<b>Jumla: '+list.length+' | Wavulana: '+boys+' | Wasichana: '+girls+'</b>';
@@ -180,8 +189,10 @@ function login(){
 if(document.getElementById('user').value.trim()==='admin'&&document.getElementById('pass').value.trim()==='admin123'){
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
-document.getElementById('aDate').value=new Date().toISOString().slice(0,10);document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
-loadClasses();loadStudents().then(loadResults);loadStaff();loadPayments();
+document.getElementById('aDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
+loadClasses().then(function(){loadStudents().then(function(){loadResults();loadPayments();});});
+loadStaff();
 }else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
 function forgot(){alert('Wasiliana na msimamizi wa mfumo.');}
@@ -194,16 +205,19 @@ else document.getElementById(id).style.display='block';
 document.getElementById('pageTitle').textContent=btn.textContent.trim();
 document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active')});
 btn.classList.add('active');document.getElementById('side').classList.remove('open');
+if(id==='classes')renderClassStudents();
 }
-async function addStudent(){async function loadStudents(){let r=await sb.from('students').select('*').order('name');if(r.error){alert(r.error.message);return}students=r.data||[];renderStudents();let cs=[...new Set(students.map(s=>s.class).filter(Boolean))];if(!cs.length)cs=['Darasa la 1','Darasa la 2','Darasa la 3','Darasa la 4','Darasa la 5','Darasa la 6','Darasa la 7'];cClass.innerHTML=cs.map(c=>`<option>${c}</option>`).join('');renderClassStudents()}
-function renderStudents(){let q=(sSearch.value||'').toLowerCase(),f=fClass.value;let list=students.filter(s=>(!f||s.class==f)&&(!q||(s.name||'').toLowerCase().includes(q)));sList.innerHTML=list.map((s,i)=>`<tr><td>${i+1}</td><td>${s.name||''}</td><td>${s.gender||''}</td><td>${s.class||''}</td><td>${s.parent||''}</td><td>${s.phone||''}</td><td><button onclick="editStudent('${s.id}')">Edit</button> <button onclick="delStudent('${s.id}')">Futa</button></td></tr>`).join('')}
-function renderClassStudents(){let list=students.filter(s=>s.class==cClass.value);classSummary.textContent=cClass.value+': Wanafunzi '+list.length;classList.innerHTML=list.map((s,i)=>`<tr><td>${i+1}</td><td>${s.name||''}</td><td>${s.gender||''}</td><td>${s.parent||''}</td><td>${s.phone||''}</td></tr>`).join('')}
+async function addStudent(){
 let body={admission_number:'AH-'+Date.now(),full_name:document.getElementById('sName').value.trim(),gender:document.getElementById('sGender').value,date_of_birth:document.getElementById('sDob').value||null,class_id:document.getElementById('sClass').value||null,parent_name:document.getElementById('sParent').value.trim(),parent_phone:document.getElementById('sPhone').value.trim(),address:document.getElementById('sAddress').value.trim()};
 if(!body.full_name||!body.gender||!body.class_id){alert('Jaza jina, jinsia na darasa.');return;}
 let r=await fetch(SB_URL+'/rest/v1/students',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
-if(r.ok){alert('Mwanafunzi amehifadhiwa Supabase.');loadStudents();}
+if(r.ok){alert('Mwanafunzi amehifadhiwa Supabase.');document.getElementById('sName').value='';loadStudents();}
 else{alert('Imeshindikana: '+await r.text());}
 }
+async function deleteStudent(id){
+if(confirm('Una uhakika unataka kumfuta?')){
+await fetch(SB_URL+'/rest/v1/students?id=eq.'+id,{method:'DELETE',headers:headers()});loadStudents();
+}}
 async function addStaff(){
 let body={full_name:document.getElementById('tName').value.trim(),gender:document.getElementById('tGender').value,staff_type:document.getElementById('tType').value,role:document.getElementById('tRole').value,phone:document.getElementById('tPhone').value.trim()};
 if(!body.full_name||!body.staff_type||!body.role){alert('Chagua aina, andika jina na uchague kazi');return;}
@@ -211,9 +225,13 @@ let r=await fetch(SB_URL+'/rest/v1/staff',{method:'POST',headers:headers({'Prefe
 if(r.ok){alert('Amehifadhiwa');loadStaff();}
 else{alert('Imeshindikana: '+await r.text());}
 }
+async function deleteStaff(id){
+if(confirm('Una uhakika unataka kumfuta?')){
+await fetch(SB_URL+'/rest/v1/staff?id=eq.'+id,{method:'DELETE',headers:headers()});loadStaff();
+}}
 function loadAttStudents(){
 let cid=document.getElementById('aClass').value;
-let list=students.filter(function(s){return s.class_id===cid;});
+let list=students.filter(function(s){return String(s.class_id)===String(cid);});
 document.getElementById('attList').innerHTML=list.map(function(s){
 return '<tr><td>'+s.full_name+'</td><td><select class="attStatus" data-id="'+s.id+'"><option value="Present">Yupo / Present</option><option value="Absent">Hayupo / Absent</option><option value="Late">Amechelewa / Late</option></select></td></tr>';
 }).join('')||'<tr><td colspan="2">Hakuna mwanafunzi darasa hili.</td></tr>';
@@ -233,7 +251,7 @@ else{alert('Imeshindikana: '+await r.text());}
 }
 function loadExamStudents(){
 let cid=document.getElementById('eClass').value;
-let list=students.filter(function(s){return s.class_id===cid;});
+let list=students.filter(function(s){return String(s.class_id)===String(cid);});
 document.getElementById('eStudent').innerHTML='<option value="">Chagua mwanafunzi</option>'+list.map(function(s){return '<option value="'+s.id+'">'+s.full_name+'</option>';}).join('');
 }
 function gradeOf(m){return m>=75?'A':m>=65?'B':m>=50?'C':m>=35?'D':'F';}
@@ -248,6 +266,7 @@ else alert('Imeshindikana: '+await r.text());
 async function loadResults(){
 let r=await fetch(SB_URL+'/rest/v1/exam_results?select=*&order=created_at.desc',{headers:headers()});
 let data=await r.json();
+if(!Array.isArray(data))return;
 document.getElementById('resultList').innerHTML=data.map(function(x){
 let st=students.find(function(s){return s.id===x.student_id;});
 return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.subject+'</td><td>'+x.exam_type+'</td><td>'+x.marks+'</td><td><b>'+x.grade+'</b></td><td><button class="del" onclick="deleteResult(\''+x.id+'\')">Futa</button></td></tr>';
@@ -256,27 +275,11 @@ return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.subject+'</td><td>'+x.exam_
 async function deleteResult(id){
 if(confirm('Una uhakika?')){await fetch(SB_URL+'/rest/v1/exam_results?id=eq.'+id,{method:'DELETE',headers:headers()});loadResults();}
 }
-function renderStudents(){
-let q=(document.getElementById('search').value||'').toLowerCase();let html='';
-students.forEach(function(s){
-let cls=s.classes?s.classes.class_name:'';
-if(s.full_name.toLowerCase().includes(q))html+='<tr><td>'+s.full_name+'</td><td>'+(s.gender||'')+'</td><td>'+cls+'</td><td>'+(s.parent_name||'')+'</td><td>'+(s.parent_phone||'')+'</td><td><button class="del" onclick="deleteStudent(\''+s.id+'\')">Futa</button></td></tr>';
-});
-document.getElementById('studentList').innerHTML=html||'<tr><td colspan="6">Hakuna mwanafunzi bado.</td></tr>';
-document.getElementById('countStudents').textContent=students.length;
-}
-async function deleteStudent(id){
-if(confirm('Una uhakika unataka kumfuta?')){
-await fetch(SB_URL+'/rest/v1/students?id=eq.'+id,{method:'DELETE',headers:headers()});loadStudents();
-}}
-async function deleteStaff(id){
-if(confirm('Una uhakika unataka kumfuta?')){
-await fetch(SB_URL+'/rest/v1/staff?id=eq.'+id,{method:'DELETE',headers:headers()});loadStaff();
-}}
-function loadFeeStudents(){let list=students.filter(function(s){return s.class_id===document.getElementById('fClass').value;});document.getElementById('fStudent').innerHTML='<option value="">Chagua mwanafunzi</option>'+list.map(function(s){return '<option value="'+s.id+'">'+s.full_name+'</option>';}).join('');}
-async function addPayment(){let body={student_id:document.getElementById('fStudent').value,class_id:document.getElementById('fClass').value,payment_type:document.getElementById('fType').value,term:document.getElementById('fTerm').value,amount:Number(document.getElementById('fAmount').value),method:document.getElementById('fMethod').value,payment_date:document.getElementById('fDate').value,receipt_no:'RC-'+Date.now(),received_by_name:document.getElementById('fReceiver').value,bank_name:document.getElementById('fBank').value};if(!body.student_id||!body.amount){alert('Chagua mwanafunzi na andika kiasi');return;}let r=await fetch(SB_URL+'/rest/v1/fee_payments',{method:'POST',headers:Object.assign(headers(),{'Content-Type':'application/json','Prefer':'return=minimal'}),body:JSON.stringify(body)});if(r.ok){alert('Malipo yamehifadhiwa');loadPayments();}else{alert('Imeshindikana: '+await r.text());}}
-async function loadPayments(){let r=await fetch(SB_URL+'/rest/v1/fee_payments?select=*&order=created_at.desc',{headers:headers()});let data=await r.json();let total=0;document.getElementById('feeList').innerHTML=data.map(function(x){total+=Number(x.amount||0);let st=students.find(function(s){return s.id===x.student_id;});return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.payment_type+'</td><td>'+Number(x.amount).toLocaleString()+'</td><td>'+x.method+'</td><td>'+x.payment_date+'</td><td>'+(x.receipt_no||'')+'</td><td>'+(x.received_by_name||'')+'</td><td>'+(x.bank_name||'')+'</td><td><button class="del" onclick="deletePayment(\''+x.id+'\')">Futa</button></td></tr>';}).join('')||'<tr><td colspan="6">Hakuna malipo bado.</td></tr>';document.getElementById('feeTotal').textContent=total.toLocaleString();}
-async function deletePayment(id){if(confirm('Una uhakika?')){await fetch(SB_URL+'/rest/v1/fee_payments?id=eq.'+id,{method:'DELETE',headers:headers()});loadPayments();}}function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
+function loadFeeStudents(){let list=students.filter(function(s){return String(s.class_id)===String(document.getElementById('fClass').value);});document.getElementById('fStudent').innerHTML='<option value="">Chagua mwanafunzi</option>'+list.map(function(s){return '<option value="'+s.id+'">'+s.full_name+'</option>';}).join('');}
+async function addPayment(){let body={student_id:document.getElementById('fStudent').value,class_id:document.getElementById('fClass').value,payment_type:document.getElementById('fType').value,term:document.getElementById('fTerm').value,amount:Number(document.getElementById('fAmount').value),method:document.getElementById('fMethod').value,payment_date:document.getElementById('fDate').value,receipt_no:'RC-'+Date.now(),received_by_name:document.getElementById('fReceiver').value,bank_name:document.getElementById('fBank').value};if(!body.student_id||!body.amount){alert('Chagua mwanafunzi na andika kiasi');return;}let r=await fetch(SB_URL+'/rest/v1/fee_payments',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});if(r.ok){alert('Malipo yamehifadhiwa');loadPayments();}else{alert('Imeshindikana: '+await r.text());}}
+async function loadPayments(){let r=await fetch(SB_URL+'/rest/v1/fee_payments?select=*&order=created_at.desc',{headers:headers()});let data=await r.json();if(!Array.isArray(data))return;let total=0;document.getElementById('feeList').innerHTML=data.map(function(x){total+=Number(x.amount||0);let st=students.find(function(s){return s.id===x.student_id;});return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.payment_type+'</td><td>'+Number(x.amount).toLocaleString()+'</td><td>'+x.method+'</td><td>'+x.payment_date+'</td><td>'+(x.receipt_no||'')+'</td><td>'+(x.received_by_name||'')+'</td><td>'+(x.bank_name||'')+'</td><td><button class="del" onclick="deletePayment(\''+x.id+'\')">Futa</button></td></tr>';}).join('')||'<tr><td colspan="9">Hakuna malipo bado.</td></tr>';document.getElementById('feeTotal').textContent=total.toLocaleString();}
+async function deletePayment(id){if(confirm('Una uhakika?')){await fetch(SB_URL+'/rest/v1/fee_payments?id=eq.'+id,{method:'DELETE',headers:headers()});loadPayments();}}
+function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
 </script>
 </body>
 </html>
