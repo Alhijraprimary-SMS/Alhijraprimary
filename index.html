@@ -165,7 +165,7 @@ function login(){
 if(document.getElementById('user').value.trim()==='admin'&&document.getElementById('pass').value.trim()==='admin123'){
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
-document.getElementById('aDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('aDate').value=new Date().toISOString().slice(0,10);document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
 loadClasses();loadStudents().then(loadResults);loadStaff();
 }else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
