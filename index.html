@@ -191,5 +191,5 @@ if(!confirm('Una uhakika unataka kufuta?'))return;
 await fetch(SB_URL+'/rest/v1/staff?id=eq.'+id,{method:'DELETE',headers:headers()});
 loadStaff();
 document.getElementById('sJob').innerHTML+='<option value="Mtaaluma">Mtaaluma</option>';  }showPage=function(id){oldShowPage(id);if(id==='staff')loadStaff();};</script>
-<script>document.getElementById('sJob').innerHTML+='<option value="Mtaaluma">Mtaaluma</option>';</script></body>
+<script>document.getElementById('sJob').innerHTML+='<option value="Mtaaluma">Mtaaluma</option>';</script><script>window.onerror=function(m,s,l){alert('Error mstari '+l+': '+m);};</script></body>
 </html>
