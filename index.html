@@ -2165,6 +2165,16 @@ window.saveSig=function(i,who){
  a[i][who]=c.toDataURL();set('ruhusa',a);renderRuhusa();alert('Saini imehifadhiwa')};
 add();
 })();
+</script><script>
+setInterval(function(){
+ var d=document.getElementById('dashboard');
+ var u=document.getElementById('user');
+ if(d&&u&&d.offsetParent!==null){
+  var box=u.closest('div');
+  while(box&&box.parentElement&&box.parentElement!==document.body)box=box.parentElement;
+  if(box)box.style.display='none';
+ }
+},500);
 </script>
 </body>
 </html>
