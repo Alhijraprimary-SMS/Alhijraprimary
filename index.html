@@ -631,7 +631,46 @@ window.addEventListener('load',async function(){
   showPage('teacherPortal',navBtn);
  }
 });
-  </script>
+  </script><script>
+async function loadReports(){
+  var box=document.getElementById('reportList');
+  if(!box) return;
+  try{
+    var r=await fetch(SB_URL+'/rest/v1/lesson_reports?select=*&order=created_at.desc',{headers:headers()});
+    var data=await r.json();
+    if(!Array.isArray(data)){
+      box.innerHTML='Hitilafu: '+JSON.stringify(data);
+      return;
+    }
+    if(!data.length){
+      box.innerHTML='Hakuna ripoti bado.';
+      return;
+    }
+    box.innerHTML=data.map(function(x){
+      var d=x.details||{};
+      if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){}}
+      return '<div style="border:1px solid #b9d2ee;border-radius:10px;padding:12px;margin:8px 0">'
+        +'<b>'+esc(x.teacher_name)+' - '+esc(x.class_name)+'</b><br>'
+        +'Tarehe: '+esc(x.report_date)+' | Imetumwa kwa: '+esc(x.sent_to)+'<br>'
+        +(d.somo?'Somo: '+esc(d.somo)+'<br>':'')
+        +(d.maelezo?esc(d.maelezo):'')
+        +'</div>';
+    }).join('');
+  }catch(e){
+    box.innerHTML='Imeshindikana kupakia: '+e.message;
+  }
+}
+setInterval(function(){
+  var portal=document.getElementById('teacherPortal');
+  if(!portal || document.getElementById('reportList')) return;
+  var d=document.createElement('div');
+  d.innerHTML='<h3>📩 Ripoti za Walimu</h3>'
+    +'<button class="btn" onclick="loadReports()">PAKIA UPYA RIPOTI</button>'
+    +'<div id="reportList">Inapakia...</div>';
+  portal.appendChild(d);
+  loadReports();
+},1000);
+</script>
  <script>
 // Onyesha ripoti chini ya Teacher Portal 
    setInterval(function(){
