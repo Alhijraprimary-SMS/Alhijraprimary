@@ -719,6 +719,89 @@ setInterval(function(){
   +'<div id="reportList" style="margin-top:16px">Inapakia...</div>';
   portal.appendChild(d);loadReports();
 },500);
+</script><style>
+.rpHead{background:linear-gradient(135deg,#0b5cad,#083f7d);color:#fff;border-radius:14px;padding:16px;margin:-18px -18px 16px}
+.rpHead h3{color:#fff!important;margin:0!important}
+.rpHead p{margin:5px 0 0;opacity:.9;font-size:14px}
+.rpSent{background:#e6f7ee;color:#0a8a4a;border-radius:20px;padding:4px 11px;font-size:13px;font-weight:bold;float:right}
+.rpGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;font-size:14px}
+.rpGrid span{color:#666;display:block}
+.rpDetail{background:#eef5fd;border-radius:10px;padding:11px;margin-top:9px}
+.rpActions{text-align:right;margin-top:10px}
+.rpActions button{background:none;border:0;color:#0b5cad;font-weight:bold;font-size:15px;cursor:pointer}
+.rpCount{text-align:right;color:#888;font-size:13px}
+</style>
+<script>
+loadReports=async function(){
+  var box=document.getElementById('reportList');if(!box)return;
+  var r=await fetch(SB_URL+'/rest/v1/lesson_reports?select=*&order=created_at.desc',{headers:headers()});
+  var data=await r.json();if(!Array.isArray(data))return;
+  window._reports=data;
+  box.innerHTML='<h3 style="color:#083f7d">Ripoti Zilizotumwa</h3>'+(data.length?data.map(function(x,i){
+    var d=x.details||{};
+    return '<div class="rpItem"><span class="rpSent">✓ Imetumwa</span><b>📄 '+esc(x.teacher_name)+'</b>'
+    +'<div class="rpMeta">👥 '+esc(x.class_name)+'</div>'
+    +'<div class="rpGrid"><div><span>📅 Tarehe:</span><b>'+esc(x.report_date)+'</b></div>'
+    +'<div><span>👤 Kwa:</span><b>'+esc(x.sent_to)+'</b></div>'
+    +'<div><span>📖 Somo:</span><b>'+esc(d.somo||'')+'</b></div></div>'
+    +'<div class="rpDetail">📝 '+esc(d.maelezo||'')+'</div>'
+    +'<div class="rpActions"><button onclick="viewReport('+i+')">👁 Angalia</button>'
+    +'<button onclick="shareReport('+i+')">↗ Shiriki</button></div></div>';
+  }).join(''):'<p>Hakuna ripoti bado.</p>');
+};
+function viewReport(i){var x=window._reports[i],d=x.details||{};
+  alert(x.teacher_name+' - '+x.class_name+'\nTarehe: '+x.report_date+'\nKwa: '+x.sent_to+'\nSomo: '+(d.somo||'')+'\n\n'+(d.maelezo||''));}
+function shareReport(i){var x=window._reports[i],d=x.details||{};
+  var t='Ripoti: '+x.teacher_name+', '+x.class_name+', Somo: '+(d.somo||'')+' - '+(d.maelezo||'');
+  if(navigator.share)navigator.share({text:t});
+  else window.open('https://wa.me/?text='+encodeURIComponent(t));}
+setInterval(function(){
+  var card=document.querySelector('.rpCard');
+  if(!card||card.dataset.v2)return;
+  card.dataset.v2='1';
+  var name=myTeacher?myTeacher.full_name:'Mwalimu';
+  card.querySelector('h3').outerHTML='<div class="rpHead"><h3>📩 Ripoti za Walimu</h3><p>Karibu, '+esc(name)+'<br>Tuma ripoti yako kwa Mtaaluma au Mkuu wa Shule.</p></div>';
+  var ta=document.getElementById('rpDetails');
+  ta.maxLength=500;ta.placeholder='Andika maelezo ya ripoti hapa...';
+  var c=document.createElement('div');c.className='rpCount';c.id='rpCount';c.textContent='0/500';
+  ta.after(c);
+  ta.oninput=function(){c.textContent=ta.value.length+'/500';};
+  document.querySelector('.rpBtn').innerHTML='✈ TUMA RIPOTI';
+  loadReports();
+},600);
+</script><style>
+.rpNav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d6e6f7;display:none;justify-content:space-around;padding:9px 0 12px;z-index:999;box-shadow:0 -3px 14px rgba(8,63,125,.12)}
+.rpNav button{background:none;border:0;color:#666;font-size:13px;cursor:pointer}
+.rpNav button b{display:block;font-size:21px}
+.rpNav button.on{color:#0b5cad;font-weight:bold}
+#teacherPortal{padding-bottom:95px}
+</style>
+<script>
+setInterval(function(){
+  var portal=document.getElementById('teacherPortal');
+  if(!portal)return;
+  var nav=document.getElementById('rpNav');
+  if(!nav){
+    nav=document.createElement('div');nav.className='rpNav';nav.id='rpNav';
+    nav.innerHTML=
+    '<button onclick="rpGo(this,\'top\')"><b>🏠</b>Nyumbani</button>'
+    +'<button class="on" onclick="rpGo(this,\'report\')"><b>📩</b>Ripoti</button>'
+    +'<button onclick="rpGo(this,\'timetable\')"><b>🗓️</b>Ratiba</button>'
+    +'<button onclick="rpGo(this,\'profile\')"><b>👤</b>Wasifu</button>';
+    document.body.appendChild(nav);
+  }
+  nav.style.display=(portal.style.display!=='none')?'flex':'none';
+},600);
+function rpGo(btn,where){
+  document.querySelectorAll('.rpNav button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  if(where==='top')window.scrollTo({top:0,behavior:'smooth'});
+  if(where==='report'){var c=document.querySelector('.rpCard');if(c)c.scrollIntoView({behavior:'smooth'});}
+  if(where==='timetable'){var t=document.getElementById('ttList');if(t)t.scrollIntoView({behavior:'smooth'});}
+  if(where==='profile'){
+    alert(myTeacher?('👤 '+myTeacher.full_name+'\nDarasa: '+(myClass?myClass.class_name:'-')+'\nSomo: '+(myTeacher.subject||'-')+'\nSimu: '+(myTeacher.phone||'-')):'Chagua jina lako kwanza juu');
+  }
+}
 </script>
  <script>
 // Onyesha ripoti chini ya Teacher Portal 
