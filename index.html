@@ -632,5 +632,17 @@ window.addEventListener('load',async function(){
  }
 });
   </script>
+ <script>
+// Onyesha ripoti chini ya Teacher Portal 
+   setInterval(function(){
+   
+  var portal=document.getElementById('teacherPortal');
+  if(!portal || document.getElementById('reportList')) return;
+  var d=document.createElement('div');
+  d.innerHTML='<h3>📩 Ripoti za Walimu</h3><div id="reportList">Inapakia...</div>';
+  portal.appendChild(d);
+  if(typeof loadReports==='function') loadReports();
+},1000);
+</script>
 </body>
 </html>
