@@ -2175,6 +2175,73 @@ setInterval(function(){
   if(box)box.style.display='none';
  }
 },500);
-</script>
+</script><script>
+(function(){
+function get(k){return JSON.parse(localStorage.getItem(k)||'[]')}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function grade(m){return m>=81?'A':m>=61?'B':m>=41?'C':m>=21?'D':'F'}
+var box=document.createElement('div');box.id='matokeoBox';
+box.style.cssText='background:#fff;border:2px solid #0a8a4a;border-radius:14px;padding:18px;margin:18px 0';
+box.innerHTML='<h3>📝 MFUMO WA MATOKEO</h3>'
++'<p><b>1.</b> Chagua Darasa &nbsp; <b>2.</b> Chagua Somo &nbsp; <b>3.</b> Jaza Alama</p>'
++'<label>Darasa</label><select id="mClass">'
++'<option>Darasa la 1</option><option>Darasa la 2</option><option>Darasa la 3</option>'
++'<option>Darasa la 4</option><option>Darasa la 5</option><option>Darasa la 6</option><option>Darasa la 7</option></select>'
++'<label>Somo</label><select id="mSubject">'
++'<option>Kiswahili</option><option>English</option><option>Hisabati</option>'
++'<option>Sayansi</option><option>Maarifa ya Jamii</option><option>Uraia na Maadili</option>'
++'<option>Stadi za Kazi</option><option>Elimu ya Dini</option></select>'
++'<label>Namba ya Shule</label><input id="mSchoolNo" placeholder="Andika namba ya shule">'
++'<div id="mRows"></div>'
++'<button class="btn btn2" onclick="addMarkRow()">➕ ONGEZA MWANAFUNZI</button>'
++'<button class="btn" onclick="submitMarks()">✅ 4. TUMA ALAMA</button>'
++'<div id="mReport"></div>';
+var target=document.getElementById('exams')||document.getElementById('dashboard')||document.body;
+target.appendChild(box);
+
+window.addMarkRow=function(name,mark){
+ var d=document.createElement('div');
+ d.innerHTML='<input class="mName" placeholder="Jina la mwanafunzi" value="'+(name||'')+'">'
+ +'<input class="mMark" type="number" min="0" max="100" placeholder="Alama 0-100" value="'+(mark||'')+'">';
+ document.getElementById('mRows').appendChild(d);
+};
+for(var i=0;i<5;i++)addMarkRow();
+
+window.submitMarks=function(){
+ var rows=[];
+ document.querySelectorAll('#mRows > div').forEach(function(r){
+  var n=r.querySelector('.mName').value.trim();
+  var m=Number(r.querySelector('.mMark').value);
+  if(n&&m>=0&&m<=100)rows.push({name:n,mark:m,grade:grade(m)});
+ });
+ if(!rows.length)return alert('Jaza jina na alama angalau mwanafunzi mmoja');
+ rows.sort(function(a,b){return b.mark-a.mark});
+ rows.forEach(function(r,i){r.rank=i+1});
+ var data={darasa:mClass.value,somo:mSubject.value,namba:mSchoolNo.value,rows:rows,
+  tarehe:new Date().toLocaleDateString()};
+ var all=get('matokeo');all.unshift(data);set('matokeo',all);
+ showReport(data);alert('Alama zimetumwa, mfumo umepanga matokeo');
+};
+window.showReport=function(d){
+ document.getElementById('mReport').innerHTML=
+ '<div id="printReport" style="border:2px solid #0b5cad;padding:16px;margin-top:16px">'
+ +'<h3 style="text-align:center">ALHIJRA PRIMARY SCHOOL</h3>'
+ +'<h4 style="text-align:center">RIPOTI YA MATOKEO YA WANAFUNZI</h4>'
+ +'<p>Darasa: <b>'+d.darasa+'</b> | Somo: <b>'+d.somo+'</b><br>'
+ +'Namba ya Shule: <b>'+(d.namba||'-')+'</b> | Tarehe: '+d.tarehe+'</p>'
+ +'<table border="1" cellspacing="0" cellpadding="7" style="width:100%;border-collapse:collapse">'
+ +'<tr><th>Nafasi</th><th>Jina la Mwanafunzi</th><th>Alama</th><th>Grade</th></tr>'
+ +d.rows.map(function(r){return '<tr><td>'+r.rank+'</td><td>'+r.name+'</td><td>'+r.mark+'</td><td>'+r.grade+'</td></tr>'}).join('')
+ +'</table><p>Mwalimu wa Darasa: .................... &nbsp; Admin: ....................</p></div>'
+ +'<button class="btn btn3" onclick="printReport()">🖨️ 6. CHAPISHA RIPOTI</button>';
+};
+window.printReport=function(){
+ var w=window.open('','_blank');
+ w.document.write(document.getElementById('printReport').outerHTML);
+ w.document.close();w.print();
+};
+var old=get('matokeo');if(old.length)showReport(old[0]);
+})();
+  </script>
 </body>
 </html>
