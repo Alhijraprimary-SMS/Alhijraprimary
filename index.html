@@ -190,6 +190,6 @@ async function deleteStaff(id){
 if(!confirm('Una uhakika unataka kufuta?'))return;
 await fetch(SB_URL+'/rest/v1/staff?id=eq.'+id,{method:'DELETE',headers:headers()});
 loadStaff();
-  }showPage=function(id){oldShowPage(id);if(id==='staff')loadStaff();};</script>
+document.getElementById('sJob').innerHTML+='<option value="Mtaaluma">Mtaaluma</option>';  }showPage=function(id){oldShowPage(id);if(id==='staff')loadStaff();};</script>
 </body>
 </html>
