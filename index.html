@@ -849,6 +849,54 @@ async function delAdminReport(id){
   await fetch(SB_URL+'/rest/v1/lesson_reports?id=eq.'+id,{method:'DELETE',headers:headers()});
   loadAdminReports();if(typeof loadReports==='function')loadReports();
 }
+</script><script>
+async function saveReply(id){
+  var type=document.getElementById('act-'+id).value;
+  var amt=document.getElementById('amt-'+id).value;
+  var body={
+    comment:document.getElementById('cmt-'+id).value,
+    commented_by:document.getElementById('by-'+id).value,
+    commented_at:new Date().toISOString(),
+    action_type:type,
+    amount:(type==='Faini'||type==='Bonus')?Number(amt):null,
+    action_date:document.getElementById('dt-'+id).value||null,
+    action_time:document.getElementById('tm-'+id).value||null
+  };
+  if((type==='Faini'||type==='Bonus')&&(!amt||amt<5000||amt>50000)){
+    alert('Kiasi kiwe kati ya 5,000 na 50,000');return;
+  }
+  var r=await fetch(SB_URL+'/rest/v1/lesson_reports?id=eq.'+id,{
+    method:'PATCH',headers:headers(),body:JSON.stringify(body)
+  });
+  if(r.ok){alert('Jibu limetumwa kwa mwalimu ✅');loadAdminReports();}
+  else alert('Imeshindikana: '+await r.text());
+}
+var _oldLoadAdmin=loadAdminReports;
+loadAdminReports=async function(){
+  await _oldLoadAdmin();
+  (window._adminReports||[]).forEach(function(x){
+    var cards=document.querySelectorAll('#adminReportList .rpItem');
+    var card=cards[window._adminReports.indexOf(x)];if(!card)return;
+    var d=document.createElement('div');
+    d.style.cssText='margin-top:14px;border-top:1px solid #ddd;padding-top:12px';
+    d.innerHTML=
+    (x.comment?'<div class="rpDetail" style="background:#e8f5e9">💬 <b>'+esc(x.commented_by||'')+':</b> '+esc(x.comment)
+      +(x.action_type?'<br>📌 '+esc(x.action_type)+(x.amount?' - TSh '+Number(x.amount).toLocaleString():'')
+      +(x.action_date?' | 📅 '+esc(x.action_date):'')+(x.action_time?' ⏰ '+esc(x.action_time):''):'')+'</div>':'')
+    +'<label>Jibu lako</label><input id="by-'+x.id+'" value="'+esc(x.sent_to||'')+'">'
+    +'<label>Maoni kwa mwalimu</label><textarea id="cmt-'+x.id+'" rows="2" placeholder="Andika jibu...">'+esc(x.comment||'')+'</textarea>'
+    +'<label>Hatua</label><select id="act-'+x.id+'"><option>Maoni tu</option><option>Ripoti Ofisini</option><option>Faini</option><option>Bonus</option></select>'
+    +'<label>Kiasi (Faini/Bonus tu)</label><input id="amt-'+x.id+'" type="number" min="5000" max="50000" step="1000" placeholder="5000 - 50000">'
+    +'<label>Tarehe</label><input id="dt-'+x.id+'" type="date">'
+    +'<label>Muda</label><input id="tm-'+x.id+'" type="time">'
+    +'<button class="rpBtn" onclick="saveReply(\''+x.id+'\')">💬 TUMA JIBU</button>';
+    card.appendChild(d);
+    if(x.action_type)document.getElementById('act-'+x.id).value=x.action_type;
+    if(x.amount)document.getElementById('amt-'+x.id).value=x.amount;
+    if(x.action_date)document.getElementById('dt-'+x.id).value=x.action_date;
+    if(x.action_time)document.getElementById('tm-'+x.id).value=x.action_time;
+  });
+};
 </script>
  <script>
 // Onyesha ripoti chini ya Teacher Portal 
