@@ -92,15 +92,16 @@ td{border-bottom:1px solid #ddd;padding:10px}
 </table></div>
 </div>
 <div class="page" id="staff">
-<h2>Sajili Mtaaluma / Register Staff</h2>
-<label>Jina kamili / Full name</label><input id="tName" placeholder="Jina la mtaaluma">
+<h2>Sajili Staff / Non-Staff</h2>
+<label>Aina / Category</label><select id="tType"><option value="">Chagua aina / Select category</option><option>Staff</option><option>Non-Staff</option></select>
+<label>Jina kamili / Full name</label><input id="tName" placeholder="Jina kamili">
 <label>Jinsia / Gender</label><select id="tGender"><option value="">Chagua jinsia / Select gender</option><option value="Mwanamke">Mwanamke / Female</option><option value="Mwanaume">Mwanaume / Male</option></select>
-<label>Kazi / Cheo / Role</label><select id="tRole"><option value="">Chagua kazi / Select role</option><option>Teacher</option><option>Religion Teacher</option><option>Accountant</option><option>Secretary</option><option>Security</option><option>Matron</option><option>Patron</option><option>Cleaner</option></select>
+<label>Kazi / Cheo / Role</label><select id="tRole"><option value="">Chagua kazi / Select role</option><option>Teacher</option><option>Academic</option><option>Religion Teacher</option><option>Accountant</option><option>Secretary</option><option>Security</option><option>Matron</option><option>Patron</option><option>Cleaner</option><option>Cooker</option></select>
 <label>Namba ya simu / Phone</label><input id="tPhone" type="tel" placeholder="07XXXXXXXX">
-<button class="btn" onclick="addStaff()">HIFADHI MTAALUMA / SAVE STAFF</button>
-<h2 style="margin-top:30px">Orodha ya Wataaluma / Staff List</h2>
+<button class="btn" onclick="addStaff()">HIFADHI / SAVE</button>
+<h2 style="margin-top:30px">Orodha ya Staff / Non-Staff</h2>
 <div class="wrap"><table>
-<thead><tr><th>Jina / Name</th><th>Kazi / Role</th><th>Simu / Phone</th><th>Futa / Delete</th></tr></thead>
+<thead><tr><th>Jina / Name</th><th>Aina / Category</th><th>Kazi / Role</th><th>Simu / Phone</th><th>Futa / Delete</th></tr></thead>
 <tbody id="staffList"></tbody>
 </table></div>
 </div>
@@ -126,65 +127,4 @@ async function loadStudents(){
 let r=await fetch(SB_URL+'/rest/v1/students?select=*,classes(class_name)&order=created_at.desc',{headers:headers()});
 students=await r.json();renderStudents();
 }
-async function loadStaff(){
-let r=await fetch(SB_URL+'/rest/v1/staff?select=*',{headers:headers()});
-staff=await r.json();
-if(!Array.isArray(staff)){alert(JSON.stringify(staff));return;}
-document.getElementById('countStaff').textContent=staff.length;
-document.getElementById('staffList').innerHTML=staff.map(function(x){
-return '<tr><td>'+(x.full_name||'')+'</td><td>'+(x.role||'')+'</td><td>'+(x.phone||'')+'</td><td><button class="del" onclick="deleteStaff(\''+x.id+'\')">Futa</button></td></tr>';
-}).join('')||'<tr><td colspan="4">Hakuna mtaaluma bado.</td></tr>';
-}
-function login(){
-if(document.getElementById('user').value.trim()==='admin'&&document.getElementById('pass').value.trim()==='admin123'){
-document.getElementById('loginBox').style.display='none';
-document.getElementById('app').style.display='block';
-loadClasses();loadStudents();loadStaff();
-}else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
-}
-function forgot(){alert('Wasiliana na msimamizi wa mfumo.');}
-function toggleMenu(){document.getElementById('side').classList.toggle('open');}
-function showPage(id,btn){
-document.getElementById('dashboard').style.display='none';
-document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
-if(id==='dashboard')document.getElementById('dashboard').style.display='block';
-else document.getElementById(id).style.display='block';
-document.getElementById('pageTitle').textContent=btn.textContent.trim();
-document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active')});
-btn.classList.add('active');document.getElementById('side').classList.remove('open');
-}
-async function addStudent(){
-let body={admission_number:'AH-'+Date.now(),full_name:document.getElementById('sName').value.trim(),gender:document.getElementById('sGender').value,date_of_birth:document.getElementById('sDob').value||null,class_id:document.getElementById('sClass').value||null,parent_name:document.getElementById('sParent').value.trim(),parent_phone:document.getElementById('sPhone').value.trim(),address:document.getElementById('sAddress').value.trim()};
-if(!body.full_name||!body.gender||!body.class_id){alert('Jaza jina, jinsia na darasa.');return;}
-let r=await fetch(SB_URL+'/rest/v1/students',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
-if(r.ok){alert('Mwanafunzi amehifadhiwa Supabase.');loadStudents();}
-else{alert('Imeshindikana: '+await r.text());}
-}
-async function addStaff(){
-let body={full_name:document.getElementById('tName').value.trim(),role:document.getElementById('tRole').value,phone:document.getElementById('tPhone').value.trim()};
-if(!body.full_name||!body.role){alert('Andika jina na uchague kazi');return;}
-let r=await fetch(SB_URL+'/rest/v1/staff',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
-if(r.ok){alert('Mtaaluma amehifadhiwa');loadStaff();}
-else{alert('Imeshindikana: '+await r.text());}
-}
-function renderStudents(){
-let q=(document.getElementById('search').value||'').toLowerCase();let html='';
-students.forEach(function(s){
-let cls=s.classes?s.classes.class_name:'';
-if(s.full_name.toLowerCase().includes(q))html+='<tr><td>'+s.full_name+'</td><td>'+(s.gender||'')+'</td><td>'+cls+'</td><td>'+(s.parent_name||'')+'</td><td>'+(s.parent_phone||'')+'</td><td><button class="del" onclick="deleteStudent(\''+s.id+'\')">Futa</button></td></tr>';
-});
-document.getElementById('studentList').innerHTML=html||'<tr><td colspan="6">Hakuna mwanafunzi bado.</td></tr>';
-document.getElementById('countStudents').textContent=students.length;
-}
-async function deleteStudent(id){
-if(confirm('Una uhakika unataka kumfuta?')){
-await fetch(SB_URL+'/rest/v1/students?id=eq.'+id,{method:'DELETE',headers:headers()});loadStudents();
-}}
-async function deleteStaff(id){
-if(confirm('Una uhakika unataka kumfuta?')){
-await fetch(SB_URL+'/rest/v1/staff?id=eq.'+id,{method:'DELETE',headers:headers()});loadStaff();
-}}
-function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
-</script>
-</body>
-</html>
+async
