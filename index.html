@@ -670,6 +670,55 @@ setInterval(function(){
   portal.appendChild(d);
   loadReports();
 },1000);
+</script><style>
+.rpCard{background:#fff;border:1px solid #d6e6f7;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 3px 12px rgba(8,63,125,.08)}
+.rpCard h3{color:#083f7d;margin:0 0 14px;font-size:20px}
+.rpCard label{display:block;font-weight:bold;color:#083f7d;margin:12px 0 5px}
+.rpCard select,.rpCard textarea{width:100%;padding:13px;border:1px solid #b9d2ee;border-radius:10px;font-size:16px;background:#f7fbff}
+.rpCard textarea{min-height:95px;resize:vertical}
+.rpBtn{width:100%;padding:15px;border:0;border-radius:11px;background:#0b5cad;color:#fff;font-size:17px;font-weight:bold;margin-top:16px;cursor:pointer}
+.rpItem{background:#f7fbff;border:1px solid #d6e6f7;border-left:5px solid #0b5cad;border-radius:12px;padding:14px;margin:10px 0}
+.rpItem b{color:#083f7d;font-size:16px}
+.rpMeta{color:#666;font-size:14px;margin:5px 0}
+.rpBadge{display:inline-block;background:#e3f0fd;color:#0b5cad;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:bold}
+</style>
+<script>
+async function sendReport(){
+  if(!myTeacher||!myClass)return alert('Chagua jina lako kwanza juu, mwenye darasa');
+  var somo=document.getElementById('rpSubject').value;
+  var maelezo=document.getElementById('rpDetails').value.trim();
+  var kwa=document.getElementById('rpTo').value;
+  if(!maelezo)return alert('Andika maelezo ya ripoti');
+  var body={teacher_name:myTeacher.full_name,class_name:myClass.class_name,report_date:todayStr(),sent_to:kwa,details:{somo:somo,maelezo:maelezo}};
+  var r=await fetch(SB_URL+'/rest/v1/lesson_reports',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+  if(r.ok){alert('Ripoti imetumwa kwa '+kwa+' ✅');document.getElementById('rpDetails').value='';loadReports();}
+  else alert('Imeshindikana: '+await r.text());
+}
+loadReports=async function(){
+  var box=document.getElementById('reportList');if(!box)return;
+  var r=await fetch(SB_URL+'/rest/v1/lesson_reports?select=*&order=created_at.desc',{headers:headers()});
+  var data=await r.json();
+  if(!Array.isArray(data)){box.innerHTML='Hitilafu: '+JSON.stringify(data);return;}
+  box.innerHTML=data.length?data.map(function(x){
+    var d=x.details||{};
+    return '<div class="rpItem"><b>'+esc(x.teacher_name)+' - '+esc(x.class_name)+'</b>'
+    +'<div class="rpMeta">Tarehe: '+esc(x.report_date)+' | Kwa: '+esc(x.sent_to)+'</div>'
+    +'<span class="rpBadge">'+esc(d.somo||'Ripoti')+'</span>'
+    +'<p style="margin:9px 0 0">'+esc(d.maelezo||'')+'</p></div>';
+  }).join(''):'<p>Hakuna ripoti bado.</p>';
+};
+setInterval(function(){
+  var portal=document.getElementById('teacherPortal');
+  if(!portal||document.getElementById('reportList'))return;
+  var d=document.createElement('div');d.className='rpCard';
+  d.innerHTML='<h3>📩 Ripoti za Walimu</h3>'
+  +'<label>Somo</label><select id="rpSubject"><option>Hisabati</option><option>Kiswahili</option><option>English</option><option>Sayansi</option><option>Maarifa ya Jamii</option><option>Dini</option><option>Arabic</option><option>Nyingine</option></select>'
+  +'<label>Maelezo ya Ripoti</label><textarea id="rpDetails" placeholder="Andika maelezo ya ripoti..."></textarea>'
+  +'<label>Tuma kwa</label><select id="rpTo"><option>Mtaaluma</option><option>Mkuu wa Shule</option><option>Meneja</option></select>'
+  +'<button class="rpBtn" onclick="sendReport()">TUMA RIPOTI</button>'
+  +'<div id="reportList" style="margin-top:16px">Inapakia...</div>';
+  portal.appendChild(d);loadReports();
+},500);
 </script>
  <script>
 // Onyesha ripoti chini ya Teacher Portal 
