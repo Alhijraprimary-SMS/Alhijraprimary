@@ -149,9 +149,23 @@ document.getElementById('sClass').innerHTML=opts;
 document.getElementById('aClass').innerHTML=opts;
 document.getElementById('eClass').innerHTML=opts;document.getElementById('fClass').innerHTML=opts;
 }
-async function loadStudents(){
-let r=await fetch(SB_URL+'/rest/v1/students?select=*,classes(class_name)&order=created_at.desc',{headers:headers()});
-students=await r.json();renderStudents();
+async function loadClasses(){
+let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name',{headers:headers()});
+let data=await r.json();
+let opts='<option value="">Chagua darasa / Select class</option>';
+data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});
+document.getElementById('sClass').innerHTML=opts;
+document.getElementById('aClass').innerHTML=opts;
+document.getElementById('eClass').innerHTML=opts;document.getElementById('fClass').innerHTML=opts;
+document.getElementById('cClass').innerHTML=opts;
+}
+function renderClassStudents(){
+let cid=document.getElementById('cClass').value;
+let list=students.filter(function(s){return s.class_id===cid;});
+let boys=list.filter(function(s){return s.gender==='Mvulana';}).length;
+let girls=list.filter(function(s){return s.gender==='Msichana';}).length;
+document.getElementById('classSummary').innerHTML='<b>Jumla: '+list.length+' | Wavulana: '+boys+' | Wasichana: '+girls+'</b>';
+document.getElementById('classList').innerHTML=list.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.full_name+'</td><td>'+(s.gender||'')+'</td><td>'+(s.parent_name||'')+'</td><td>'+(s.parent_phone||'')+'</td></tr>';}).join('')||'<tr><td colspan="5">Hakuna mwanafunzi kwenye darasa hili.</td></tr>';
 }
 async function loadStaff(){
 let r=await fetch(SB_URL+'/rest/v1/staff?select=*',{headers:headers()});
