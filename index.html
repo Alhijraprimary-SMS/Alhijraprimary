@@ -802,6 +802,53 @@ function rpGo(btn,where){
     alert(myTeacher?('👤 '+myTeacher.full_name+'\nDarasa: '+(myClass?myClass.class_name:'-')+'\nSomo: '+(myTeacher.subject||'-')+'\nSimu: '+(myTeacher.phone||'-')):'Chagua jina lako kwanza juu');
   }
 }
+</script><script>
+setInterval(function(){
+  if(document.getElementById('adminReports'))return;
+  var side=document.getElementById('side');if(!side)return;
+  var btn=document.createElement('button');btn.className='nav';
+  btn.textContent='📩 Ripoti za Walimu';
+  btn.onclick=function(){showPage('adminReports',btn);loadAdminReports();};
+  side.insertBefore(btn,side.children[side.children.length-1]);
+  var pg=document.createElement('div');pg.className='page';pg.id='adminReports';
+  pg.innerHTML='<div class="rpCard" style="margin:0">'
+  +'<div class="rpHead"><h3>📩 Ripoti za Walimu</h3><p>Karibu, Admin<br>Ripoti zote zilizotumwa na walimu.</p></div>'
+  +'<label>Chuja kwa</label><select id="arFilter" onchange="loadAdminReports()"><option value="">Zote</option><option>Mtaaluma</option><option>Mkuu wa Shule</option><option>Meneja</option></select>'
+  +'<label>Tafuta mwalimu / darasa</label><input id="arSearch" placeholder="Andika jina..." oninput="loadAdminReports()">'
+  +'<button class="rpBtn" onclick="loadAdminReports()">↻ PAKIA UPYA</button>'
+  +'<div id="adminReportList" style="margin-top:16px">Inapakia...</div></div>';
+  document.querySelector('.main').appendChild(pg);
+},700);
+async function loadAdminReports(){
+  var box=document.getElementById('adminReportList');if(!box)return;
+  var r=await fetch(SB_URL+'/rest/v1/lesson_reports?select=*&order=created_at.desc',{headers:headers()});
+  var data=await r.json();if(!Array.isArray(data)){box.innerHTML='Hitilafu';return;}
+  var f=document.getElementById('arFilter').value;
+  var q=(document.getElementById('arSearch').value||'').toLowerCase();
+  data=data.filter(function(x){
+    return (!f||x.sent_to===f)&&((x.teacher_name+' '+x.class_name).toLowerCase().includes(q));
+  });
+  window._adminReports=data;
+  box.innerHTML='<h3 style="color:#083f7d">Ripoti Zilizopokelewa ('+data.length+')</h3>'
+  +(data.length?data.map(function(x,i){
+    var d=x.details||{};
+    return '<div class="rpItem"><span class="rpSent">✓ Imepokelewa</span><b>📄 '+esc(x.teacher_name)+'</b>'
+    +'<div class="rpMeta">👥 '+esc(x.class_name)+'</div>'
+    +'<div class="rpGrid"><div><span>📅 Tarehe:</span><b>'+esc(x.report_date)+'</b></div>'
+    +'<div><span>👤 Kwa:</span><b>'+esc(x.sent_to)+'</b></div>'
+    +'<div><span>📖 Somo:</span><b>'+esc(d.somo||'')+'</b></div></div>'
+    +'<div class="rpDetail">📝 '+esc(d.maelezo||'')+'</div>'
+    +'<div class="rpActions"><button onclick="viewAdminReport('+i+')">👁 Angalia</button>'
+    +'<button style="color:red" onclick="delAdminReport(\''+x.id+'\')">🗑 Futa</button></div></div>';
+  }).join(''):'<p>Hakuna ripoti.</p>');
+}
+function viewAdminReport(i){var x=window._adminReports[i],d=x.details||{};
+  alert(x.teacher_name+' - '+x.class_name+'\nTarehe: '+x.report_date+'\nKwa: '+x.sent_to+'\nSomo: '+(d.somo||'')+'\n\n'+(d.maelezo||''));}
+async function delAdminReport(id){
+  if(!confirm('Una uhakika unataka kufuta ripoti hii?'))return;
+  await fetch(SB_URL+'/rest/v1/lesson_reports?id=eq.'+id,{method:'DELETE',headers:headers()});
+  loadAdminReports();if(typeof loadReports==='function')loadReports();
+}
 </script>
  <script>
 // Onyesha ripoti chini ya Teacher Portal 
