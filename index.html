@@ -166,7 +166,7 @@ if(document.getElementById('user').value.trim()==='admin'&&document.getElementBy
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
 document.getElementById('aDate').value=new Date().toISOString().slice(0,10);document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
-loadClasses();loadStudents().then(loadResults);loadStaff();
+loadClasses();loadStudents().then(loadResults);loadStaff();loadPayments();
 }else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
 function forgot(){alert('Wasiliana na msimamizi wa mfumo.');}
