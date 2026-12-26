@@ -1083,6 +1083,25 @@ setInterval(function(){
     }
   });
 },500);
-    </script>
+    </script><script>
+var _origSelect = selectMyTeacher;
+selectMyTeacher = function(){
+  var t = teachers.find(function(x){ return x.id === document.getElementById('tpTeacher').value; });
+  if(!t) return;
+  var sahihi = String(t.phone||'').replace(/\D/g,'').slice(-4);
+  if(sahihi.length < 4){
+    alert('Admin hajakuwekea namba ya simu. Mwambie akuwekee kwanza.');
+    document.getElementById('tpTeacher').value='';
+    return;
+  }
+  var pin = prompt('Weka PIN yako (namba 4 za mwisho za simu yako)');
+  if(pin !== sahihi){
+    alert('PIN si sahihi');
+    document.getElementById('tpTeacher').value='';
+    return;
+  }
+  _origSelect();
+};
+      </script>
 </body>
 </html>
