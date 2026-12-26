@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALHIJRA PRIMARY SCHOOL</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#eaf2fb;color:#222}
@@ -12,7 +14,8 @@ body{margin:0;background:#eaf2fb;color:#222}
 .login h1{font-size:22px;color:#0b5cad;margin:5px 0}
 .login p{color:#666;margin:5px 0 18px}
 input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;border-radius:9px;font-size:16px;background:#fff}
-.btn{width:100%;padding:13px;border:0;border-radius:9px;background:#0b5cad;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.btn{width:100%;padding:13px;border:0;border-radius:9px;background:#0b5cad;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;margin:5px 0}
+.btn2{background:#0a8a4a}.btn3{background:#e07b00}.btn4{background:#6a1bb0}
 .forgot{color:#0b5cad;cursor:pointer;margin-top:15px;display:inline-block}
 #err{color:red;min-height:20px}
 #app{display:none}
@@ -30,12 +33,16 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #b9d2ee;borde
 .card span{color:#666}
 .page{display:none;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .page h2{color:#083f7d;margin-top:0}
+.page h3{color:#083f7d;margin:25px 0 5px}
 label{font-weight:bold;color:#083f7d}
 table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
 th{background:#083f7d;color:#fff;padding:10px;text-align:left}
 td{border-bottom:1px solid #ddd;padding:10px}
 .del{background:red;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
 .wrap{overflow-x:auto}
+.qrbox{display:inline-block;text-align:center;margin:10px;padding:12px;border:1px solid #b9d2ee;border-radius:12px;background:#fff;vertical-align:top}
+.qrbox b{display:block;margin-top:8px;color:#083f7d}
+#reader{max-width:420px;margin:15px auto}
 #menuBtn{display:none;position:fixed;top:12px;left:12px;z-index:100;background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:22px;cursor:pointer}
 @media(max-width:800px){.side{left:-260px}.side.open{left:0}.main{margin-left:0;padding:65px 15px 15px}#menuBtn{display:block}}
 @media print{.side,#menuBtn,.top,.btn{display:none!important}.main{margin:0;padding:0}.page{box-shadow:none}}
@@ -62,6 +69,7 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <button class="nav" onclick="showPage('classes',this)">🏫 Madarasa / Classes</button>
 <button class="nav" onclick="showPage('staff',this)">👥 Staff Management</button>
 <button class="nav" onclick="showPage('attendance',this)">📋 Attendance</button>
+<button class="nav" onclick="showPage('tattendance',this)">🧑‍🏫 Teacher Attendance</button>
 <button class="nav" onclick="showPage('exams',this)">📝 Exams &amp; Results</button>
 <button class="nav" onclick="showPage('fees',this)">💰 Fees &amp; Payments</button>
 <button class="nav" onclick="showPage('reports',this)">📊 Reports</button>
@@ -74,7 +82,7 @@ td{border-bottom:1px solid #ddd;padding:10px}
 <div class="card"><b id="countStudents">0</b><span>Wanafunzi / Students</span></div>
 <div class="card"><b id="countStaff">0</b><span>Wataaluma / Staff</span></div>
 <div class="card"><b id="countAtt">0</b><span>Mahudhurio Leo / Attendance Today</span></div>
-<div class="card"><b>0</b><span>Ada Zilizolipwa / Fees Paid</span></div>
+<div class="card"><b id="countFees">0</b><span>Ada Zilizolipwa TZS / Fees Paid</span></div>
 </div></div>
 <div class="page" id="students">
 <h2>Sajili Mwanafunzi / Register Student</h2>
@@ -118,6 +126,35 @@ td{border-bottom:1px solid #ddd;padding:10px}
 </table></div>
 <button class="btn" style="margin-top:15px" onclick="saveAttendance()">HIFADHI MAHUDHURIO / SAVE ATTENDANCE</button>
 </div>
+<div class="page" id="tattendance">
+<h2>🧑‍🏫 Teacher Attendance</h2>
+<h3>Sajili Mwalimu</h3>
+<label>Jina kamili</label><input id="tcName" placeholder="Jina la mwalimu">
+<label>Simu</label><input id="tcPhone" type="tel" placeholder="07XXXXXXXX">
+<label>Email</label><input id="tcEmail" type="email" placeholder="email">
+<label>Somo / Subject</label><input id="tcSubject" placeholder="Mfano: Hisabati">
+<button class="btn" onclick="addTeacher()">HIFADHI MWALIMU</button>
+<h3>Sign In / Sign Out</h3>
+<label>Mwalimu</label><select id="tcSelect"><option value="">Chagua mwalimu</option></select>
+<label>Session</label><select id="tcSession"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+<label>Hali / Status</label><select id="tcStatus"><option>Present</option><option>Late</option><option>Absent</option><option>On Leave</option></select>
+<label>Maelezo / Notes</label><input id="tcNotes" placeholder="Maelezo (si lazima)">
+<button class="btn btn2" onclick="manualSign('in')">✅ SIGN IN</button>
+<button class="btn btn3" onclick="manualSign('out')">🚪 SIGN OUT</button>
+<h3>📷 Sign kwa QR Code</h3>
+<button class="btn" onclick="startScan()">ANZA KUSCAN QR</button>
+<button class="btn btn3" onclick="stopScan()">SIMAMISHA KAMERA</button>
+<div id="reader"></div>
+<h3>👆 Sign kwa Biometric (Fingerprint ya Simu)</h3>
+<p>Hatua ya kwanza: chagua mwalimu hapo juu, bonyeza Sajili Fingerprint, gusa kidole. Baadaye bonyeza Sign kwa Fingerprint.</p>
+<button class="btn btn4" onclick="registerBiometric()">SAJILI FINGERPRINT</button>
+<button class="btn btn4" onclick="biometricSign()">SIGN KWA FINGERPRINT</button>
+<h3>Mahudhurio ya Leo</h3>
+<div class="wrap"><table><thead><tr><th>Mwalimu</th><th>Session</th><th>Sign In</th><th>Sign Out</th><th>Hali</th><th>Notes</th></tr></thead><tbody id="tattList"></tbody></table></div>
+<h3>QR Code za Walimu (Print)</h3>
+<button class="btn" onclick="window.print()">PRINT QR CODES</button>
+<div id="qrList"></div>
+</div>
 <div class="page" id="exams">
 <h2>Matokeo / Exams &amp; Results</h2>
 <label>Darasa / Class</label><select id="eClass" onchange="loadExamStudents()"><option value="">Chagua darasa</option></select>
@@ -134,14 +171,32 @@ td{border-bottom:1px solid #ddd;padding:10px}
 </table></div>
 </div>
 <div class="page" id="fees"><h2>Ada na Malipo / Fees</h2><label>Darasa</label><select id="fClass" onchange="loadFeeStudents()"></select><label>Mwanafunzi</label><select id="fStudent"></select><label>Aina ya Malipo</label><select id="fType"><option>Ada / School Fees</option><option>Usajili / Registration</option><option>Usafiri / Transport</option><option>Chakula / Meals</option><option>Mtihani / Exam Fee</option><option>Uniform</option><option>Nyingine / Other</option></select><label>Muhula</label><select id="fTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select><label>Kiasi TZS</label><input id="fAmount" type="number"><label>Njia</label><select id="fMethod"><option>Cash</option><option>M-Pesa</option><option>Tigo Pesa</option><option>Airtel Money</option><option>Bank</option></select><label>Tarehe</label><input id="fDate" type="date"><label>Jina la Mpokeaji</label><select id="fReceiver"><option value="">-- Chagua Mpokeaji --</option><option>ACCOUNTANT</option><option>SECRETARY</option><option>HEAD TEACHER</option><option>MANAGER</option></select><label>Bank</label><select id="fBank"><option value="">- Hakuna / Cash -</option><option>CRDB</option><option>NMB</option></select><button class="btn" onclick="addPayment()">HIFADHI MALIPO</button><h2>Orodha ya Malipo</h2><p><b>Jumla: TZS <span id="feeTotal">0</span></b></p><div class="wrap"><table><thead><tr><th>Mwanafunzi</th><th>Aina</th><th>Kiasi</th><th>Njia</th><th>Tarehe</th><th>Risiti Na.</th><th>Mpokeaji</th><th>Bank</th><th>Futa</th></tr></thead><tbody id="feeList"></tbody></table></div></div>
-<div class="page" id="reports"><h2>Reports</h2><p>Sehemu hii inakuja.</p></div>
+<div class="page" id="reports">
+<h2>📊 Reports / Ripoti</h2>
+<button class="btn" onclick="window.print()">PRINT REPORT</button>
+<div id="reportSummary" style="margin-top:15px"></div>
+<h3>Wanafunzi kwa Darasa</h3>
+<div class="wrap"><table><thead><tr><th>Darasa</th><th>Wavulana</th><th>Wasichana</th><th>Jumla</th></tr></thead><tbody id="repClasses"></tbody></table></div>
+<h3>Staff kwa Kazi</h3>
+<div class="wrap"><table><thead><tr><th>Kazi / Role</th><th>Idadi</th></tr></thead><tbody id="repStaff"></tbody></table></div>
+<h3>Malipo kwa Aina</h3>
+<div class="wrap"><table><thead><tr><th>Aina ya Malipo</th><th>Idadi</th><th>Jumla TZS</th></tr></thead><tbody id="repFeeType"></tbody></table></div>
+<h3>Malipo kwa Njia</h3>
+<div class="wrap"><table><thead><tr><th>Njia</th><th>Idadi</th><th>Jumla TZS</th></tr></thead><tbody id="repFeeMethod"></tbody></table></div>
+<h3>Malipo kwa Muhula</h3>
+<div class="wrap"><table><thead><tr><th>Muhula</th><th>Idadi</th><th>Jumla TZS</th></tr></thead><tbody id="repFeeTerm"></tbody></table></div>
+<h3>Wastani wa Matokeo kwa Somo</h3>
+<div class="wrap"><table><thead><tr><th>Somo</th><th>Idadi ya Matokeo</th><th>Wastani</th></tr></thead><tbody id="repResults"></tbody></table></div>
+</div>
 <div class="page" id="settings"><h2>Settings</h2><p>Sehemu hii inakuja.</p></div>
 </div></div>
 <script>
 const SB_URL='https://bgfjosqaasyafnqddcsx.supabase.co';
 const SB_KEY='sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d';
-let students=[];let staff=[];let classesData=[];
+let students=[];let staff=[];let classesData=[];let payments=[];let results=[];let teachers=[];let tatt=[];let scanner=null;
 function headers(extra){let h={'apikey':SB_KEY,'Content-Type':'application/json'};if(extra)for(let k in extra)h[k]=extra[k];return h;}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function nowTime(){return new Date().toTimeString().slice(0,8);}
 async function loadClasses(){
 let r=await fetch(SB_URL+'/rest/v1/classes?select=id,class_name&order=class_name',{headers:headers()});
 let data=await r.json();
@@ -185,14 +240,114 @@ document.getElementById('staffList').innerHTML=staff.map(function(x){
 return '<tr><td>'+(x.full_name||'')+'</td><td>'+(x.staff_type||'')+'</td><td>'+(x.role||'')+'</td><td>'+(x.phone||'')+'</td><td><button class="del" onclick="deleteStaff(\''+x.id+'\')">Futa</button></td></tr>';
 }).join('')||'<tr><td colspan="5">Hakuna aliyesajiliwa bado.</td></tr>';
 }
+async function loadTeachers(){
+let r=await fetch(SB_URL+'/rest/v1/teachers?select=*&order=full_name',{headers:headers()});
+teachers=await r.json();
+if(!Array.isArray(teachers)){alert(JSON.stringify(teachers));teachers=[];return;}
+document.getElementById('tcSelect').innerHTML='<option value="">Chagua mwalimu</option>'+teachers.map(function(t){return '<option value="'+t.id+'">'+t.full_name+'</option>';}).join('');
+document.getElementById('qrList').innerHTML=teachers.map(function(t,i){return '<div class="qrbox"><div id="qr'+i+'"></div><b>'+t.full_name+'</b></div>';}).join('')||'<p>Hakuna mwalimu bado. Sajili kwanza.</p>';
+teachers.forEach(function(t,i){new QRCode(document.getElementById('qr'+i),{text:t.id,width:140,height:140});});
+loadTAtt();
+}
+async function addTeacher(){
+let body={full_name:document.getElementById('tcName').value.trim(),phone:document.getElementById('tcPhone').value.trim(),email:document.getElementById('tcEmail').value.trim()||null,subject:document.getElementById('tcSubject').value.trim(),status:'active',active:true};
+if(!body.full_name){alert('Andika jina la mwalimu');return;}
+let r=await fetch(SB_URL+'/rest/v1/teachers',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+if(r.ok){alert('Mwalimu amehifadhiwa');document.getElementById('tcName').value='';loadTeachers();}
+else alert('Imeshindikana: '+await r.text());
+}
+async function loadTAtt(){
+let r=await fetch(SB_URL+'/rest/v1/teacher_attendance?select=*&attendance_date=eq.'+todayStr()+'&order=created_at.desc',{headers:headers()});
+tatt=await r.json();
+if(!Array.isArray(tatt)){tatt=[];return;}
+document.getElementById('tattList').innerHTML=tatt.map(function(x){
+let t=teachers.find(function(y){return y.id===x.teacher_id;});
+return '<tr><td>'+(t?t.full_name:'')+'</td><td>'+(x.session||'')+'</td><td>'+(x.sign_in||'')+'</td><td>'+(x.sign_out||'')+'</td><td>'+(x.status||'')+'</td><td>'+(x.notes||'')+'</td></tr>';
+}).join('')||'<tr><td colspan="6">Hakuna aliyesign leo bado.</td></tr>';
+}
+async function doSignIn(tid){
+let body={teacher_id:tid,attendance_date:todayStr(),session:document.getElementById('tcSession').value,sign_in:nowTime(),status:document.getElementById('tcStatus').value,notes:document.getElementById('tcNotes').value.trim()};
+let r=await fetch(SB_URL+'/rest/v1/teacher_attendance',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+if(r.ok){let t=teachers.find(function(y){return y.id===tid;});alert('Sign In imefanikiwa: '+(t?t.full_name:'')+' '+body.sign_in);loadTAtt();}
+else alert('Imeshindikana: '+await r.text());
+}
+async function doSignOut(tid){
+await loadTAtt();
+let rec=tatt.find(function(x){return x.teacher_id===tid&&x.sign_in&&!x.sign_out;});
+if(!rec){alert('Hakuna Sign In ya leo ambayo haijafungwa kwa mwalimu huyu.');return;}
+let r=await fetch(SB_URL+'/rest/v1/teacher_attendance?id=eq.'+rec.id,{method:'PATCH',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify({sign_out:nowTime()})});
+if(r.ok){let t=teachers.find(function(y){return y.id===tid;});alert('Sign Out imefanikiwa: '+(t?t.full_name:'')+' '+nowTime());loadTAtt();}
+else alert('Imeshindikana: '+await r.text());
+}
+async function toggleSign(tid){
+await loadTAtt();
+let rec=tatt.find(function(x){return x.teacher_id===tid&&x.sign_in&&!x.sign_out;});
+if(rec)doSignOut(tid);else doSignIn(tid);
+}
+function manualSign(kind){
+let tid=document.getElementById('tcSelect').value;
+if(!tid){alert('Chagua mwalimu kwanza');return;}
+if(kind==='in')doSignIn(tid);else doSignOut(tid);
+}
+function startScan(){
+if(scanner)return;
+scanner=new Html5Qrcode('reader');
+scanner.start({facingMode:'environment'},{fps:10,qrbox:250},function(text){
+let tid=text.trim();
+let t=teachers.find(function(y){return y.id===tid;});
+stopScan();
+if(!t){alert('QR hii si ya mwalimu aliyesajiliwa.');return;}
+toggleSign(tid);
+},function(){})
+.catch(function(e){alert('Kamera imeshindikana: '+e);scanner=null;});
+}
+function stopScan(){
+if(scanner){scanner.stop().then(function(){scanner.clear();scanner=null;}).catch(function(){scanner=null;});}
+}
+function bufToB64(buf){let b='';new Uint8Array(buf).forEach(function(x){b+=String.fromCharCode(x);});return btoa(b);}
+function b64ToBuf(s){let b=atob(s);let a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;}
+async function registerBiometric(){
+let tid=document.getElementById('tcSelect').value;
+if(!tid){alert('Chagua mwalimu kwanza');return;}
+if(!window.PublicKeyCredential){alert('Simu/browser hii haisupport biometric.');return;}
+try{
+let t=teachers.find(function(y){return y.id===tid;});
+let cred=await navigator.credentials.create({publicKey:{
+challenge:crypto.getRandomValues(new Uint8Array(32)),
+rp:{name:'ALHIJRA PRIMARY SCHOOL'},
+user:{id:new TextEncoder().encode(tid),name:t.full_name,displayName:t.full_name},
+pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},
+timeout:60000
+}});
+let map=JSON.parse(localStorage.getItem('bioMap')||'{}');
+map[tid]=bufToB64(cred.rawId);
+localStorage.setItem('bioMap',JSON.stringify(map));
+alert('Fingerprint imesajiliwa kwa '+t.full_name);
+}catch(e){alert('Biometric imeshindikana: '+e.message);}
+}
+async function biometricSign(){
+let tid=document.getElementById('tcSelect').value;
+if(!tid){alert('Chagua mwalimu kwanza');return;}
+let map=JSON.parse(localStorage.getItem('bioMap')||'{}');
+if(!map[tid]){alert('Mwalimu huyu hajaisajili fingerprint kwenye simu hii bado.');return;}
+try{
+await navigator.credentials.get({publicKey:{
+challenge:crypto.getRandomValues(new Uint8Array(32)),
+allowCredentials:[{type:'public-key',id:b64ToBuf(map[tid])}],
+userVerification:'required',timeout:60000
+}});
+toggleSign(tid);
+}catch(e){alert('Biometric imeshindikana: '+e.message);}
+}
 function login(){
 if(document.getElementById('user').value.trim()==='admin'&&document.getElementById('pass').value.trim()==='admin123'){
 document.getElementById('loginBox').style.display='none';
 document.getElementById('app').style.display='block';
-document.getElementById('aDate').value=new Date().toISOString().slice(0,10);
-document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('aDate').value=todayStr();
+document.getElementById('fDate').value=todayStr();
 loadClasses().then(function(){loadStudents().then(function(){loadResults();loadPayments();});});
-loadStaff();
+loadStaff();loadTeachers();
 }else{document.getElementById('err').textContent='Jina au nenosiri si sahihi.';}
 }
 function forgot(){alert('Wasiliana na msimamizi wa mfumo.');}
@@ -206,6 +361,8 @@ document.getElementById('pageTitle').textContent=btn.textContent.trim();
 document.querySelectorAll('.nav').forEach(function(x){x.classList.remove('active')});
 btn.classList.add('active');document.getElementById('side').classList.remove('open');
 if(id==='classes')renderClassStudents();
+if(id==='reports')renderReports();
+if(id==='tattendance')loadTAtt();
 }
 async function addStudent(){
 let body={admission_number:'AH-'+Date.now(),full_name:document.getElementById('sName').value.trim(),gender:document.getElementById('sGender').value,date_of_birth:document.getElementById('sDob').value||null,class_id:document.getElementById('sClass').value||null,parent_name:document.getElementById('sParent').value.trim(),parent_phone:document.getElementById('sPhone').value.trim(),address:document.getElementById('sAddress').value.trim()};
@@ -267,6 +424,7 @@ async function loadResults(){
 let r=await fetch(SB_URL+'/rest/v1/exam_results?select=*&order=created_at.desc',{headers:headers()});
 let data=await r.json();
 if(!Array.isArray(data))return;
+results=data;
 document.getElementById('resultList').innerHTML=data.map(function(x){
 let st=students.find(function(s){return s.id===x.student_id;});
 return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.subject+'</td><td>'+x.exam_type+'</td><td>'+x.marks+'</td><td><b>'+x.grade+'</b></td><td><button class="del" onclick="deleteResult(\''+x.id+'\')">Futa</button></td></tr>';
@@ -277,8 +435,46 @@ if(confirm('Una uhakika?')){await fetch(SB_URL+'/rest/v1/exam_results?id=eq.'+id
 }
 function loadFeeStudents(){let list=students.filter(function(s){return String(s.class_id)===String(document.getElementById('fClass').value);});document.getElementById('fStudent').innerHTML='<option value="">Chagua mwanafunzi</option>'+list.map(function(s){return '<option value="'+s.id+'">'+s.full_name+'</option>';}).join('');}
 async function addPayment(){let body={student_id:document.getElementById('fStudent').value,class_id:document.getElementById('fClass').value,payment_type:document.getElementById('fType').value,term:document.getElementById('fTerm').value,amount:Number(document.getElementById('fAmount').value),method:document.getElementById('fMethod').value,payment_date:document.getElementById('fDate').value,receipt_no:'RC-'+Date.now(),received_by_name:document.getElementById('fReceiver').value,bank_name:document.getElementById('fBank').value};if(!body.student_id||!body.amount){alert('Chagua mwanafunzi na andika kiasi');return;}let r=await fetch(SB_URL+'/rest/v1/fee_payments',{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});if(r.ok){alert('Malipo yamehifadhiwa');loadPayments();}else{alert('Imeshindikana: '+await r.text());}}
-async function loadPayments(){let r=await fetch(SB_URL+'/rest/v1/fee_payments?select=*&order=created_at.desc',{headers:headers()});let data=await r.json();if(!Array.isArray(data))return;let total=0;document.getElementById('feeList').innerHTML=data.map(function(x){total+=Number(x.amount||0);let st=students.find(function(s){return s.id===x.student_id;});return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.payment_type+'</td><td>'+Number(x.amount).toLocaleString()+'</td><td>'+x.method+'</td><td>'+x.payment_date+'</td><td>'+(x.receipt_no||'')+'</td><td>'+(x.received_by_name||'')+'</td><td>'+(x.bank_name||'')+'</td><td><button class="del" onclick="deletePayment(\''+x.id+'\')">Futa</button></td></tr>';}).join('')||'<tr><td colspan="9">Hakuna malipo bado.</td></tr>';document.getElementById('feeTotal').textContent=total.toLocaleString();}
+async function loadPayments(){let r=await fetch(SB_URL+'/rest/v1/fee_payments?select=*&order=created_at.desc',{headers:headers()});let data=await r.json();if(!Array.isArray(data))return;payments=data;let total=0;document.getElementById('feeList').innerHTML=data.map(function(x){total+=Number(x.amount||0);let st=students.find(function(s){return s.id===x.student_id;});return '<tr><td>'+(st?st.full_name:'')+'</td><td>'+x.payment_type+'</td><td>'+Number(x.amount).toLocaleString()+'</td><td>'+x.method+'</td><td>'+x.payment_date+'</td><td>'+(x.receipt_no||'')+'</td><td>'+(x.received_by_name||'')+'</td><td>'+(x.bank_name||'')+'</td><td><button class="del" onclick="deletePayment(\''+x.id+'\')">Futa</button></td></tr>';}).join('')||'<tr><td colspan="9">Hakuna malipo bado.</td></tr>';document.getElementById('feeTotal').textContent=total.toLocaleString();document.getElementById('countFees').textContent=total.toLocaleString();}
 async function deletePayment(id){if(confirm('Una uhakika?')){await fetch(SB_URL+'/rest/v1/fee_payments?id=eq.'+id,{method:'DELETE',headers:headers()});loadPayments();}}
+function groupSum(list,key){
+let g={};
+list.forEach(function(x){let k=x[key]||'Haijulikani';if(!g[k])g[k]={count:0,total:0};g[k].count++;g[k].total+=Number(x.amount||0);});
+return g;
+}
+function groupRows(g){
+let keys=Object.keys(g);
+if(!keys.length)return '<tr><td colspan="3">Hakuna data bado.</td></tr>';
+return keys.map(function(k){return '<tr><td>'+k+'</td><td>'+g[k].count+'</td><td>'+g[k].total.toLocaleString()+'</td></tr>';}).join('');
+}
+function renderReports(){
+let boys=students.filter(function(s){return s.gender==='Mvulana';}).length;
+let girls=students.filter(function(s){return s.gender==='Msichana';}).length;
+let feeTotal=payments.reduce(function(a,x){return a+Number(x.amount||0);},0);
+document.getElementById('reportSummary').innerHTML='<div class="cards">'
++'<div class="card"><b>'+students.length+'</b><span>Wanafunzi wote</span></div>'
++'<div class="card"><b>'+boys+'</b><span>Wavulana</span></div>'
++'<div class="card"><b>'+girls+'</b><span>Wasichana</span></div>'
++'<div class="card"><b>'+staff.length+'</b><span>Staff wote</span></div>'
++'<div class="card"><b>'+feeTotal.toLocaleString()+'</b><span>Jumla malipo TZS</span></div>'
++'<div class="card"><b>'+results.length+'</b><span>Matokeo yaliyohifadhiwa</span></div>'
++'</div>';
+document.getElementById('repClasses').innerHTML=classesData.map(function(c){
+let list=students.filter(function(s){return String(s.class_id)===String(c.id);});
+let b=list.filter(function(s){return s.gender==='Mvulana';}).length;
+let g=list.filter(function(s){return s.gender==='Msichana';}).length;
+return '<tr><td>'+c.class_name+'</td><td>'+b+'</td><td>'+g+'</td><td><b>'+list.length+'</b></td></tr>';
+}).join('')||'<tr><td colspan="4">Hakuna madarasa.</td></tr>';
+let sg={};
+staff.forEach(function(x){let k=x.role||'Haijulikani';sg[k]=(sg[k]||0)+1;});
+document.getElementById('repStaff').innerHTML=Object.keys(sg).map(function(k){return '<tr><td>'+k+'</td><td>'+sg[k]+'</td></tr>';}).join('')||'<tr><td colspan="2">Hakuna staff bado.</td></tr>';
+document.getElementById('repFeeType').innerHTML=groupRows(groupSum(payments,'payment_type'));
+document.getElementById('repFeeMethod').innerHTML=groupRows(groupSum(payments,'method'));
+document.getElementById('repFeeTerm').innerHTML=groupRows(groupSum(payments,'term'));
+let rg={};
+results.forEach(function(x){let k=x.subject||'Haijulikani';if(!rg[k])rg[k]={count:0,total:0};rg[k].count++;rg[k].total+=Number(x.marks||0);});
+document.getElementById('repResults').innerHTML=Object.keys(rg).map(function(k){return '<tr><td>'+k+'</td><td>'+rg[k].count+'</td><td>'+(rg[k].total/rg[k].count).toFixed(1)+'</td></tr>';}).join('')||'<tr><td colspan="3">Hakuna matokeo bado.</td></tr>';
+}
 function logout(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
 </script>
 </body>
