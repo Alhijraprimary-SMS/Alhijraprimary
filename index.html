@@ -146,7 +146,7 @@ let opts='<option value="">Chagua darasa / Select class</option>';
 data.forEach(function(c){opts+='<option value="'+c.id+'">'+c.class_name+'</option>';});
 document.getElementById('sClass').innerHTML=opts;
 document.getElementById('aClass').innerHTML=opts;
-document.getElementById('eClass').innerHTML=opts;
+document.getElementById('eClass').innerHTML=opts;document.getElementById('fClass').innerHTML=opts;
 }
 async function loadStudents(){
 let r=await fetch(SB_URL+'/rest/v1/students?select=*,classes(class_name)&order=created_at.desc',{headers:headers()});
