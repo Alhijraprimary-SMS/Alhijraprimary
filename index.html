@@ -250,7 +250,7 @@ function renderStudents(){var l=STUDENTS.filter(function(s){return s.cls===curCl
 stuList.innerHTML='<h3>Orodha ya '+curClass+' ('+l.length+')</h3>'+(l.length?stuRows(l):'<p>Hakuna mwanafunzi bado.</p>')}
 function printWin(t,html){var w=window.open('');
 w.document.write('<style>*{font-family:Arial;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:20px;color:#102a4c}table{width:100%;border-collapse:collapse}th{background:#075e63;color:#fff;padding:10px;text-align:left}td{padding:9px;border-bottom:1px solid #cfe3e0}tr:nth-child(even) td{background:#eef7f5}button{display:none}.head{text-align:center;border:3px solid #075e63;border-radius:16px;overflow:hidden;margin-bottom:16px}.title{background:#ffd400;font-weight:bold;font-size:20px;padding:10px}.foot{text-align:center;color:#075e63;font-weight:bold;margin-top:20px}</style>'+
-'<div class="head"><img src="logo.png" style="width:100%;max-width:640px"><div class="title">'+t+'</div></div>'+html+
+'<div class="head"><div style="padding:16px"><div style="font-size:28px;font-weight:bold;color:#075e63">ALHIJRA PRIMARY SCHOOL</div><div style="font-weight:bold;margin-top:6px">P.O.BOX 50 KIA</div><div style="font-weight:bold">NO: 0713324868</div></div><div class="title">'+t+'</div></div>'+html+
 '<p class="foot">ALHIJRA PRIMARY SCHOOL • Together for Quality Education • +255 713 324 868</p>');
 w.document.close();w.focus();setTimeout(function(){w.print()},600)}
 function printStudents(){var l=STUDENTS.filter(function(s){return s.cls===curClass});var t=classTeacherOf(curClass);
