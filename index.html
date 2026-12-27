@@ -638,4 +638,26 @@ var totA=rows.reduce(function(a,r){return a+r.a},0),totP=rows.reduce(function(a,
 printWin('Orodha ya Ada: '+curFeeClass,'<table><tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th><th>Awamu</th></tr>'+
 rows.map(function(r){return '<tr><td>'+r.s.name+'</td><td>'+r.k+'</td><td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td style="color:'+(r.b>0?'#d32f2f':'#009444')+';font-weight:bold">'+money(r.b)+'</td><td>'+awamuTicks(r)+'</td></tr>'}).join('')+
 '<tr><th>Jumla</th><th></th><th>'+money(totA)+'</th><th>'+money(totP)+'</th><th>'+money(totA-totP)+'</th><th></th></tr></table>')}
+</script><script>
+window.onerror=function(m){loginMsg.textContent='Hitilafu: '+m};
+async function login(){
+var u=user.value.trim(),p=pass.value.trim();
+if(!u||!p){loginMsg.textContent='⚠️ Jaza ID na nenosiri';return}
+loginMsg.style.color='#075e63';loginMsg.textContent='Inaingia, subiri...';
+try{
+await loadAll();
+var s=STAFF.find(function(x){return x.id===u});
+if(!((u==='admin'&&p==='admin123')||(u==='mtaaluma'&&p==='1234')||(s&&p==='1234'))){
+loginMsg.style.color='red';loginMsg.textContent='⚠️ ID au nenosiri si sahihi';return}
+loginBox.style.display='none';app.style.display='block';
+window.isHead=(u==='admin'||u==='mtaaluma'||(s&&['MKUU WA SHULE','MTAALUMA','ACCOUNTANT'].includes(s.title)));
+window.canManageStaff=(u==='admin'||u==='mtaaluma'||(s&&['MKUU WA SHULE','MTAALUMA'].includes(s.title)));
+window.canEditFees=(u==='admin'||(s&&['MKUU WA SHULE','ACCOUNTANT'].includes(s.title)));
+window.myClass=s?(s.class_teacher||''):'';
+window.me=s||null;
+welcome.textContent='Karibu, '+(s?s.name:u)+(window.myClass?' (Mwalimu wa '+window.myClass+')':'');
+topUser.textContent=s?s.name:u;
+show('dashboard');loadFees();loadAttendance();
+}catch(e){loginMsg.style.color='red';loginMsg.textContent='Hitilafu: '+e.message}
+}
 </script></body></html>
