@@ -10,8 +10,7 @@
 .hero h1{color:#fff;font-size:34px;line-height:1.2;margin:18px 0}
 .heroItems{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}
 .motto{color:#ffd400;font-weight:bold;margin-top:20px}
-.loginForm{padding:24px;text-align:center}
-.schoolName{letter-spacing:2px;color:#445;font-weight:bold}
+.loginForm{padding:24px;text-align:center}.schoolName{letter-spacing:2px;color:#445;font-weight:bold}
 .smsBar{background:#ffd400;font-weight:bold;font-size:24px;padding:12px;margin:14px 0}
 .redSub{color:#d32f2f;font-weight:bold}
 h1,h2,h3{color:#0b2a5b}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bcd0ee;border-radius:10px;font-size:15px;background:#fff}
@@ -44,9 +43,8 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <div class="loginForm"><div style="font-size:44px">🎓</div>
 <div class="schoolName">ALHIJRA PRIMARY SCHOOL</div><div class="smsBar">ALHIJRA-SMS</div>
 <p class="redSub">Mfumo wa Usimamizi wa Shule</p>
-<p style="color:#075e63;font-weight:bold">Toleo: Kadi v8</p>
-<input id="user" placeholder="Jina la mtumiaji au ID">
-<input id="pass" type="password" placeholder="Nenosiri">
+<p style="color:#075e63;font-weight:bold">Toleo: Kadi v9</p>
+<input id="user" placeholder="Jina la mtumiaji au ID"><input id="pass" type="password" placeholder="Nenosiri">
 <button class="btn" style="width:100%" onclick="login()">INGIA</button>
 <p id="loginMsg" style="color:red;font-weight:bold"></p>
 <a href="#" onclick="forgotPass();return false">Umesahau neno la siri?</a></div></div>
@@ -100,13 +98,11 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <label><input type="checkbox" id="rWrite" style="width:auto"> Writing</label>
 <label><input type="checkbox" id="rArith" style="width:auto"> Arithmetic</label></p>
 <button class="btn" onclick="saveStudent()">SAVE</button>
-<button class="btn2" onclick="printStudents()">🖨️ Print All</button>
-<div id="stuList"></div></div>
+<button class="btn2" onclick="printStudents()">🖨️ Print All</button><div id="stuList"></div></div>
 
 <div class="page" id="classes"><h2>🏫 Classes</h2><div class="grid" id="classCards"></div><div id="classDetail"></div></div>
 
-<div class="page" id="staff"><h2>👩‍🏫 Staff &amp; Non Staff</h2>
-<div id="staffForm">
+<div class="page" id="staff"><h2>👩‍🏫 Staff &amp; Non Staff</h2><div id="staffForm">
 <select id="stType" onchange="titleOptions()"><option>Staff</option><option>Non Staff</option></select>
 <div class="row"><input id="stName" placeholder="Jina"><select id="stTitle" onchange="titleChange()"></select></div>
 <input id="stOther" placeholder="Andika cheo chake" style="display:none">
@@ -122,11 +118,11 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <select id="stClassTeacher"><option value="">Si mwalimu wa darasa</option><option>Baby</option><option>Nursery</option><option>Class One</option><option>Class Two</option><option>Class Three</option><option>Class Four</option><option>Class Five</option><option>Class Six</option><option>Class Seven</option></select>
 <label>Picha ya staff</label><input id="stPhoto" type="file" accept="image/*" capture="environment">
 <button class="btn" onclick="saveStaff()">SAVE</button>
-<button class="btn2" onclick="printStaff()">🖨️ Print All</button></div>
-<div id="staffList"></div></div>
+<button class="btn2" onclick="printStaff()">🖨️ Print All</button></div><div id="staffList"></div></div>
 
 <div class="page" id="attendance"><h2>✅ Staff Attendance</h2>
 <div id="qrHead" style="display:none" class="panel"><h3>📱 QR ya Mkuu / Mtaaluma</h3>
+<p>Kwa <b>Spot Check</b>: waambie walimu wachague <b>Spot Check</b> kisha wascan QR hii ndani ya dakika 10.</p>
 <button class="btn" onclick="startQr()">Onyesha QR</button>
 <button class="btn2" onclick="saveSchoolLocation()">📍 Hifadhi Location ya Shule</button>
 <div id="qrBox" style="margin:15px auto;width:260px"></div>
@@ -135,7 +131,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <label>Aina ya Programu</label>
 <select id="attProgram" onchange="attProgramChange()">
 <option>Daily</option><option>Remedial Morning</option><option>Remedial Evening</option>
-<option>Prepo</option><option>Saturday Program</option><option>Madrasa</option></select>
+<option>Prepo</option><option>Saturday Program</option><option>Madrasa</option><option>Spot Check</option></select>
 <div id="attSubjectBox" style="display:none">
 <label>Somo</label><select id="attSubject"><option>Math</option><option>English</option><option>Kiswahili</option><option>Science</option><option>Historia</option><option>Civic and Moral</option><option>Social Studies</option><option>V/Skills</option><option>Arts & Sports</option><option>Geography</option></select>
 <label>Darasa</label><select id="attClass"><option>Baby</option><option>Nursery</option><option>Class One</option><option>Class Two</option><option>Class Three</option><option>Class Four</option><option>Class Five</option><option>Class Six</option><option>Class Seven</option></select>
@@ -149,8 +145,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 
 <div class="page" id="fees"><h2>💰 Fees</h2>
 <div class="panel"><h3>Muhtasari wa Ada (Awamu 4)</h3>
-<button class="btn" onclick="printFlyer()">🖨️ Print Kipeperushi Landscape</button>
-<div id="feeFlyer"></div></div>
+<button class="btn" onclick="printFlyer()">🖨️ Print Kipeperushi Landscape</button><div id="feeFlyer"></div></div>
 <div id="feeAdmin"><h3>Chagua Darasa</h3><div class="grid" id="feeClasses"></div>
 <input id="fSearch" placeholder="🔍 Tafuta mwanafunzi" oninput="renderFeeClass()">
 <div><button class="btn2" onclick="fFilter='all';renderFeeClass()">Wote</button>
@@ -159,21 +154,17 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button class="btn2" onclick="printFeeList()">🖨️ Print</button></div>
 <div class="cards" id="fTotals"></div><div class="panel" id="feeDetail"></div>
 <div class="panel"><h3>📁 File la Risiti</h3>
-<input id="rSearch" placeholder="🔍 Tafuta jina, slip au namba ya risiti" oninput="renderReceiptFile()">
-<div id="receiptFile"></div></div>
-<div class="panel" id="payForm" style="display:none;border:2px solid #1565d8">
-<h3 id="payTitle">Jaza Malipo</h3>
+<input id="rSearch" placeholder="🔍 Tafuta jina, slip au namba ya risiti" oninput="renderReceiptFile()"><div id="receiptFile"></div></div>
+<div class="panel" id="payForm" style="display:none;border:2px solid #1565d8"><h3 id="payTitle">Jaza Malipo</h3>
 <button class="btn" style="width:100%;background:#075e63" onclick="slipPhoto.click()">📷 SCAN SLIP YA BENKI</button>
 <input id="slipPhoto" type="file" accept="image/*" capture="environment" style="display:none" onchange="scanSlip(this)">
 <p id="scanMsg" style="font-weight:bold;color:#075e63"></p>
 <img id="slipPreview" style="width:100%;display:none;border-radius:12px">
-<p style="text-align:center;font-weight:bold;color:#888">— au jaza mwenyewe —</p>
-<div id="payHistory"></div>
+<p style="text-align:center;font-weight:bold;color:#888">— au jaza mwenyewe —</p><div id="payHistory"></div>
 <label>Aina</label><select id="pKind"><option>Day</option><option>Boarding</option></select>
 <label>Awamu</label><select id="pAwamu"><option>1</option><option>2</option><option>3</option><option>4</option></select>
 <label>Kiasi (TSh)</label><input id="pAmount" type="number" placeholder="Mfano 225000">
-<label>Njia ya malipo</label>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+<label>Njia ya malipo</label><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
 <button class="btn2" onclick="setMethod('Cash')">💵 Cash</button>
 <button class="btn2" onclick="setMethod('CRDB')" style="background:#009444;color:#fff">CRDB</button>
 <button class="btn2" onclick="setMethod('NMB')" style="background:#003da5;color:#fff">NMB</button>
@@ -183,11 +174,9 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <label>Namba ya slip/risiti</label><input id="pSlip" placeholder="Namba ya slip">
 <button class="btn" style="width:100%;background:#009444" onclick="savePayment()">HIFADHI MALIPO</button></div>
 <details class="panel"><summary><b>⚙️ Admin: Akaunti za Benki</b></summary>
-<input id="accCRDB" placeholder="Namba ya akaunti CRDB">
-<input id="accNMB" placeholder="Namba ya akaunti NMB">
+<input id="accCRDB" placeholder="Namba ya akaunti CRDB"><input id="accNMB" placeholder="Namba ya akaunti NMB">
 <input id="accName" placeholder="Jina la akaunti">
-<button class="btn" onclick="saveAccounts()">Hifadhi Akaunti</button></details>
-</div></div>
+<button class="btn" onclick="saveAccounts()">Hifadhi Akaunti</button></details></div></div>
 
 <div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
 </div></div>
@@ -414,8 +403,9 @@ window.open('https://wa.me/'+phone+'?text='+text,'_blank')}
 
 /* ATTENDANCE */
 var qrTimer=null,scanAction='in',html5Qr=null;
-var LATE={'Daily':'07:30','Remedial Morning':'06:00','Remedial Evening':'16:30','Prepo':'19:10','Saturday Program':'07:50','Madrasa':'16:30'};
-function attProgramChange(){attSubjectBox.style.display=attProgram.value==='Daily'?'none':'block'}
+var LATE={'Daily':'07:30','Remedial Morning':'06:00','Remedial Evening':'16:30','Prepo':'19:10','Saturday Program':'07:50','Madrasa':'16:30','Spot Check':'23:59'};
+var OUT_START={'Daily':'15:30','Remedial Morning':'07:30','Remedial Evening':'18:00','Prepo':'21:00','Saturday Program':'12:40','Madrasa':'18:00','Spot Check':'00:00'};
+function attProgramChange(){attSubjectBox.style.display=(attProgram.value==='Daily'||attProgram.value==='Spot Check')?'none':'block'}
 function qrHash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)}
 function qrToken(slot){return 'ALHIJRA-'+slot+'-'+qrHash((ACCOUNTS.qr_secret||'alhijra')+slot)}
 async function ensureQrSecret(){if(ACCOUNTS.qr_secret)return;
@@ -441,7 +431,7 @@ authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'req
 catch(e){alert('Fingerprint haijathibitishwa');return false}}
 function startScan(action){scanAction=action;
 if(!window.me)return alert('Ingia kwa ID yako ya staff kwanza');
-if(attProgram.value!=='Daily'&&!attTopic.value.trim())return alert('Jaza mada kwanza');
+if(attProgram.value!=='Daily'&&attProgram.value!=='Spot Check'&&!attTopic.value.trim())return alert('Jaza mada kwanza');
 attMsg.textContent='Elekeza kamera kwenye QR ya Mkuu/Mtaaluma...';
 html5Qr=new Html5Qrcode('qrReader');
 html5Qr.start({facingMode:'environment'},{fps:10,qrbox:250},
@@ -460,21 +450,30 @@ function(){attMsg.textContent='❌ Ruhusu GPS kwanza'},{enableHighAccuracy:true}
 async function saveAttendance(me,coords,dist){await loadAttendance();
 var today=new Date().toISOString().slice(0,10),now=new Date();
 var hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-var lateAfter=LATE[attProgram.value];
-if(attProgram.value==='Madrasa'&&now.getDay()===6)lateAfter='08:00';
+var lateAfter=LATE[attProgram.value],outStart=OUT_START[attProgram.value];
+if(attProgram.value==='Madrasa'&&now.getDay()===6){lateAfter='08:00';outStart='12:40'}
 var open=ATT.find(function(x){return x.staff_code===me.id&&x.att_date===today&&x.program===attProgram.value&&!x.check_out});
-if(scanAction==='in'){if(open)return attMsg.textContent='⚠️ Tayari ume-Check In '+attProgram.value;
+if(scanAction==='in'||attProgram.value==='Spot Check'){
+if(open&&attProgram.value!=='Spot Check')return attMsg.textContent='⚠️ Tayari ume-Check In '+attProgram.value;
+var noSubject=(attProgram.value==='Daily'||attProgram.value==='Spot Check');
 var r=await db.from('staff_attendance').insert({staff_code:me.id,staff_name:me.name,att_date:today,
-program:attProgram.value,subject:attProgram.value==='Daily'?'':attSubject.value,
-cls:attProgram.value==='Daily'?'':attClass.value,topic:attProgram.value==='Daily'?'':attTopic.value,
-check_in:now.toISOString(),status:hh>lateAfter?'Late':'Present',
-lat:coords.latitude,lng:coords.longitude,distance:dist});
+program:attProgram.value,subject:noSubject?'':attSubject.value,cls:noSubject?'':attClass.value,
+topic:noSubject?'':attTopic.value,check_in:now.toISOString(),
+check_out:attProgram.value==='Spot Check'?now.toISOString():null,
+status:hh>lateAfter?'Late':'Present',lat:coords.latitude,lng:coords.longitude,distance:dist});
 if(r.error)return alert(r.error.message);
-attMsg.textContent='✅ Check In '+hh+' ('+(hh>lateAfter?'Late':'Present')+')'}
+attMsg.textContent='✅ '+(attProgram.value==='Spot Check'?'Spot Check imehifadhiwa ':'Check In ')+hh+' ('+(hh>lateAfter?'Late':'Present')+')'}
 else{if(!open)return attMsg.textContent='⚠️ Hujafanya Check In ya '+attProgram.value+' leo';
-var r2=await db.from('staff_attendance').update({check_out:now.toISOString()}).eq('id',open.id);
-if(r2.error)return alert(r2.error.message);attMsg.textContent='🚪 Check Out '+hh}
+var early=hh<outStart;
+var r2=await db.from('staff_attendance').update({check_out:now.toISOString(),
+flag:early?'Ametoka Mapema':(open.flag||null)}).eq('id',open.id);
+if(r2.error)return alert(r2.error.message);
+attMsg.textContent='🚪 Check Out '+hh+(early?' ⚠️ Ametoka Mapema (muda ni '+outStart+')':'')}
 loadAttendance()}
+async function setFlag(id,flag){if(!window.canManageStaff)return alert('Huna ruhusa.');
+var reason=prompt(flag+' - andika sababu (hiari):','')||'';
+var r=await db.from('staff_attendance').update({flag:flag,flag_reason:reason}).eq('id',id);
+if(r.error)return alert(r.error.message);alert('Imehifadhiwa: '+flag);loadAttendance()}
 async function loadAttendance(){var r=await db.from('staff_attendance').select('*').order('id',{ascending:false});
 if(r.error){console.log(r.error.message);return}ATT=r.data||[];
 var today=new Date().toISOString().slice(0,10);
@@ -482,11 +481,16 @@ cAttendance.textContent=new Set(ATT.filter(function(x){return x.att_date===today
 var list=ATT.filter(function(x){return x.att_date===today});
 dashAtt.innerHTML=list.length?attTable(list):'<p>Bado hakuna mahudhurio leo.</p>';renderAttendance()}
 function fmtTime(t){return t?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'-'}
-function attTable(list){return '<table><tr><th>Jina</th><th>Programu</th><th>Somo/Darasa/Mada</th><th>In</th><th>Out</th><th>Hali</th></tr>'+
-list.map(function(x){return '<tr><td>'+x.staff_name+'</td><td>'+x.program+'</td><td>'+
+function attTable(list){return '<table><tr><th>Jina</th><th>Programu</th><th>Somo/Darasa/Mada</th><th>In</th><th>Out</th><th>Hali</th><th>Alama</th></tr>'+
+list.map(function(x){var out=x.check_out?fmtTime(x.check_out):
+(x.program==='Spot Check'?'-':'<span style="background:#d32f2f;color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">Haja-Check Out</span>');
+var flagHtml=x.flag?'<span style="background:'+(x.flag==='Permission'?'#1565d8':'#d32f2f')+';color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">'+x.flag+'</span>'+(x.flag_reason?'<br><small>'+x.flag_reason+'</small>'):''):'-';
+if(window.canManageStaff)flagHtml+='<br><button class="btn2 del" onclick="setFlag('+x.id+',\'Ametoka Bila Ruhusa\')">🚫 Bila Ruhusa</button>'+
+'<button class="btn2" onclick="setFlag('+x.id+',\'Permission\')">✉️ Permission</button>';
+return '<tr><td>'+x.staff_name+'</td><td>'+x.program+'</td><td>'+
 (x.subject?x.subject+' / '+x.cls+'<br><small>'+x.topic+'</small>':'-')+'</td><td>'+fmtTime(x.check_in)+
-'</td><td>'+fmtTime(x.check_out)+'</td><td><span style="background:'+(x.status==='Late'?'#e65100':'#009444')+
-';color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">'+x.status+'</span></td></tr>'}).join('')+'</table>'}
+'</td><td>'+out+'</td><td><span style="background:'+(x.status==='Late'?'#e65100':'#009444')+
+';color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">'+x.status+'</span></td><td>'+flagHtml+'</td></tr>'}).join('')+'</table>'}
 function renderAttendance(){if(!document.getElementById('attList'))return;
 qrHead.style.display=window.canManageStaff?'block':'none';
 if(!attDate.value)attDate.value=new Date().toISOString().slice(0,10);
