@@ -17,9 +17,9 @@
 h1,h2,h3{color:#0b2a5b}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bcd0ee;border-radius:10px;font-size:15px;background:#fff}
 .btn{padding:13px 18px;border:0;border-radius:10px;background:#1565d8;color:#fff;font-weight:bold;cursor:pointer}
 .btn2{padding:9px 13px;border:0;border-radius:9px;background:#e2ecfc;color:#0b2a5b;font-weight:bold;cursor:pointer;margin:3px}
-#app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:215px;background:#0b2a5b;color:#fff;padding:16px 10px;overflow:auto;transition:.3s;z-index:9}
-.sidebar h2{color:#fff;text-align:center;font-size:16px;line-height:1.5}.sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#dbe9ff;padding:11px;border-radius:9px;cursor:pointer;font-size:14px}
-.sidebar button:hover{background:#1565d8;color:#fff}.main{margin-left:215px;padding:0}
+#app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;color:#102a4c;padding:16px 14px;overflow:auto;transition:.3s;z-index:9;box-shadow:2px 0 15px rgba(0,0,0,.15)}
+.sidebar h2{color:#102a4c;text-align:center;font-size:19px;line-height:1.4}.sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#102a4c;padding:13px 10px;border-radius:9px;cursor:pointer;font-size:16px;font-weight:bold}
+.sidebar button:hover{background:#e2ecfc;color:#1565d8}.main{margin-left:260px;padding:0}
 .topbar{background:#fff;padding:14px 18px;border-bottom:1px solid #d7e3f5;display:flex;justify-content:space-between;align-items:center}
 .page{display:none;background:#fff;border-radius:16px;padding:20px;border:1px solid #d7e3f5;margin:18px}
 #dashboard{background:none;border:0;padding:0}
@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bars{display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:10px}
 .bar{flex:1;background:#2196f3;border-radius:6px 6px 0 0;text-align:center;color:#fff;font-size:11px;padding-top:5px}
-@media(max-width:650px){.sidebar{width:210px;left:-220px}.sidebar.open{left:0}.main{margin-left:0}.sidebar button{font-size:13px}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
+@media(max-width:650px){.sidebar{width:260px;left:-270px}.sidebar.open{left:0}.main{margin-left:0}.sidebar button{font-size:15px}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
 </style></head><body>
 
 <div id="loginBox">
@@ -61,7 +61,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button onclick="show('soon')">📝 6. Exams</button>
 <button onclick="show('soon')">🏆 7. Students Results</button>
 <button onclick="show('soon')">✉️ 8. Permission</button>
-<button onclick="show('soon')">💰 9. Fees</button>
+<button onclick="show('fees')">💰 9. Fees</button>
 <button onclick="show('soon')">🚌 10. Transport</button>
 <button onclick="show('soon')">📦 11. Others</button>
 <button onclick="show('soon')">📚 12. Teacher Portal</button>
@@ -127,6 +127,11 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button class="btn2" onclick="printStaff()">🖨️ Print All</button>
 <div id="staffList"></div></div>
 
+<div class="page" id="fees"><h2>💰 Fees</h2>
+<div class="panel"><h3>Muhtasari wa Ada (Awamu 4)</h3><div id="feeFlyer"></div></div>
+<div id="feeAdmin"><h3>Chagua Darasa</h3><div class="grid" id="feeClasses"></div>
+<div class="panel" id="feeDetail"></div></div></div>
+
 <div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
 </div></div>
 
@@ -148,10 +153,12 @@ var staffUser=STAFF.find(function(s){return s.id===u});
 if(!((u==='admin'&&p==='admin123')||(u==='mtaaluma'&&p==='1234')||(staffUser&&p==='1234')))
 return alert('Jina au nenosiri si sahihi');
 loginBox.style.display='none';app.style.display='block';
+window.isHead=(u==='admin'||(staffUser&&staffUser.title==='MKUU WA SHULE'));
 welcome.textContent='Karibu, '+(staffUser?staffUser.name:u);
-topUser.textContent=staffUser?staffUser.name:u;show('dashboard')}
+topUser.textContent=staffUser?staffUser.name:u;show('dashboard');loadFees()}
 function show(id){document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
-document.getElementById(id).style.display='block';sidebar.classList.remove('open');refresh()}
+document.getElementById(id).style.display='block';sidebar.classList.remove('open');refresh();
+if(id==='fees')loadFees()}
 function refresh(){cStudents.textContent=STUDENTS.length;cStaff.textContent=STAFF.length;
 renderClassBtns();renderStudents();renderClasses();renderStaff()}
 function renderClassBtns(){classBtns.innerHTML=CLASSES.map(function(c){
@@ -213,4 +220,54 @@ printWin('Taarifa za Mfanyakazi','<p><b>ID:</b> '+(s.id||'')+'<br><b>Jina:</b> '
 '<br><b>Cheo:</b> '+s.title+'<br><b>Simu:</b> '+s.phone+'<br><b>Anuani:</b> '+s.address+
 '<br><b>Ndugu:</b> '+s.relative+'<br><b>Namba ya mzazi/mlezi:</b> '+s.relPhone+
 '<br><b>Marital Status:</b> '+s.marital+(s.spouse?'<br><b>Mume/Mke:</b> '+s.spouse:'')+'</p>')}
+
+var FEES={'Baby':[500000,1600000],'Nursery':[500000,1600000],
+'Class One':[900000,1600000],'Class Two':[900000,1600000],'Class Three':[900000,1600000],
+'Class Four':[1100000,1800000],'Class Five':[900000,1600000],
+'Class Six':[0,1800000],'Class Seven':[0,1800000]},PAYMENTS=[],curFeeClass='Baby';
+function money(n){return Number(n||0).toLocaleString()+' TSh'}
+function feeAmt(c,k){return FEES[c][k==='Boarding'?1:0]}
+function paidOf(name){return PAYMENTS.filter(function(x){return x.student===name})
+.reduce(function(a,x){return a+Number(x.paid)},0)}
+function kindOf(name,c){var p=PAYMENTS.find(function(x){return x.student===name});
+return p?p.kind:((c==='Class Six'||c==='Class Seven')?'Boarding':'Day')}
+async function loadFees(){var r=await db.from('fees').select('*').order('id',{ascending:false});
+if(r.error){alert(r.error.message);return}PAYMENTS=r.data||[];renderFees()}
+function renderFees(){
+feeFlyer.innerHTML='<table><tr><th>Darasa</th><th>Day</th><th>Boarding</th><th>Kila Awamu</th></tr>'+
+CLASSES.map(function(c){return '<tr><td>'+c+'</td><td>'+(FEES[c][0]?money(FEES[c][0]):'—')+'</td><td>'+money(FEES[c][1])+'</td><td>'+money((FEES[c][0]||FEES[c][1])/4)+'</td></tr>'}).join('')+'</table>';
+feeAdmin.style.display=window.isHead?'block':'none';
+feeClasses.innerHTML=CLASSES.map(function(c){
+var l=STUDENTS.filter(function(s){return s.cls===c});
+var got=l.reduce(function(a,s){return a+paidOf(s.name)},0);
+return '<div class="classCard '+(c===curFeeClass?'sel':'')+'" onclick="curFeeClass=\''+c+'\';renderFees()"><b>'+c+'</b><br>Wanafunzi: '+l.length+'<br>Imekusanywa: '+money(got)+'</div>'}).join('');
+renderFeeClass()}
+function feeRows(){var l=STUDENTS.filter(function(s){return s.cls===curFeeClass});
+return l.map(function(s,i){var k=kindOf(s.name,curFeeClass),a=feeAmt(curFeeClass,k),p=paidOf(s.name);
+return {s:s,i:i,k:k,a:a,p:p,b:a-p}})}
+function renderFeeClass(){var rows=feeRows();
+feeDetail.innerHTML='<h3>'+curFeeClass+' ('+rows.length+')</h3>'+
+'<button class="btn2" onclick="printFeeList()">🖨️ Print List ya '+curFeeClass+'</button>'+
+(rows.length?'<table><tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th><th>Jaza Malipo</th><th>Risiti</th></tr>'+
+rows.map(function(r){return '<tr><td>'+r.s.name+'</td><td><select id="fk'+r.i+'">'+
+'<option '+(r.k==='Day'?'selected':'')+'>Day</option><option '+(r.k==='Boarding'?'selected':'')+'>Boarding</option></select></td>'+
+'<td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td>'+money(r.b)+'</td>'+
+'<td><input id="fp'+r.i+'" type="number" placeholder="TSh"><button class="btn" onclick="saveFee('+r.i+')">SAVE</button></td>'+
+'<td><button class="btn2" onclick="printReceipt('+r.i+')">🖨️ Risiti</button></td></tr>'}).join('')+'</table>'
+:'<p>Hakuna mwanafunzi darasa hili.</p>')}
+async function saveFee(i){var r=feeRows()[i],v=document.getElementById('fp'+i).value;
+if(!v)return alert('Andika kiasi kilicholipwa');
+var res=await db.from('fees').insert({student:r.s.name,cls:curFeeClass,
+kind:document.getElementById('fk'+i).value,paid:Number(v)});
+if(res.error)return alert(res.error.message);
+alert('Malipo ya '+r.s.name+' yamehifadhiwa');loadFees()}
+function printReceipt(i){var r=feeRows()[i];
+printWin('RISITI YA ADA','<p><b>Tarehe:</b> '+new Date().toLocaleDateString()+
+'<br><b>Jina:</b> '+r.s.name+'<br><b>Darasa:</b> '+curFeeClass+'<br><b>Aina:</b> '+r.k+
+'<br><b>Ada yote:</b> '+money(r.a)+'<br><b>Amelipa jumla:</b> '+money(r.p)+
+'<br><b>Baki:</b> '+money(r.b)+'</p><p>Sahihi: __________________</p>')}
+function printFeeList(){var rows=feeRows();
+printWin('Orodha ya Ada: '+curFeeClass,'<table border="1" cellspacing="0" cellpadding="6">'+
+'<tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th></tr>'+
+rows.map(function(r){return '<tr><td>'+r.s.name+'</td><td>'+r.k+'</td><td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td>'+money(r.b)+'</td></tr>'}).join('')+'</table>')}
 </script></body></html>
