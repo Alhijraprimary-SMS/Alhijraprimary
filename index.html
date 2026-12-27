@@ -17,8 +17,7 @@
 h1,h2,h3{color:#0b2a5b}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bcd0ee;border-radius:10px;font-size:15px;background:#fff}
 .btn{padding:13px 18px;border:0;border-radius:10px;background:#1565d8;color:#fff;font-weight:bold;cursor:pointer}
 .btn2{padding:9px 13px;border:0;border-radius:9px;background:#e2ecfc;color:#0b2a5b;font-weight:bold;cursor:pointer;margin:3px}
-.del{background:#d32f2f;color:#fff}
-.wa{background:#25d366;color:#fff}
+.del{background:#d32f2f;color:#fff}.wa{background:#25d366;color:#fff}
 #app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;color:#102a4c;padding:16px 14px;overflow:auto;transition:.3s;z-index:9;box-shadow:2px 0 15px rgba(0,0,0,.15)}
 .sidebar h2{color:#102a4c;text-align:center;font-size:19px;line-height:1.4}.sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#102a4c;padding:13px 10px;border-radius:9px;cursor:pointer;font-size:16px;font-weight:bold}
 .sidebar button:hover{background:#e2ecfc;color:#1565d8}.main{margin-left:260px;padding:0}
@@ -49,6 +48,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <div class="schoolName">ALHIJRA PRIMARY SCHOOL</div>
 <div class="smsBar">ALHIJRA-SMS</div>
 <p class="redSub">Mfumo wa Usimamizi wa Shule</p>
+<p style="color:#075e63;font-weight:bold">Toleo: Kadi v3</p>
 <input id="user" placeholder="Jina la mtumiaji au ID">
 <input id="pass" type="password" placeholder="Nenosiri">
 <button class="btn" style="width:100%" onclick="login()">INGIA</button>
@@ -179,7 +179,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 var db=supabase.createClient("https://bgfjosqaasyafnqddcsx.supabase.co","sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d");
 var CLASSES=['Baby','Nursery','Class One','Class Two','Class Three','Class Four','Class Five','Class Six','Class Seven'];
@@ -348,8 +348,7 @@ l.map(function(s){return '<tr><td>'+(s.photo?'<img src="'+s.photo+'" style="widt
 '</td><td>'+idBadge(s)+'</td><td>'+s.name+'</td><td>'+s.type+'</td><td>'+s.title+
 (s.class_teacher?'<br><span style="background:#075e63;color:#fff;padding:2px 8px;border-radius:10px;font-weight:bold">👩‍🏫 '+s.class_teacher+'</span>':'')+
 (s.department?'<br><small>'+s.department+'</small>':'')+(s.duties?'<br><small>⭐ '+s.duties+'</small>':'')+
-'</td><td>'+s.phone+'</td><td><button class="btn2" onclick="printStaffCard(\''+s.name+'\')">🪪 Kadi</button>'+
-'<button class="btn2" onclick="downloadStaffCard(\''+s.name+'\')">📥 Kadi PDF</button>'+
+'</td><td>'+s.phone+'</td><td><button class="btn2" onclick="downloadStaffCard(\''+s.name+'\')">📥 Kadi PDF</button>'+
 '<button class="btn2" onclick="downloadStaffReg(\''+s.name+'\')">📥 Usajili PDF</button>'+
 '<button class="btn2 wa" onclick="shareStaffCard(\''+s.name+'\')">📲 Share Kadi WhatsApp</button>'+
 '<button class="btn2 wa" onclick="whatsappStaff(\''+s.name+'\')">💬 WhatsApp ID</button>'+
@@ -370,62 +369,89 @@ printWin('Taarifa za Mfanyakazi','<table>'+
 '<tr><td><b>Anuani</b></td><td>'+s.address+'</td></tr>'+
 '<tr><td><b>Ndugu</b></td><td>'+s.relative+' '+s.relPhone+'</td></tr>'+
 '<tr><td><b>Marital Status</b></td><td>'+s.marital+(s.spouse?' - '+s.spouse:'')+'</td></tr></table>')}
-function cardHtml(s){var link=location.origin+location.pathname+'?staff='+(s.id||'');
-var qr='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(link);
-return '<div style="width:420px;margin:auto;background:#fff;border:4px solid '+idColor(s)+';border-radius:20px;overflow:hidden;text-align:center;font-family:Arial;color:#102a4c">'+
-'<div style="background:linear-gradient(135deg,'+idColor(s)+',#06351f);color:#fff;padding:14px">'+
-'<img src="logo.png" crossorigin="anonymous" style="width:100%;background:#fff;border-radius:10px">'+
-'<h2 style="margin:8px;color:#fff">KADI YA UTAMBULISHO</h2></div>'+
-(s.photo?'<img src="'+s.photo+'" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid '+idColor(s)+';margin-top:16px">':'<div style="font-size:90px">👤</div>')+
-'<h2>'+s.name+'</h2><p><b>'+s.title+'</b><br>'+s.type+
-(s.class_teacher?'<br><b>Mwalimu wa '+s.class_teacher+'</b>':'')+
-(s.department?'<br>Idara: '+s.department:'')+(s.duties?'<br>⭐ '+s.duties:'')+
-'<br>Simu: '+s.phone+'</p><div style="padding:10px;font-size:20px">'+idBadge(s)+'</div>'+
-'<p><img src="'+qr+'" crossorigin="anonymous" width="140"><br><small>'+link+'</small></p>'+
-'<p style="color:#075e63;font-weight:bold">Together for Quality Education</p></div>'}
-function printStaffCard(n){var s=STAFF.find(function(x){return x.name===n});
-var w=window.open('');
-w.document.write('<style>*{font-family:Arial;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>'+cardHtml(s));
-w.document.close();w.focus();setTimeout(function(){w.print()},700)}
-function makeBox(html){var d=document.createElement('div');
-d.innerHTML=html;d.style.cssText='position:fixed;left:-9999px;top:0;background:#fff;padding:10px';
-document.body.appendChild(d);return d}
-function savePdf(html,filename){var d=makeBox(html);
-html2pdf().set({margin:10,filename:filename,image:{type:'jpeg',quality:.98},
-html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'}}).from(d).save()
-.then(function(){d.remove()})}
-function downloadStaffCard(n){var s=STAFF.find(function(x){return x.name===n});
-savePdf(cardHtml(s),'Kadi-'+s.id+'-'+s.name+'.pdf')}
-function downloadStaffReg(n){var s=STAFF.find(function(x){return x.name===n});
-var rows=[['ID',idBadge(s)],['Jina',s.name],['Aina / Cheo',s.type+' / '+s.title],
+function loadImg(src){return new Promise(function(res){
+if(!src)return res(null);var i=new Image();
+i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+async function drawCard(s){var c=document.createElement('canvas');
+c.width=900;c.height=1350;var x=c.getContext('2d');
+x.fillStyle='#ffffff';x.fillRect(0,0,900,1350);
+x.strokeStyle=idColor(s);x.lineWidth=14;x.strokeRect(7,7,886,1336);
+x.fillStyle=idColor(s);x.fillRect(0,0,900,300);
+var logo=await loadImg('logo.png');
+if(logo)x.drawImage(logo,50,20,800,170);
+x.fillStyle='#ffffff';x.textAlign='center';
+x.font='bold 46px Arial';x.fillText('KADI YA UTAMBULISHO',450,265);
+var photo=await loadImg(s.photo);
+x.save();x.beginPath();x.arc(450,500,150,0,7);x.clip();
+if(photo)x.drawImage(photo,300,350,300,300);
+else{x.fillStyle='#e2ecfc';x.fillRect(300,350,300,300);
+x.font='150px Arial';x.fillText('👤',450,560)}
+x.restore();
+x.strokeStyle=idColor(s);x.lineWidth=10;
+x.beginPath();x.arc(450,500,150,0,7);x.stroke();
+x.fillStyle='#102a4c';x.font='bold 52px Arial';
+x.fillText(s.name,450,730);
+x.font='bold 40px Arial';x.fillText(s.title,450,790);
+x.font='36px Arial';var y=845;
+x.fillText(s.type,450,y);y+=55;
+if(s.class_teacher){x.fillText('Mwalimu wa '+s.class_teacher,450,y);y+=55}
+if(s.department){x.fillText('Idara: '+s.department,450,y);y+=55}
+if(s.duties){x.font='28px Arial';x.fillText('⭐ '+s.duties,450,y);y+=50;x.font='36px Arial'}
+x.fillText('Simu: '+s.phone,450,y);y+=80;
+x.fillStyle=idColor(s);
+if(x.roundRect){x.beginPath();x.roundRect(200,y-55,500,80,40);x.fill()}
+else x.fillRect(200,y-55,500,80);
+x.fillStyle='#ffffff';x.font='bold 44px Arial';
+x.fillText(s.id,450,y);y+=110;
+x.fillStyle='#075e63';x.font='bold 34px Arial';
+x.fillText('ALHIJRA PRIMARY SCHOOL',450,y);y+=50;
+x.font='30px Arial';x.fillText('Together for Quality Education',450,y);
+return c}
+function canvasPdf(canvas,filename){
+try{var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+var w=190,h=w*canvas.height/canvas.width;
+pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',10,10,w,Math.min(h,277));
+pdf.save(filename)}
+catch(e){var a=document.createElement('a');
+a.href=canvas.toDataURL('image/png');
+a.download=filename.replace('.pdf','.png');a.click();
+alert('PDF imegoma, nimepakua picha badala yake.')}}
+async function downloadStaffCard(n){var s=STAFF.find(function(x){return x.name===n});
+canvasPdf(await drawCard(s),'Kadi-'+s.id+'-'+s.name+'.pdf')}
+async function downloadStaffReg(n){var s=STAFF.find(function(x){return x.name===n});
+var c=document.createElement('canvas');c.width=1240;c.height=1754;
+var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
+var logo=await loadImg('logo.png');
+if(logo)x.drawImage(logo,120,40,1000,230);
+x.fillStyle='#ffd400';x.fillRect(60,300,1120,80);
+x.fillStyle='#111';x.textAlign='center';x.font='bold 46px Arial';
+x.fillText('USAJILI WA STAFF',620,355);
+var photo=await loadImg(s.photo);
+if(photo){x.save();x.beginPath();x.arc(620,560,130,0,7);x.clip();
+x.drawImage(photo,490,430,260,260);x.restore()}
+var rows=[['ID',s.id],['Jina',s.name],['Aina / Cheo',s.type+' / '+s.title],
 ['Mwalimu wa Darasa',s.class_teacher||'-'],['Idara',s.department||'-'],
 ['Majukumu',s.duties||'-'],['Simu',s.phone],['Anuani',s.address],
-['Ndugu',s.relative+' '+s.relPhone],['Marital Status',s.marital+(s.spouse?' - '+s.spouse:'')]];
-savePdf('<div style="font-family:Arial;color:#102a4c;width:700px">'+
-'<div style="text-align:center;border:3px solid #075e63;border-radius:16px;overflow:hidden;margin-bottom:16px">'+
-'<img src="logo.png" crossorigin="anonymous" style="width:100%;max-width:640px">'+
-'<div style="background:#ffd400;font-weight:bold;font-size:20px;padding:10px">USAJILI WA STAFF</div></div>'+
-(s.photo?'<p style="text-align:center"><img src="'+s.photo+'" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid '+idColor(s)+'"></p>':'')+
-'<table style="width:100%;border-collapse:collapse">'+
-rows.map(function(r,i){return '<tr style="background:'+(i%2?'#eef7f5':'#fff')+'"><td style="padding:10px;border-bottom:1px solid #cfe3e0"><b>'+r[0]+'</b></td><td style="padding:10px;border-bottom:1px solid #cfe3e0">'+r[1]+'</td></tr>'}).join('')+
-'</table><p style="text-align:center;color:#075e63;font-weight:bold">ALHIJRA PRIMARY SCHOOL • +255 713 324 868</p></div>',
-'Usajili-'+s.id+'-'+s.name+'.pdf')}
+['Ndugu',s.relative+' '+s.relPhone],
+['Marital Status',s.marital+(s.spouse?' - '+s.spouse:'')]];
+x.textAlign='left';var y=780;
+rows.forEach(function(r,i){if(i%2){x.fillStyle='#eef7f5';x.fillRect(60,y-45,1120,70)}
+x.fillStyle='#102a4c';x.font='bold 34px Arial';x.fillText(r[0],90,y);
+x.font='34px Arial';x.fillText(String(r[1]||'-').slice(0,42),480,y);y+=75});
+x.textAlign='center';x.fillStyle='#075e63';x.font='bold 32px Arial';
+x.fillText('ALHIJRA PRIMARY SCHOOL • +255 713 324 868',620,y+60);
+canvasPdf(c,'Usajili-'+s.id+'-'+s.name+'.pdf')}
 async function shareStaffCard(n){var s=STAFF.find(function(x){return x.name===n});
-alert('Inatengeneza picha ya kadi, subiri kidogo...');
-var d=makeBox(cardHtml(s));
-try{await new Promise(function(r){setTimeout(r,1200)});
-var canvas=await html2canvas(d,{scale:2,useCORS:true,backgroundColor:'#ffffff'});
-d.remove();
+var canvas=await drawCard(s);
 canvas.toBlob(async function(blob){
 var file=new File([blob],'Kadi-'+s.id+'.png',{type:'image/png'});
-var text='Habari '+s.name+', hii ni kadi yako ya utambulisho ya ALHIJRA PRIMARY SCHOOL. ID yako: '+s.id+' Cheo: '+s.title;
+var text='Habari '+s.name+', hii ni kadi yako ya utambulisho ya ALHIJRA PRIMARY SCHOOL. ID yako: '+s.id;
 if(navigator.canShare&&navigator.canShare({files:[file]})){
 try{await navigator.share({files:[file],title:'Kadi ya '+s.name,text:text})}catch(e){}
 }else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);
 a.download='Kadi-'+s.id+'.png';a.click();
-alert('Picha imepakuliwa. Ifungue WhatsApp kisha iambatanishe (attach) kwa '+s.name+'.')}
-},'image/png');
-}catch(e){d.remove();alert('Imeshindikana kutengeneza picha. Jaribu 📥 Kadi PDF.')}}
+alert('Picha ya kadi imepakuliwa. Ifungue WhatsApp uiambatanishe kwa '+s.name+'.')}
+},'image/png')}
 function whatsappStaff(n){var s=STAFF.find(function(x){return x.name===n});
 var phone=(s.phone||'').replace(/\D/g,'');
 if(phone.startsWith('0'))phone='255'+phone.slice(1);
