@@ -62,7 +62,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button onclick="show('soon')">🚌 10. Transport</button>
 <button onclick="show('soon')">📦 11. Others</button>
 <button onclick="show('soon')">📚 12. Teacher Portal</button>
-<button onclick="show('soon')">📢 13. Announcement</button>
+<button onclick="show('announcement')">📢 13. Announcement</button>
 <button onclick="show('soon')">📊 14. Report</button>
 <button onclick="show('soon')">🗂️ 15. File</button>
 <button onclick="location.reload()">🚪 Toka</button></div>
@@ -178,7 +178,15 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <input id="accName" placeholder="Jina la akaunti">
 <button class="btn" onclick="saveAccounts()">Hifadhi Akaunti</button></details></div></div>
 
-<div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
+<div class="page" id="announcement"><h2>📢 Matangazo</h2>
+<div id="annForm"><input id="aTitle" placeholder="Kichwa cha tangazo">
+<textarea id="aMsg" rows="5" placeholder="Andika tangazo hapa..."></textarea>
+<button class="btn" onclick="saveAnnouncement()">📢 TUMA TANGAZO</button></div>
+<div id="annSend" style="display:none" class="panel"><h3>💬 Tuma WhatsApp Direct</h3>
+<input id="annSearch" placeholder="Tafuta jina la mzazi au mwalimu..." oninput="renderRecipients()">
+<div id="annPeople"></div></div>
+<div id="annList"></div></div>
+  <div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -660,4 +668,42 @@ topUser.textContent=s?s.name:u;
 show('dashboard');loadFees();loadAttendance();
 }catch(e){loginMsg.style.color='red';loginMsg.textContent='Hitilafu: '+e.message}
 }
+</script><script>
+var ANN=[],annDirect=null;
+var oldShow=show;
+show=function(id){oldShow(id);if(id==='announcement')loadAnnouncements()};
+async function loadAnnouncements(){annForm.style.display=window.canManageStaff?'block':'none';
+var r=await db.from('announcements').select('*').order('id',{ascending:false});
+if(r.error)return annList.innerHTML='<p>'+r.error.message+'</p>';
+ANN=r.data||[];renderAnnouncements()}
+function annText(a){return '📢 *ALHIJRA PRIMARY SCHOOL*\n\n*'+a.title+'*\n\n'+a.message+'\n\n_'+(a.author||'')+'_'}
+function renderAnnouncements(){annList.innerHTML=ANN.length?ANN.map(function(a,i){
+return '<div class="panel"><h3>📢 '+a.title+'</h3><p style="white-space:pre-wrap">'+a.message+'</p>'+
+'<p><small>'+new Date(a.created_at).toLocaleString()+' • '+(a.author||'')+'</small></p>'+
+'<button class="btn2" onclick="printAnnouncement('+i+')">🖨️ Print</button>'+
+'<button class="btn2 wa" onclick="shareAnnouncement('+i+')">📲 Share WhatsApp</button>'+
+'<button class="btn2 wa" onclick="directAnnouncement('+i+')">💬 Tuma WhatsApp Direct</button>'+
+(window.canManageStaff?'<button class="btn2 del" onclick="deleteAnnouncement('+a.id+')">🗑️ Futa</button>':'')+'</div>'}).join('')
+:'<p>Hakuna tangazo bado.</p>'}
+async function saveAnnouncement(){if(!window.canManageStaff)return alert('Huna ruhusa.');
+if(!aTitle.value.trim()||!aMsg.value.trim())return alert('Jaza kichwa na tangazo');
+var r=await db.from('announcements').insert({title:aTitle.value,message:aMsg.value,author:topUser.textContent});
+if(r.error)return alert(r.error.message);
+aTitle.value=aMsg.value='';alert('Tangazo limetumwa');loadAnnouncements()}
+async function deleteAnnouncement(id){if(!confirm('Una uhakika unataka kufuta tangazo hili?'))return;
+await db.from('announcements').delete().eq('id',id);loadAnnouncements()}
+function printAnnouncement(i){var a=ANN[i];
+printWin('📢 '+a.title,'<p style="white-space:pre-wrap;font-size:17px;line-height:1.7">'+a.message+'</p><p><b>'+(a.author||'')+'</b><br>'+new Date(a.created_at).toLocaleDateString()+'</p>')}
+function shareAnnouncement(i){window.open('https://wa.me/?text='+encodeURIComponent(annText(ANN[i])))}
+function directAnnouncement(i){annDirect=i;annSend.style.display='block';annSearch.value='';renderRecipients();
+annSend.scrollIntoView({behavior:'smooth'})}
+function waNum(p){p=(''+p).replace(/\D/g,'');if(p.startsWith('0'))p='255'+p.slice(1);return p}
+function renderRecipients(){var q=annSearch.value.toLowerCase();
+var people=STAFF.map(function(s){return{name:s.name+' (Staff)',phone:s.phone}})
+.concat(STUDENTS.map(function(s){return{name:s.parent+' (Mzazi wa '+s.name+', '+s.cls+')',phone:s.phone1}}))
+.filter(function(p){return p.phone&&p.name.toLowerCase().includes(q)});
+annPeople.innerHTML=people.length?people.slice(0,50).map(function(p){
+return '<p><button class="btn2 wa" onclick="sendAnnTo(\''+waNum(p.phone)+'\')">💬 '+p.name+' - '+p.phone+'</button></p>'}).join('')
+:'<p>Hakuna mtu aliyepatikana.</p>'}
+function sendAnnTo(phone){window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(annText(ANN[annDirect])))}
 </script></body></html>
