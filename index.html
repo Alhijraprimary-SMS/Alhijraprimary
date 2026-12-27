@@ -231,7 +231,7 @@ loginMsg.textContent=s?('Habari '+s.name+', wasiliana na Mkuu wa Shule akukumbus
 :'Andika kwanza ID yako (mfano ALHJR-2027-0001) kisha bonyeza Umesahau neno la siri.'}
 function show(id){document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
 document.getElementById(id).style.display='block';sidebar.classList.remove('open');refresh();
-if(id==='fees')loadFees();if(id==='attendance'){loadFees();loadAttendance()}}
+if(id==='results')initResults();if(id==='fees')loadFees();if(id==='attendance'){loadFees();loadAttendance()}}
 function refresh(){cStudents.textContent=STUDENTS.length;cStaff.textContent=STAFF.length;
 renderClassBtns();renderStudents();renderClasses();renderStaff()}
 function classTeacherOf(c){return STAFF.find(function(s){return s.class_teacher===c})}
@@ -260,7 +260,42 @@ list.map(function(s){return '<tr><td>'+s.name+'</td><td>'+s.gender+'</td><td>'+s
 '<button class="btn2 del" onclick="deleteStudent('+s.id+',\''+s.name+'\')">🗑️ Futa</button></td></tr>'}).join('')+'</table>'}
 function renderStudents(){var l=STUDENTS.filter(function(s){return s.cls===curClass});
 stuList.innerHTML='<h3>Orodha ya '+curClass+' ('+l.length+')</h3>'+(l.length?stuRows(l):'<p>Hakuna mwanafunzi bado.</p>')}
-function printWin(t,html){var w=window.open('');
+var resCls='Baby',RES_STU=[];
+function subjectsFor(c){
+if(c==='Baby'||c==='Nursery')return['Early Literacy','Early Life','Early Numeracy','Health Care and Environment','Creative Arts and Sport','Naipenda Nchi Yangu','Arabic','Quran'];
+if(c==='Class One'||c==='Class Two')return['Reading Skills','Writing Skills','Arithmetics','Learning English','Arts and Sports','Kusoma','Health Care and Environment','EDK','Arabic','Quran'];
+return['Mathematics','Science and Technology','Historia ya Tanzania na Maadili','Geography','Arts and Sports','V/Skills','Kiswahili','English','EDK','Arabic','Quran']}
+function gradeRes(m){return m>=75?'A':m>=65?'B':m>=50?'C':m>=35?'D':'F'}
+function initResults(){resClassBtns.innerHTML=CLASSES.map(function(c){
+return '<div class="classCard '+(c===resCls?'sel':'')+'" onclick="resCls=\''+c+'\';initResults()"><b>'+c+'</b><br>'+STUDENTS.filter(function(s){return s.cls===c}).length+' wanafunzi</div>'}).join('');
+resSubject.innerHTML=subjectsFor(resCls).map(function(s){return '<option>'+s+'</option>'}).join('');renderResults()}
+function renderResults(){RES_STU=STUDENTS.filter(function(s){return s.cls===resCls});
+resList.innerHTML='<h3>'+resCls+' - '+resSubject.value+'</h3>'+(RES_STU.length?'<table><tr><th>Jina</th><th>Alama /100</th><th>Report</th></tr>'+
+RES_STU.map(function(s,i){return '<tr><td>'+s.name+'</td><td><input class="resMark" type="number" min="0" max="100" style="width:90px"></td><td><button class="btn2" onclick="printOneResult('+i+')">🖨️ Print</button></td></tr>'}).join('')+'</table>':'<p>Hakuna wanafunzi darasa hili.</p>')}
+async function saveResults(){var rows=[];
+document.querySelectorAll('.resMark').forEach(function(inp,i){if(inp.value!==''){var m=Number(inp.value);
+rows.push({student:RES_STU[i].name,cls:resCls,subject:resSubject.value,exam:resExam.value,term:resTerm.value,marks:m,grade:gradeRes(m)})}});
+if(!rows.length)return alert('Jaza alama angalau mwanafunzi mmoja');
+await db.from('results').delete().eq('cls',resCls).eq('subject',resSubject.value).eq('exam',resExam.value).eq('term',resTerm.value);
+var r=await db.from('results').insert(rows);
+if(r.error)return alert(r.error.message);alert('Matokeo yamehifadhiwa: '+rows.length)}
+function printResultsAll(){var rows=[];
+document.querySelectorAll('.resMark').forEach(function(inp,i){if(inp.value!=='')rows.push({name:RES_STU[i].name,m:Number(inp.value)})});
+if(!rows.length)return alert('Jaza alama kwanza');
+rows.sort(function(a,b){return b.m-a.m});
+printWin('Matokeo '+resCls+' - '+resSubject.value+' ('+resExam.value+', '+resTerm.value+')',
+'<table><tr><th>Nafasi</th><th>Jina</th><th>Alama</th><th>Grade</th></tr>'+
+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+r.name+'</td><td>'+r.m+'</td><td><b>'+gradeRes(r.m)+'</b></td></tr>'}).join('')+'</table>')}
+async function printOneResult(i){var s=RES_STU[i];
+var r=await db.from('results').select('*').eq('student',s.name).eq('exam',resExam.value).eq('term',resTerm.value);
+if(r.error)return alert(r.error.message);
+if(!r.data.length)return alert('Hifadhi matokeo kwanza, kisha print report');
+var tot=r.data.reduce(function(a,x){return a+Number(x.marks)},0);
+printWin('Report ya Mwanafunzi','<p><b>Jina:</b> '+s.name+'<br><b>Darasa:</b> '+resCls+'<br><b>Mtihani:</b> '+resExam.value+' - '+resTerm.value+'</p>'+
+'<table><tr><th>Somo</th><th>Alama</th><th>Grade</th></tr>'+
+r.data.map(function(x){return '<tr><td>'+x.subject+'</td><td>'+x.marks+'</td><td><b>'+x.grade+'</b></td></tr>'}).join('')+
+'</table><p><b>Jumla:</b> '+tot+' &nbsp; <b>Wastani:</b> '+(tot/r.data.length).toFixed(1)+'</p><p>Mwalimu wa Darasa: .................... &nbsp; Mkuu wa Shule: ....................</p>')}
+  function printWin(t,html){var w=window.open('');
 w.document.write('<style>*{font-family:Arial;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:20px;color:#102a4c}table{width:100%;border-collapse:collapse}th{background:#075e63;color:#fff;padding:10px;text-align:left}td{padding:9px;border-bottom:1px solid #cfe3e0}tr:nth-child(even) td{background:#eef7f5}button{display:none}.head{text-align:center;border:3px solid #075e63;border-radius:16px;overflow:hidden;margin-bottom:16px}.title{background:#ffd400;font-weight:bold;font-size:20px;padding:10px}.foot{text-align:center;color:#075e63;font-weight:bold;margin-top:20px}</style>'+
 '<div class="head"><div style="padding:16px"><div style="font-size:28px;font-weight:bold;color:#075e63">ALHIJRA PRIMARY SCHOOL</div><div style="font-weight:bold;margin-top:6px">P.O.BOX 50 KIA</div><div style="font-weight:bold">NO: 0713324868</div></div><div class="title">'+t+'</div></div>'+html+
 '<p class="foot">ALHIJRA PRIMARY SCHOOL • Together for Quality Education • +255 713 324 868</p>');
