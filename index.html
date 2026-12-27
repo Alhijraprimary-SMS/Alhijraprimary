@@ -484,7 +484,7 @@ function fmtTime(t){return t?new Date(t).toLocaleTimeString([],{hour:'2-digit',m
 function attTable(list){return '<table><tr><th>Jina</th><th>Programu</th><th>Somo/Darasa/Mada</th><th>In</th><th>Out</th><th>Hali</th><th>Alama</th></tr>'+
 list.map(function(x){var out=x.check_out?fmtTime(x.check_out):
 (x.program==='Spot Check'?'-':'<span style="background:#d32f2f;color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">Haja-Check Out</span>');
-var flagHtml=x.flag?'<span style="background:'+(x.flag==='Permission'?'#1565d8':'#d32f2f')+';color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">'+x.flag+'</span>'+(x.flag_reason?'<br><small>'+x.flag_reason+'</small>'):''):'-';
+var flagHtml=x.flag?'<span style="background:'+(x.flag==='Permission'?'#1565d8':'#d32f2f')+';color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold">'+x.flag+'</span>'+(x.flag_reason?'<br><small>'+x.flag_reason+'</small>':''):'';
 if(window.canManageStaff)flagHtml+='<br><button class="btn2 del" onclick="setFlag('+x.id+',\'Ametoka Bila Ruhusa\')">🚫 Bila Ruhusa</button>'+
 '<button class="btn2" onclick="setFlag('+x.id+',\'Permission\')">✉️ Permission</button>';
 return '<tr><td>'+x.staff_name+'</td><td>'+x.program+'</td><td>'+
