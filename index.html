@@ -3,23 +3,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALHIJRA PRIMARY SCHOOL</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f4f8ff}
-#loginBox{max-width:420px;margin:8vh auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 10px 30px rgba(11,92,173,.25);text-align:center}
-h1,h2,h3{color:#073763}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #b9d2ee;border-radius:10px;font-size:15px}
-.btn{padding:13px 18px;border:0;border-radius:10px;background:#0b5cad;color:#fff;font-weight:bold;cursor:pointer}
-.btn2{padding:9px 13px;border:0;border-radius:9px;background:#e3efff;color:#073763;font-weight:bold;cursor:pointer;margin:3px}
-#app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:215px;background:#073763;color:#fff;padding:16px 10px;overflow:auto}
-.sidebar h2{color:#fff;text-align:center;font-size:17px}.sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:11px;border-radius:9px;cursor:pointer}
-.sidebar button:hover{background:#0b5cad}.main{margin-left:215px;padding:18px}
-.page{display:none;background:#fff;border-radius:16px;padding:20px;border:1px solid #d6e6f5}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
-.card{border-radius:15px;padding:22px;color:#fff;font-weight:bold;font-size:17px;background:#0b5cad}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef3ee;color:#17301f}
+#loginBox{max-width:420px;margin:8vh auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 10px 30px rgba(0,60,30,.25);text-align:center}
+h1,h2,h3{color:#0b3d24}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bcd3c2;border-radius:10px;font-size:15px}
+.btn{padding:13px 18px;border:0;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:bold;cursor:pointer}
+.btn2{padding:9px 13px;border:0;border-radius:9px;background:#e2f2e7;color:#0b3d24;font-weight:bold;cursor:pointer;margin:3px}
+#app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:215px;background:#062e1a;color:#fff;padding:16px 10px;overflow:auto}
+.sidebar h2{color:#fff;text-align:center;font-size:16px;line-height:1.5}.sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#dff2e4;padding:11px;border-radius:9px;cursor:pointer;font-size:14px}
+.sidebar button:hover{background:#0b6b3a;color:#fff}.main{margin-left:215px;padding:0}
+.topbar{background:#fff;padding:14px 18px;border-bottom:1px solid #d7e5da;display:flex;justify-content:space-between;align-items:center}
+.page{display:none;background:#fff;border-radius:16px;padding:20px;border:1px solid #d7e5da;margin:18px}
+#dashboard{background:none;border:0;padding:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:15px}
+.card{border-radius:14px;padding:20px;background:#fff;font-weight:bold;font-size:15px;border-top:5px solid #0b6b3a;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card span{font-size:28px;color:#0b3d24}
+.panel{background:#fff;border-radius:14px;padding:18px;border:1px solid #d7e5da;margin-bottom:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.classCard{background:#eef6ff;border:2px solid #b9d2ee;border-radius:14px;padding:18px;cursor:pointer}
-.classCard.sel{border-color:#0b5cad;background:#dcecff}
-table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cfe2f5;padding:9px;text-align:left}th{background:#0b5cad;color:#fff}
+.classCard{background:#eef7f0;border:2px solid #bcd3c2;border-radius:14px;padding:18px;cursor:pointer}
+.classCard.sel{border-color:#0b6b3a;background:#dcf0e2}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e0ece2;padding:10px;text-align:left}th{color:#5a7263;font-size:13px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:650px){.sidebar{width:150px}.main{margin-left:150px;padding:10px}.sidebar button{font-size:12px}.row{grid-template-columns:1fr}}
+.bars{display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:10px}
+.bar{flex:1;background:#149a52;border-radius:6px 6px 0 0;text-align:center;color:#fff;font-size:11px;padding-top:5px}
+@media(max-width:650px){.sidebar{width:140px}.main{margin-left:140px}.sidebar button{font-size:11px;padding:9px}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
 </style></head><body>
 
 <div id="loginBox"><h1>🎓 ALHIJRA PRIMARY SCHOOL</h1><p>Mfumo wa Usimamizi wa Shule</p>
@@ -41,4 +47,154 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid
 <button onclick="show('soon')">📦 11. Others</button>
 <button onclick="show('soon')">📚 12. Teacher Portal</button>
 <button onclick="show('soon')">📢 13. Announcement</button>
-<button onclick="show('soon')">
+<button onclick="show('soon')">📊 14. Report</button>
+<button onclick="show('soon')">🗂️ 15. File</button>
+<button onclick="location.reload()">🚪 Toka</button></div>
+
+<div class="main">
+<div class="topbar"><b>ALHIJRA PRIMARY SCHOOL</b><span id="topUser"></span></div>
+
+<div class="page" id="dashboard"><h2 id="welcome"></h2><div class="cards">
+<div class="card">👨‍🎓 Wanafunzi<br><span id="cStudents">0</span></div>
+<div class="card" style="border-top-color:#149a52">👩‍🏫 Staff &amp; Non Staff<br><span id="cStaff">0</span></div>
+<div class="card" style="border-top-color:#e6a817">🏫 Madarasa<br><span>9</span></div>
+<div class="card" style="border-top-color:#c0392b">✅ Mahudhurio Leo<br><span>—</span></div></div>
+
+<div class="panel"><h3>Mahudhurio ya Leo</h3>
+<table><tr><th>Jina</th><th>Cheo</th><th>Muda wa Kuingia</th><th>Hali</th></tr>
+<tr><td colspan="4">Bado hakuna mahudhurio yaliyorekodiwa leo.</td></tr></table></div>
+
+<div class="panel"><h3>Vitendo vya Haraka</h3>
+<button class="btn2" onclick="show('students')">➕ Sajili Mwanafunzi</button>
+<button class="btn2" onclick="show('staff')">➕ Sajili Staff</button>
+<button class="btn2" onclick="show('classes')">🏫 Angalia Madarasa</button></div>
+
+<div class="panel"><h3>Mahudhurio ya Wiki</h3><div class="bars">
+<div class="bar" style="height:80%">J'Tatu</div><div class="bar" style="height:90%">J'Nne</div>
+<div class="bar" style="height:70%">J'Tano</div><div class="bar" style="height:95%">Alhamisi</div>
+<div class="bar" style="height:85%">Ijumaa</div></div></div></div>
+
+<div class="page" id="students"><h2>👨‍🎓 Students</h2><p>Chagua darasa:</p>
+<div class="grid" id="classBtns"></div><h3 id="stuTitle"></h3>
+<div class="row"><input id="sName" placeholder="Jina la mwanafunzi">
+<select id="sGender"><option value="">Jinsia</option><option>Mvulana</option><option>Msichana</option></select></div>
+<div class="row"><input id="sDob" type="date"><input id="sClass" readonly></div>
+<input id="sAddress" placeholder="Anuani">
+<div class="row"><input id="sParent" placeholder="Jina la mzazi"><input id="sPhone1" placeholder="Namba ya simu 1"></div>
+<input id="sPhone2" placeholder="Namba ya simu 2 (hiari)">
+<p><b>Tatizo la 3Rs:</b>
+<label><input type="checkbox" id="rRead" style="width:auto"> Reading</label>
+<label><input type="checkbox" id="rWrite" style="width:auto"> Writing</label>
+<label><input type="checkbox" id="rArith" style="width:auto"> Arithmetic</label></p>
+<button class="btn" onclick="saveStudent()">SAVE</button>
+<button class="btn2" onclick="printStudents()">🖨️ Print All</button>
+<div id="stuList"></div></div>
+
+<div class="page" id="classes"><h2>🏫 Classes</h2><div class="grid" id="classCards"></div>
+<div id="classDetail"></div></div>
+
+<div class="page" id="staff"><h2>👩‍🏫 Staff &amp; Non Staff</h2>
+<select id="stType"><option>Staff</option><option>Non Staff</option></select>
+<div class="row"><input id="stName" placeholder="Jina">
+<select id="stTitle" onchange="titleChange()"><option value="">Chagua cheo</option>
+<option>MKUU WA SHULE</option><option>MTAALUMA</option><option>MWALIMU</option><option>MPISHI</option>
+<option>MLINZI</option><option>USAFI</option><option>MLEZI (MATRON)</option><option>MLEZI (PATRON)</option>
+<option>DRIVER</option><option>ACCOUNTANT</option><option>MANAGER</option><option>DIRECTOR</option>
+<option>SECRETARY</option><option>OTHERS</option></select></div>
+<input id="stOther" placeholder="Andika cheo chake" style="display:none">
+<div class="row"><input id="stPhone" placeholder="Namba ya simu"><input id="stAddress" placeholder="Anuani"></div>
+<div class="row"><input id="stRelative" placeholder="Jina la ndugu"><input id="stRelPhone" placeholder="Namba ya mzazi/mlezi"></div>
+<select id="stMarital" onchange="maritalChange()"><option value="">Marital Status</option>
+<option>Married</option><option>Single</option><option>Divorce</option></select>
+<input id="stSpouse" placeholder="Jina la mume/mke" style="display:none">
+<button class="btn" onclick="saveStaff()">SAVE</button>
+<button class="btn2" onclick="printStaff()">🖨️ Print All</button>
+<div id="staffList"></div></div>
+
+<div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var db=supabase.createClient("https://bgfjosqaasyafnqddcsx.supabase.co","sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d");
+var CLASSES=['Baby','Nursery','Class One','Class Two','Class Three','Class Four','Class Five','Class Six','Class Seven'];
+var curClass='Baby',STUDENTS=[],STAFF=[];
+async function loadAll(){
+var a=await db.from('students').select('*').order('id');
+var b=await db.from('staff').select('*').order('id');
+if(a.error)alert(a.error.message);if(b.error)alert(b.error.message);
+STUDENTS=a.data||[];
+STAFF=(b.data||[]).map(function(s){s.id=s.code;s.relPhone=s.rel_phone;return s});
+refresh()}
+async function login(){var u=user.value.trim(),p=pass.value.trim();
+await loadAll();
+var staffUser=STAFF.find(function(s){return s.id===u});
+if(!((u==='admin'&&p==='admin123')||(u==='mtaaluma'&&p==='1234')||(staffUser&&p==='1234')))
+return alert('Jina au nenosiri si sahihi');
+loginBox.style.display='none';app.style.display='block';
+welcome.textContent='Karibu, '+(staffUser?staffUser.name:u);
+topUser.textContent=staffUser?staffUser.name:u;show('dashboard')}
+function show(id){document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
+document.getElementById(id).style.display='block';refresh()}
+function refresh(){cStudents.textContent=STUDENTS.length;cStaff.textContent=STAFF.length;
+renderClassBtns();renderStudents();renderClasses();renderStaff()}
+function renderClassBtns(){classBtns.innerHTML=CLASSES.map(function(c){
+return '<div class="classCard '+(c===curClass?'sel':'')+'" onclick="pickClass(\''+c+'\')"><b>'+c+'</b><br>'+
+STUDENTS.filter(function(s){return s.cls===c}).length+' wanafunzi</div>'}).join('');
+stuTitle.textContent='Sajili mwanafunzi wa '+curClass;sClass.value=curClass}
+function pickClass(c){curClass=c;refresh()}
+async function saveStudent(){if(!sName.value.trim())return alert('Andika jina la mwanafunzi');
+var r=await db.from('students').insert({name:sName.value,gender:sGender.value,dob:sDob.value,cls:curClass,
+address:sAddress.value,parent:sParent.value,phone1:sPhone1.value,phone2:sPhone2.value,
+read:rRead.checked,write:rWrite.checked,arith:rArith.checked});
+if(r.error)return alert(r.error.message);
+sName.value=sAddress.value=sParent.value=sPhone1.value=sPhone2.value='';sDob.value='';
+rRead.checked=rWrite.checked=rArith.checked=false;alert('Amehifadhiwa kwenye database');loadAll()}
+function stuRows(list){return '<table><tr><th>Jina</th><th>Jinsia</th><th>Mzazi</th><th>Simu</th><th>Print</th></tr>'+
+list.map(function(s){return '<tr><td>'+s.name+'</td><td>'+s.gender+'</td><td>'+s.parent+'</td><td>'+s.phone1+
+(s.phone2?'<br>'+s.phone2:'')+'</td><td><button class="btn2" onclick="printOneStudent(\''+s.name+'\')">🖨️</button></td></tr>'}).join('')+'</table>'}
+function renderStudents(){var l=STUDENTS.filter(function(s){return s.cls===curClass});
+stuList.innerHTML='<h3>Orodha ya '+curClass+' ('+l.length+')</h3>'+(l.length?stuRows(l):'<p>Hakuna mwanafunzi bado.</p>')}
+function printWin(t,html){var w=window.open('');w.document.write('<h2>ALHIJRA PRIMARY SCHOOL</h2><h3>'+t+'</h3>'+html);w.document.close();w.print()}
+function printStudents(){var l=STUDENTS.filter(function(s){return s.cls===curClass});
+printWin('Wanafunzi wa '+curClass,stuRows(l))}
+function printOneStudent(n){var s=STUDENTS.find(function(x){return x.name===n});
+printWin('Taarifa za Mwanafunzi','<p><b>Jina:</b> '+s.name+'<br><b>Jinsia:</b> '+s.gender+
+'<br><b>Tarehe ya kuzaliwa:</b> '+s.dob+'<br><b>Darasa:</b> '+s.cls+'<br><b>Anuani:</b> '+s.address+
+'<br><b>Mzazi:</b> '+s.parent+'<br><b>Simu:</b> '+s.phone1+' '+s.phone2+'</p>')}
+function renderClasses(){classCards.innerHTML=CLASSES.map(function(c){
+var l=STUDENTS.filter(function(s){return s.cls===c});
+var b=l.filter(function(s){return s.gender==='Mvulana'}).length,g=l.length-b;
+return '<div class="classCard" onclick="classDetailFn(\''+c+'\')"><b>'+c+'</b><br>Wanafunzi: '+l.length+
+'<br>Wavulana: '+b+' | Wasichana: '+g+'</div>'}).join('')}
+function classDetailFn(c){var l=STUDENTS.filter(function(s){return s.cls===c});
+function names(k){var n=l.filter(function(s){return s[k]}).map(function(s){return s.name});
+return n.length?n.join(', '):'Hakuna'}
+var extra=JSON.parse(localStorage.getItem('class_'+c)||'{"tt":"","comment":""}');
+classDetail.innerHTML='<h3>'+c+'</h3><p><b>3Rs Reading:</b> '+names('read')+
+'<br><b>3Rs Writing:</b> '+names('write')+'<br><b>3Rs Arithmetic:</b> '+names('arith')+'</p>'+
+'<label>Timetable</label><textarea id="tt" rows="4">'+extra.tt+'</textarea>'+
+'<label>Comment ya mwalimu wa darasa</label><textarea id="cm" rows="3">'+extra.comment+'</textarea>'+
+'<button class="btn" onclick="saveClassExtra(\''+c+'\')">SAVE</button>'}
+function saveClassExtra(c){localStorage.setItem('class_'+c,JSON.stringify({tt:tt.value,comment:cm.value}));alert('Imehifadhiwa')}
+function titleChange(){stOther.style.display=stTitle.value==='OTHERS'?'block':'none'}
+function maritalChange(){stSpouse.style.display=stMarital.value==='Married'?'block':'none'}
+async function saveStaff(){if(!stName.value.trim())return alert('Andika jina');
+var newId='ALHJR-2027-'+String(STAFF.length+1).padStart(4,'0');
+var r=await db.from('staff').insert({code:newId,type:stType.value,name:stName.value,
+title:stTitle.value==='OTHERS'?stOther.value:stTitle.value,phone:stPhone.value,address:stAddress.value,
+relative:stRelative.value,rel_phone:stRelPhone.value,marital:stMarital.value,spouse:stSpouse.value});
+if(r.error)return alert(r.error.message);
+stName.value=stPhone.value=stAddress.value=stRelative.value=stRelPhone.value=stSpouse.value='';
+alert('Amehifadhiwa. ID yake ni: '+newId);loadAll()}
+function staffRows(l){return '<table><tr><th>ID</th><th>Jina</th><th>Aina</th><th>Cheo</th><th>Simu</th><th>Print</th></tr>'+
+l.map(function(s){return '<tr><td>'+(s.id||'')+'</td><td>'+s.name+'</td><td>'+s.type+'</td><td>'+s.title+'</td><td>'+s.phone+
+'</td><td><button class="btn2" onclick="printOneStaff(\''+s.name+'\')">🖨️</button></td></tr>'}).join('')+'</table>'}
+function renderStaff(){staffList.innerHTML='<h3>Orodha ('+STAFF.length+')</h3>'+(STAFF.length?staffRows(STAFF):'<p>Hakuna bado.</p>')}
+function printStaff(){printWin('Staff & Non Staff',staffRows(STAFF))}
+function printOneStaff(n){var s=STAFF.find(function(x){return x.name===n});
+printWin('Taarifa za Mfanyakazi','<p><b>ID:</b> '+(s.id||'')+'<br><b>Jina:</b> '+s.name+'<br><b>Aina:</b> '+s.type+
+'<br><b>Cheo:</b> '+s.title+'<br><b>Simu:</b> '+s.phone+'<br><b>Anuani:</b> '+s.address+
+'<br><b>Ndugu:</b> '+s.relative+'<br><b>Namba ya mzazi/mlezi:</b> '+s.relPhone+
+'<br><b>Marital Status:</b> '+s.marital+(s.spouse?'<br><b>Mume/Mke:</b> '+s.spouse:'')+'</p>')}
+</script></body></html>
