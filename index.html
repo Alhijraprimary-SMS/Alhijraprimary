@@ -4,11 +4,20 @@
 <title>ALHIJRA PRIMARY SCHOOL</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef3ee;color:#17301f}
-#loginBox{max-width:420px;margin:8vh auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 10px 30px rgba(0,60,30,.25);text-align:center}
+#loginBox{max-width:520px;margin:3vh auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,60,30,.25)}
+.hero{background:linear-gradient(135deg,#075e63,#06351f);color:#fff;padding:28px}
+.badge{display:inline-block;background:#ffd400;color:#111;font-weight:bold;padding:7px 14px;border-radius:6px;font-size:13px}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin:18px 0}
+.heroItems{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}
+.motto{color:#ffd400;font-weight:bold;margin-top:20px}
+.loginForm{padding:24px;text-align:center}
+.schoolName{letter-spacing:2px;color:#445;font-weight:bold}
+.smsBar{background:#ffd400;font-weight:bold;font-size:24px;padding:12px;margin:14px 0}
+.redSub{color:#d32f2f;font-weight:bold}
 h1,h2,h3{color:#0b3d24}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #bcd3c2;border-radius:10px;font-size:15px}
 .btn{padding:13px 18px;border:0;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:bold;cursor:pointer}
 .btn2{padding:9px 13px;border:0;border-radius:9px;background:#e2f2e7;color:#0b3d24;font-weight:bold;cursor:pointer;margin:3px}
-#app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:215px;background:#062e1a;color:#fff;padding:16px 10px;overflow:auto}
+#app{display:none}.sidebar{position:fixed;left:0;top:0;bottom:0;width:215px;background:#062e1a;color:#fff;padding:16px 10px;overflow:auto;transition:.3s;z-index:9}
 .sidebar h2{color:#fff;text-align:center;font-size:16px;line-height:1.5}.sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#dff2e4;padding:11px;border-radius:9px;cursor:pointer;font-size:14px}
 .sidebar button:hover{background:#0b6b3a;color:#fff}.main{margin-left:215px;padding:0}
 .topbar{background:#fff;padding:14px 18px;border-bottom:1px solid #d7e5da;display:flex;justify-content:space-between;align-items:center}
@@ -25,15 +34,25 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bars{display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:10px}
 .bar{flex:1;background:#149a52;border-radius:6px 6px 0 0;text-align:center;color:#fff;font-size:11px;padding-top:5px}
-@media(max-width:650px){.sidebar{width:140px}.main{margin-left:140px}.sidebar button{font-size:11px;padding:9px}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
+@media(max-width:650px){.sidebar{width:210px;left:-220px}.sidebar.open{left:0}.main{margin-left:0}.sidebar button{font-size:13px}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
 </style></head><body>
 
-<div id="loginBox"><h1>🎓 ALHIJRA PRIMARY SCHOOL</h1><p>Mfumo wa Usimamizi wa Shule</p>
+<div id="loginBox">
+<div class="hero"><span class="badge">KARIBU ALHIJRA</span>
+<h1>MFUMO WA KUSIMAMIA SHULE</h1>
+<div class="heroItems"><span>👥 Wanafunzi</span><span>👩‍🏫 Walimu</span>
+<span>📅 Mahudhurio</span><span>📝 Mitihani</span>
+<span>✉️ Ripoti</span><span>📊 Matokeo</span></div>
+<p class="motto">🏆 Together for Quality Education</p></div>
+<div class="loginForm"><div style="font-size:44px">🎓</div>
+<div class="schoolName">ALHIJRA PRIMARY SCHOOL</div>
+<div class="smsBar">ALHIJRA-SMS</div>
+<p class="redSub">Mfumo wa Usimamizi wa Shule</p>
 <input id="user" placeholder="Jina la mtumiaji au ID">
 <input id="pass" type="password" placeholder="Nenosiri">
-<button class="btn" style="width:100%" onclick="login()">INGIA</button></div>
+<button class="btn" style="width:100%" onclick="login()">INGIA</button></div></div>
 
-<div id="app"><div class="sidebar"><h2>🎓 ALHIJRA<br>PRIMARY SCHOOL</h2>
+<div id="app"><div class="sidebar" id="sidebar"><h2>🎓 ALHIJRA<br>PRIMARY SCHOOL</h2>
 <button onclick="show('dashboard')">🏠 1. Dashboard</button>
 <button onclick="show('students')">👨‍🎓 2. Students</button>
 <button onclick="show('classes')">🏫 3. Classes</button>
@@ -52,23 +71,20 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button onclick="location.reload()">🚪 Toka</button></div>
 
 <div class="main">
-<div class="topbar"><b>ALHIJRA PRIMARY SCHOOL</b><span id="topUser"></span></div>
+<div class="topbar"><span><button class="btn2" onclick="sidebar.classList.toggle('open')">☰</button> <b>ALHIJRA PRIMARY SCHOOL</b></span><span id="topUser"></span></div>
 
 <div class="page" id="dashboard"><h2 id="welcome"></h2><div class="cards">
 <div class="card">👨‍🎓 Wanafunzi<br><span id="cStudents">0</span></div>
 <div class="card" style="border-top-color:#149a52">👩‍🏫 Staff &amp; Non Staff<br><span id="cStaff">0</span></div>
 <div class="card" style="border-top-color:#e6a817">🏫 Madarasa<br><span>9</span></div>
 <div class="card" style="border-top-color:#c0392b">✅ Mahudhurio Leo<br><span>—</span></div></div>
-
 <div class="panel"><h3>Mahudhurio ya Leo</h3>
 <table><tr><th>Jina</th><th>Cheo</th><th>Muda wa Kuingia</th><th>Hali</th></tr>
 <tr><td colspan="4">Bado hakuna mahudhurio yaliyorekodiwa leo.</td></tr></table></div>
-
 <div class="panel"><h3>Vitendo vya Haraka</h3>
 <button class="btn2" onclick="show('students')">➕ Sajili Mwanafunzi</button>
 <button class="btn2" onclick="show('staff')">➕ Sajili Staff</button>
 <button class="btn2" onclick="show('classes')">🏫 Angalia Madarasa</button></div>
-
 <div class="panel"><h3>Mahudhurio ya Wiki</h3><div class="bars">
 <div class="bar" style="height:80%">J'Tatu</div><div class="bar" style="height:90%">J'Nne</div>
 <div class="bar" style="height:70%">J'Tano</div><div class="bar" style="height:95%">Alhamisi</div>
@@ -135,7 +151,7 @@ loginBox.style.display='none';app.style.display='block';
 welcome.textContent='Karibu, '+(staffUser?staffUser.name:u);
 topUser.textContent=staffUser?staffUser.name:u;show('dashboard')}
 function show(id){document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
-document.getElementById(id).style.display='block';refresh()}
+document.getElementById(id).style.display='block';sidebar.classList.remove('open');refresh()}
 function refresh(){cStudents.textContent=STUDENTS.length;cStaff.textContent=STAFF.length;
 renderClassBtns();renderStudents();renderClasses();renderStaff()}
 function renderClassBtns(){classBtns.innerHTML=CLASSES.map(function(c){
