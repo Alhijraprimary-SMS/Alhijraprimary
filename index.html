@@ -36,7 +36,6 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 .bar{flex:1;background:#2196f3;border-radius:6px 6px 0 0;text-align:center;color:#fff;font-size:11px;padding-top:5px}
 @media(max-width:650px){.sidebar{width:260px;left:-270px}.sidebar.open{left:0}.main{margin-left:0}.sidebar button{font-size:15px}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
 </style></head><body>
-
 <div id="loginBox">
 <div class="hero"><span class="badge">KARIBU ALHIJRA</span>
 <h1>MFUMO WA KUSIMAMIA SHULE</h1>
@@ -50,8 +49,9 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <p class="redSub">Mfumo wa Usimamizi wa Shule</p>
 <input id="user" placeholder="Jina la mtumiaji au ID">
 <input id="pass" type="password" placeholder="Nenosiri">
-<button class="btn" style="width:100%" onclick="login()">INGIA</button></div></div>
-
+<button class="btn" style="width:100%" onclick="login()">INGIA</button>
+<p id="loginMsg" style="color:red;font-weight:bold"></p>
+<a href="#" onclick="forgotPass();return false">Umesahau neno la siri?</a></div></div>
 <div id="app"><div class="sidebar" id="sidebar"><h2>🎓 ALHIJRA<br>PRIMARY SCHOOL</h2>
 <button onclick="show('dashboard')">🏠 1. Dashboard</button>
 <button onclick="show('students')">👨‍🎓 2. Students</button>
@@ -69,10 +69,8 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button onclick="show('soon')">📊 14. Report</button>
 <button onclick="show('soon')">🗂️ 15. File</button>
 <button onclick="location.reload()">🚪 Toka</button></div>
-
 <div class="main">
 <div class="topbar"><span><button class="btn2" onclick="sidebar.classList.toggle('open')">☰</button> <b>ALHIJRA PRIMARY SCHOOL</b></span><span id="topUser"></span></div>
-
 <div class="page" id="dashboard"><h2 id="welcome"></h2><div class="cards">
 <div class="card">👨‍🎓 Wanafunzi<br><span id="cStudents">0</span></div>
 <div class="card">👩‍🏫 Staff &amp; Non Staff<br><span id="cStaff">0</span></div>
@@ -89,7 +87,6 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <div class="bar" style="height:80%">J'Tatu</div><div class="bar" style="height:90%">J'Nne</div>
 <div class="bar" style="height:70%">J'Tano</div><div class="bar" style="height:95%">Alhamisi</div>
 <div class="bar" style="height:85%">Ijumaa</div></div></div></div>
-
 <div class="page" id="students"><h2>👨‍🎓 Students</h2><p>Chagua darasa:</p>
 <div class="grid" id="classBtns"></div><h3 id="stuTitle"></h3>
 <div class="row"><input id="sName" placeholder="Jina la mwanafunzi">
@@ -105,10 +102,8 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button class="btn" onclick="saveStudent()">SAVE</button>
 <button class="btn2" onclick="printStudents()">🖨️ Print All</button>
 <div id="stuList"></div></div>
-
 <div class="page" id="classes"><h2>🏫 Classes</h2><div class="grid" id="classCards"></div>
 <div id="classDetail"></div></div>
-
 <div class="page" id="staff"><h2>👩‍🏫 Staff &amp; Non Staff</h2>
 <select id="stType"><option>Staff</option><option>Non Staff</option></select>
 <div class="row"><input id="stName" placeholder="Jina">
@@ -126,15 +121,39 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button class="btn" onclick="saveStaff()">SAVE</button>
 <button class="btn2" onclick="printStaff()">🖨️ Print All</button>
 <div id="staffList"></div></div>
-
 <div class="page" id="fees"><h2>💰 Fees</h2>
 <div class="panel"><h3>Muhtasari wa Ada (Awamu 4)</h3><div id="feeFlyer"></div></div>
 <div id="feeAdmin"><h3>Chagua Darasa</h3><div class="grid" id="feeClasses"></div>
-<div class="panel" id="feeDetail"></div></div></div>
-
+<input id="fSearch" placeholder="🔍 Tafuta mwanafunzi" oninput="renderFeeClass()">
+<div><button class="btn2" onclick="fFilter='all';renderFeeClass()">Wote</button>
+<button class="btn2" onclick="fFilter='debt';renderFeeClass()">Wenye Deni</button>
+<button class="btn2" onclick="fFilter='done';renderFeeClass()">Waliomaliza</button>
+<button class="btn2" onclick="printFeeList()">🖨️ Print</button></div>
+<div class="cards" id="fTotals"></div>
+<div class="panel" id="feeDetail"></div>
+<div class="panel" id="payForm" style="display:none;border:2px solid #1565d8">
+<h3 id="payTitle">Jaza Malipo</h3>
+<label>Aina</label><select id="pKind"><option>Day</option><option>Boarding</option></select>
+<label>Awamu</label><select id="pAwamu"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<label>Kiasi (TSh)</label><input id="pAmount" type="number" placeholder="Mfano 225000">
+<label>Njia ya malipo</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+<button class="btn2" onclick="setMethod('Cash')">💵 Cash</button>
+<button class="btn2" onclick="setMethod('CRDB')" style="background:#009444;color:#fff">CRDB</button>
+<button class="btn2" onclick="setMethod('NMB')" style="background:#003da5;color:#fff">NMB</button>
+<button class="btn2" onclick="setMethod('M-Pesa')" style="background:#e4002b;color:#fff">M-Pesa</button></div>
+<p id="accShow" style="font-weight:bold"></p>
+<label>Tarehe ya deposit</label><input id="pDate" type="date">
+<label>Namba ya slip/risiti</label><input id="pSlip" placeholder="Namba ya slip">
+<button class="btn" style="width:100%;background:#009444" onclick="savePayment()">HIFADHI MALIPO</button></div>
+<details class="panel"><summary><b>⚙️ Admin: Akaunti za Benki</b></summary>
+<input id="accCRDB" placeholder="Namba ya akaunti CRDB">
+<input id="accNMB" placeholder="Namba ya akaunti NMB">
+<input id="accName" placeholder="Jina la akaunti">
+<button class="btn" onclick="saveAccounts()">Hifadhi Akaunti</button></details>
+</div></div>
 <div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
 </div></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var db=supabase.createClient("https://bgfjosqaasyafnqddcsx.supabase.co","sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d");
@@ -150,12 +169,17 @@ refresh()}
 async function login(){var u=user.value.trim(),p=pass.value.trim();
 await loadAll();
 var staffUser=STAFF.find(function(s){return s.id===u});
-if(!((u==='admin'&&p==='admin123')||(u==='mtaaluma'&&p==='1234')||(staffUser&&p==='1234')))
-return alert('Jina au nenosiri si sahihi');
+if(!((u==='admin'&&p==='admin123')||(u==='mtaaluma'&&p==='1234')||(staffUser&&p==='1234'))){
+loginMsg.textContent='⚠️ Username au password si sahihi, jaribu tena';return}
 loginBox.style.display='none';app.style.display='block';
 window.isHead=(u==='admin'||(staffUser&&staffUser.title==='MKUU WA SHULE'));
 welcome.textContent='Karibu, '+(staffUser?staffUser.name:u);
 topUser.textContent=staffUser?staffUser.name:u;show('dashboard');loadFees()}
+async function forgotPass(){await loadAll();
+var u=user.value.trim(),s=STAFF.find(function(x){return x.id===u});
+loginMsg.style.color='#d32f2f';
+loginMsg.textContent=s?('Habari '+s.name+', wasiliana na Mkuu wa Shule akukumbushe neno lako la siri.')
+:'Andika kwanza ID yako (mfano ALHJR-2027-0001) kisha bonyeza Umesahau neno la siri.'}
 function show(id){document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
 document.getElementById(id).style.display='block';sidebar.classList.remove('open');refresh();
 if(id==='fees')loadFees()}
@@ -220,11 +244,11 @@ printWin('Taarifa za Mfanyakazi','<p><b>ID:</b> '+(s.id||'')+'<br><b>Jina:</b> '
 '<br><b>Cheo:</b> '+s.title+'<br><b>Simu:</b> '+s.phone+'<br><b>Anuani:</b> '+s.address+
 '<br><b>Ndugu:</b> '+s.relative+'<br><b>Namba ya mzazi/mlezi:</b> '+s.relPhone+
 '<br><b>Marital Status:</b> '+s.marital+(s.spouse?'<br><b>Mume/Mke:</b> '+s.spouse:'')+'</p>')}
-
 var FEES={'Baby':[500000,1600000],'Nursery':[500000,1600000],
 'Class One':[900000,1600000],'Class Two':[900000,1600000],'Class Three':[900000,1600000],
 'Class Four':[1100000,1800000],'Class Five':[900000,1600000],
 'Class Six':[0,1800000],'Class Seven':[0,1800000]},PAYMENTS=[],curFeeClass='Baby';
+var fFilter='all',payIndex=null,payMethod='Cash',ACCOUNTS={};
 function money(n){return Number(n||0).toLocaleString()+' TSh'}
 function feeAmt(c,k){return FEES[c][k==='Boarding'?1:0]}
 function paidOf(name){return PAYMENTS.filter(function(x){return x.student===name})
@@ -232,7 +256,11 @@ function paidOf(name){return PAYMENTS.filter(function(x){return x.student===name
 function kindOf(name,c){var p=PAYMENTS.find(function(x){return x.student===name});
 return p?p.kind:((c==='Class Six'||c==='Class Seven')?'Boarding':'Day')}
 async function loadFees(){var r=await db.from('fees').select('*').order('id',{ascending:false});
-if(r.error){alert(r.error.message);return}PAYMENTS=r.data||[];renderFees()}
+if(r.error){alert(r.error.message);return}PAYMENTS=r.data||[];
+var s=await db.from('settings').select('*');
+ACCOUNTS={};(s.data||[]).forEach(function(x){ACCOUNTS[x.key]=x.value});
+accCRDB.value=ACCOUNTS.crdb||'';accNMB.value=ACCOUNTS.nmb||'';accName.value=ACCOUNTS.accname||'';
+renderFees()}
 function renderFees(){
 feeFlyer.innerHTML='<table><tr><th>Darasa</th><th>Day</th><th>Boarding</th><th>Kila Awamu</th></tr>'+
 CLASSES.map(function(c){return '<tr><td>'+c+'</td><td>'+(FEES[c][0]?money(FEES[c][0]):'—')+'</td><td>'+money(FEES[c][1])+'</td><td>'+money((FEES[c][0]||FEES[c][1])/4)+'</td></tr>'}).join('')+'</table>';
@@ -245,29 +273,67 @@ renderFeeClass()}
 function feeRows(){var l=STUDENTS.filter(function(s){return s.cls===curFeeClass});
 return l.map(function(s,i){var k=kindOf(s.name,curFeeClass),a=feeAmt(curFeeClass,k),p=paidOf(s.name);
 return {s:s,i:i,k:k,a:a,p:p,b:a-p}})}
+function awamuTicks(r){return [1,2,3,4].map(function(n){
+return n+(r.p>=r.a/4*n?'✅':'⬜')}).join(' ')}
 function renderFeeClass(){var rows=feeRows();
-feeDetail.innerHTML='<h3>'+curFeeClass+' ('+rows.length+')</h3>'+
-'<button class="btn2" onclick="printFeeList()">🖨️ Print List ya '+curFeeClass+'</button>'+
-(rows.length?'<table><tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th><th>Jaza Malipo</th><th>Risiti</th></tr>'+
-rows.map(function(r){return '<tr><td>'+r.s.name+'</td><td><select id="fk'+r.i+'">'+
-'<option '+(r.k==='Day'?'selected':'')+'>Day</option><option '+(r.k==='Boarding'?'selected':'')+'>Boarding</option></select></td>'+
-'<td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td>'+money(r.b)+'</td>'+
-'<td><input id="fp'+r.i+'" type="number" placeholder="TSh"><button class="btn" onclick="saveFee('+r.i+')">SAVE</button></td>'+
-'<td><button class="btn2" onclick="printReceipt('+r.i+')">🖨️ Risiti</button></td></tr>'}).join('')+'</table>'
-:'<p>Hakuna mwanafunzi darasa hili.</p>')}
-async function saveFee(i){var r=feeRows()[i],v=document.getElementById('fp'+i).value;
-if(!v)return alert('Andika kiasi kilicholipwa');
-var res=await db.from('fees').insert({student:r.s.name,cls:curFeeClass,
-kind:document.getElementById('fk'+i).value,paid:Number(v)});
+var totA=rows.reduce(function(a,r){return a+r.a},0),
+totP=rows.reduce(function(a,r){return a+r.p},0);
+fTotals.innerHTML='<div class="card">Inayotakiwa<br><span>'+money(totA)+'</span></div>'+
+'<div class="card">Imekusanywa<br><span>'+money(totP)+'</span></div>'+
+'<div class="card">Baki<br><span>'+money(totA-totP)+'</span></div>';
+var q=(fSearch.value||'').toLowerCase();
+var list=rows.filter(function(r){return r.s.name.toLowerCase().includes(q)&&
+(fFilter==='all'||(fFilter==='debt'&&r.b>0)||(fFilter==='done'&&r.b<=0))});
+feeDetail.innerHTML='<h3>'+curFeeClass+' ('+list.length+')</h3>'+
+(list.length?'<table><tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th><th>Awamu</th><th>Vitendo</th></tr>'+
+list.map(function(r){return '<tr><td>'+r.s.name+'</td><td>'+r.k+'</td><td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td>'+money(r.b)+'</td><td>'+awamuTicks(r)+'</td>'+
+'<td><button class="btn" onclick="openPay('+r.i+')">LIPA</button> '+
+'<button class="btn2" onclick="printReceipt('+r.i+')">🖨️ Risiti</button>'+
+(r.b>0?'<button class="btn2" onclick="printDebt('+r.i+')">✉️ Ujumbe wa Deni</button>':'')+
+'</td></tr>'}).join('')+'</table>':'<p>Hakuna mwanafunzi.</p>')}
+function openPay(i){var r=feeRows()[i];payIndex=i;
+payTitle.textContent='Jaza Malipo: '+r.s.name+' ('+curFeeClass+') Baki '+money(r.b);
+pKind.value=r.k;pAmount.value='';pSlip.value='';
+pDate.value=new Date().toISOString().slice(0,10);setMethod('Cash');
+payForm.style.display='block';payForm.scrollIntoView({behavior:'smooth'})}
+function setMethod(m){payMethod=m;
+accShow.textContent=m==='CRDB'?('CRDB: '+(ACCOUNTS.crdb||'haijawekwa')+' '+(ACCOUNTS.accname||'')):
+m==='NMB'?('NMB: '+(ACCOUNTS.nmb||'haijawekwa')+' '+(ACCOUNTS.accname||'')):('Umechagua: '+m)}
+async function savePayment(){if(payIndex===null)return alert('Chagua mwanafunzi kwanza');
+if(!pAmount.value)return alert('Andika kiasi kilicholipwa');
+var r=feeRows()[payIndex];
+var res=await db.from('fees').insert({student:r.s.name,cls:curFeeClass,kind:pKind.value,
+paid:Number(pAmount.value),awamu:Number(pAwamu.value),method:payMethod,
+deposit_date:pDate.value||null,slip:pSlip.value});
 if(res.error)return alert(res.error.message);
-alert('Malipo ya '+r.s.name+' yamehifadhiwa');loadFees()}
+payForm.style.display='none';alert('Malipo ya '+r.s.name+' yamehifadhiwa');loadFees()}
+async function saveAccounts(){
+var rows=[{key:'crdb',value:accCRDB.value},{key:'nmb',value:accNMB.value},{key:'accname',value:accName.value}];
+var r=await db.from('settings').upsert(rows);
+if(r.error)return alert(r.error.message);
+alert('Akaunti zimehifadhiwa');loadFees()}
 function printReceipt(i){var r=feeRows()[i];
+var last=PAYMENTS.find(function(x){return x.student===r.s.name});
 printWin('RISITI YA ADA','<p><b>Tarehe:</b> '+new Date().toLocaleDateString()+
 '<br><b>Jina:</b> '+r.s.name+'<br><b>Darasa:</b> '+curFeeClass+'<br><b>Aina:</b> '+r.k+
+(last?'<br><b>Malipo ya mwisho:</b> '+money(last.paid)+' Awamu '+(last.awamu||'-')+
+' kupitia '+(last.method||'-')+'<br><b>Tarehe ya deposit:</b> '+(last.deposit_date||'-')+
+'<br><b>Slip:</b> '+(last.slip||'-'):'')+
 '<br><b>Ada yote:</b> '+money(r.a)+'<br><b>Amelipa jumla:</b> '+money(r.p)+
 '<br><b>Baki:</b> '+money(r.b)+'</p><p>Sahihi: __________________</p>')}
+function printDebt(i){var r=feeRows()[i];
+printWin('UJUMBE WA DENI LA ADA','<p>Tarehe: '+new Date().toLocaleDateString()+'</p>'+
+'<p>Kwa Mzazi/Mlezi wa <b>'+r.s.name+'</b> ('+curFeeClass+'),</p>'+
+'<p>Tunapenda kukukumbusha deni la ada ya shule. Ada yote ni <b>'+money(r.a)+
+'</b>, umelipa <b>'+money(r.p)+'</b>, baki ni <b>'+money(r.b)+'</b>.</p>'+
+'<p>Tafadhali lipa kupitia '+(ACCOUNTS.crdb?'CRDB '+ACCOUNTS.crdb+' ':'')+
+(ACCOUNTS.nmb?'au NMB '+ACCOUNTS.nmb+' ':'')+(ACCOUNTS.accname||'')+
+' kisha leta slip shuleni.</p><p>Asante kwa ushirikiano wako.</p>'+
+'<p>Sahihi ya Mkuu wa Shule: __________________</p>')}
 function printFeeList(){var rows=feeRows();
+var totA=rows.reduce(function(a,r){return a+r.a},0),totP=rows.reduce(function(a,r){return a+r.p},0);
 printWin('Orodha ya Ada: '+curFeeClass,'<table border="1" cellspacing="0" cellpadding="6">'+
-'<tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th></tr>'+
-rows.map(function(r){return '<tr><td>'+r.s.name+'</td><td>'+r.k+'</td><td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td>'+money(r.b)+'</td></tr>'}).join('')+'</table>')}
+'<tr><th>Jina</th><th>Aina</th><th>Ada</th><th>Amelipa</th><th>Baki</th><th>Awamu</th></tr>'+
+rows.map(function(r){return '<tr><td>'+r.s.name+'</td><td>'+r.k+'</td><td>'+money(r.a)+'</td><td>'+money(r.p)+'</td><td>'+money(r.b)+'</td><td>'+awamuTicks(r)+'</td></tr>'}).join('')+
+'<tr><th>Jumla</th><th></th><th>'+money(totA)+'</th><th>'+money(totP)+'</th><th>'+money(totA-totP)+'</th><th></th></tr></table>')}
 </script></body></html>
