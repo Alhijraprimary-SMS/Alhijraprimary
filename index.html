@@ -186,7 +186,19 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <input id="annSearch" placeholder="Tafuta jina la mzazi au mwalimu..." oninput="renderRecipients()">
 <div id="annPeople"></div></div>
 <div id="annList"></div></div>
-  <div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
+  <div class="page" id="results"><h2>🏆 Students Results</h2>
+<p>Chagua darasa:</p><div class="grid" id="resClassBtns"></div>
+<label>Somo</label><select id="resSubject"></select>
+<label>Mtihani</label><select id="resExam">
+<option>Midterm</option><option>Terminal</option><option>Annual</option>
+<option>Monthly Test</option><option>Weekly Test</option></select>
+<label>Muhula</label><select id="resTerm">
+<option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<button class="btn2" onclick="renderResults()">🔄 Onyesha Wanafunzi</button>
+<div id="resList"></div>
+<button class="btn" style="width:100%" onclick="saveResults()">💾 HIFADHI MATOKEO</button>
+<button class="btn2" onclick="printResultsAll()">🖨️ Print All</button>
+  </div><div class="page" id="soon"><h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p></div>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
