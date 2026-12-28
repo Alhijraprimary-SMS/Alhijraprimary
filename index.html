@@ -866,4 +866,13 @@ setTimeout(function(){
   +'<span style="color:#dc2626"><b>E: '+n(0,34)+'</b></span>';
  });
 },1500);
+</script><script>
+setInterval(function(){
+ if(typeof PAYMENTS==='undefined'||typeof STUDENTS==='undefined'||!document.getElementById('dashFees'))return;
+ var exp=STUDENTS.reduce(function(a,s){return a+feeAmt(s.cls,kindOf(s.name,s.cls))},0);
+ var got=PAYMENTS.reduce(function(a,x){return a+Number(x.paid||0)},0);
+ dashFees.innerHTML='<div class="card">Ada Inayotakiwa<br><span>'+money(exp)+'</span></div>'
+ +'<div class="card">Imekusanywa<br><span>'+money(got)+'</span></div>'
+ +'<div class="card">Deni Lililobaki<br><span>'+money(exp-got)+'</span></div>';
+},2000);
 </script></body></html>
