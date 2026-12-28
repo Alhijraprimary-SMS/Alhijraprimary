@@ -1292,4 +1292,22 @@ function printLeave(i){
  +'</div></div>');
 }
 setTimeout(renderLeaves,2000);
+  </script><script>
+document.addEventListener('click',function(e){
+ var t=e.target.textContent||'';
+ if(t.indexOf('Permission')===-1)return;
+ setTimeout(function(){
+  var heads=document.querySelectorAll('h1,h2,h3,div,p');
+  for(var i=0;i<heads.length;i++){
+   if(heads[i].textContent.trim()==='Sehemu hii inakuja'){
+    var card=heads[i].parentElement;
+    card.innerHTML='';
+    var box=document.getElementById('leaveBox');
+    if(box)card.appendChild(box);
+    renderLeaves();
+    break;
+   }
+  }
+ },400);
+});
   </script></body></html>
