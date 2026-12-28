@@ -954,4 +954,48 @@ async function printOverall2(){
  +subs.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.avg.toFixed(1)+'</td><td>'+s.rate+'%</td><td>'+s.hi+'</td><td>'+s.lo+'</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
  +'</table>');
 }
+   </script><script>
+setTimeout(function(){
+ var b=document.getElementById('overallBtn');
+ if(b)b.onclick=printOverall3;
+},3500);
+function grade81(m){return m>=81?'A':m>=61?'B':m>=41?'C':m>=21?'D':'E'}
+async function printOverall3(){
+ var r=await db.from('results').select('*').eq('cls',resCls).eq('exam',resExam.value).eq('term',resTerm.value);
+ if(r.error)return alert(r.error.message);
+ if(!r.data.length)return alert('Hakuna matokeo yaliyohifadhiwa');
+ var subjects=[...new Set(r.data.map(function(x){return x.subject}))];
+ var stu={},sub={};
+ r.data.forEach(function(x){
+  stu[x.student]=stu[x.student]||{name:x.student,tot:0,n:0,marks:{}};
+  stu[x.student].tot+=Number(x.marks);stu[x.student].n++;
+  stu[x.student].marks[x.subject]=Number(x.marks);
+  sub[x.subject]=sub[x.subject]||{name:x.subject,tot:0,n:0,pass:0,hi:0,lo:100};
+  var s=sub[x.subject],m=Number(x.marks);
+  s.tot+=m;s.n++;if(m>=41)s.pass++;
+  if(m>s.hi)s.hi=m;if(m<s.lo)s.lo=m;
+ });
+ var rank=Object.values(stu).map(function(s){s.avg=s.tot/s.n;return s}).sort(function(a,b){return b.avg-a.avg});
+ var subs=Object.values(sub).map(function(s){s.avg=s.tot/s.n;s.rate=Math.round(s.pass/s.n*100);return s}).sort(function(a,b){return b.avg-a.avg});
+ var classAvg=rank.reduce(function(a,s){return a+s.avg},0)/rank.length;
+ var classPass=Math.round(rank.filter(function(s){return s.avg>=41}).length/rank.length*100);
+ function gd(g){return rank.filter(function(s){return grade81(s.avg)===g}).length}
+ var best=subs[0],worst=subs[subs.length-1];
+ printWin('MATOKEO YA UJUMLA - '+resCls+' ('+resExam.value+', '+resTerm.value+')',
+ '<h3>📋 Tathmini ya Mtihani Mzima</h3>'
+ +'<p>Wanafunzi: <b>'+rank.length+'</b> | Masomo: <b>'+subs.length+'</b> | Wastani wa darasa: <b>'+classAvg.toFixed(1)+' ('+grade81(classAvg)+')</b> | Waliofaulu: <b>'+classPass+'%</b></p>'
+ +'<p><b>Mgawanyo wa grade:</b> A: '+gd('A')+' | B: '+gd('B')+' | C: '+gd('C')+' | D: '+gd('D')+' | E: '+gd('E')+'</p>'
+ +'<p><b>Aliyeongoza:</b> '+rank[0].name+' ('+rank[0].avg.toFixed(1)+') | <b>Wa mwisho:</b> '+rank[rank.length-1].name+' ('+rank[rank.length-1].avg.toFixed(1)+')</p>'
+ +'<p><b>Somo lililoongoza:</b> '+best.name+' ('+best.avg.toFixed(1)+', ufaulu '+best.rate+'%)<br><b>Somo la mwisho:</b> '+worst.name+' ('+worst.avg.toFixed(1)+', ufaulu '+worst.rate+'%)</p>'
+ +'<p><b>Hitimisho:</b> '+tathmini(classAvg,classPass)+'</p>'
+ +'<h3>Nafasi za Wanafunzi</h3><table><tr><th>Nafasi</th><th>Jina</th>'
+ +subjects.map(function(s){return '<th>'+s+'</th>'}).join('')
+ +'<th>Jumla</th><th>Wastani</th><th>Grade</th></tr>'
+ +rank.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td>'
+  +subjects.map(function(subj){var m=s.marks[subj];return '<td>'+(m===undefined?'-':m)+'</td>'}).join('')
+  +'<td>'+s.tot+'</td><td><b>'+s.avg.toFixed(1)+'</b></td><td><b>'+grade81(s.avg)+'</b></td></tr>'}).join('')
+ +'</table><h3>📚 Tathmini ya Somo Moja Moja</h3><table><tr><th>Nafasi</th><th>Somo</th><th>Wastani</th><th>Grade</th><th>Ufaulu</th><th>Ya Juu</th><th>Ya Chini</th><th>Tathmini</th></tr>'
+ +subs.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.avg.toFixed(1)+'</td><td><b>'+grade81(s.avg)+'</b></td><td>'+s.rate+'%</td><td>'+s.hi+'</td><td>'+s.lo+'</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
+ +'</table>');
+}
    </script></body></html>
