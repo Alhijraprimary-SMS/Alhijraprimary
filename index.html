@@ -1576,3 +1576,86 @@ document.addEventListener('click',function(e){
  window.scrollTo(0,0);
 },true);
 </script>
+<script>
+var pdb=supabase.createClient("https://bgfjosqaasyafnqddcsx.supabase.co","sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d");
+var pType='Ugonjwa';
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button,a,li');
+ if(!b||!/Permission|Self Service/.test(b.textContent))return;
+ e.preventDefault();e.stopPropagation();
+ document.querySelectorAll('.page').forEach(x=>x.style.setProperty('display','none','important'));
+ var sec=document.getElementById('permission');
+ if(!sec){sec=document.createElement('div');sec.id='permission';sec.className='page';
+  document.querySelector('.main').appendChild(sec)}
+ sec.style.setProperty('display','block','important');
+ sec.innerHTML=`
+ <style>.pcard{background:#fff;margin:14px 0;padding:17px;border-radius:18px;box-shadow:0 3px 12px #0001}
+ .pav{width:54px;height:54px;border-radius:50%;background:#6a1b9a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;vertical-align:middle}
+ .pcard label{font-weight:bold;display:block;margin-top:15px}
+ .pcard input,.pcard textarea,.pcard select{width:100%;padding:14px;margin-top:7px;border:1px solid #ddd;border-radius:12px;box-sizing:border-box}
+ .ppills{display:flex;background:#eef0f5;border-radius:12px;padding:4px;margin-top:7px}
+ .ppills button{flex:1;border:0;background:none;padding:12px;border-radius:10px}
+ .ppills button.on{background:#651fff;color:#fff;font-weight:bold}
+ .prow{display:flex;gap:10px}.prow>div{flex:1}
+ #psign{width:100%;height:135px;border:1.5px dashed #bbb;border-radius:13px;touch-action:none}
+ .psend{width:100%;background:#651fff;color:#fff;border:0;padding:17px;border-radius:13px;font-size:17px;font-weight:bold;margin-top:17px}
+ .prec{border-bottom:1px solid #eee;padding:14px 0}
+ .pst{float:right;padding:5px 11px;border-radius:20px;font-size:12px;background:#fff3cd}
+ .pact button{border-radius:9px;padding:9px 14px;margin:8px 6px 0 55px;border:1px solid #ccc;background:#fff}</style>
+ <div style="background:linear-gradient(135deg,#3d0a6e,#7b1fa2);color:#fff;padding:20px;border-radius:18px">
+ <b style="font-size:19px">RUHUSA ZA WAFANYAKAZI</b><div style="opacity:.85">Staff and Non-Staff Self Service</div></div>
+ <div class="pcard"><span class="pav">HM</span> <b style="font-size:20px">H. Mbowe</b><br>
+ <span style="margin-left:60px;color:#666">Akaunti: H. Mbowe</span><br>
+ <span style="margin-left:60px;background:#efe6ff;color:#6a1b9a;padding:5px 11px;border-radius:20px;font-size:12px">👁 Mtaaluma: unaona zote</span></div>
+ <div class="pcard"><b>📄 Fomu ya Ruhusa</b><span style="float:right;color:#651fff">Jaza taarifa</span>
+ <label>Jina la Mfanyakazi</label>
+ <select id="plvName"><option value="">👤 Chagua jina lako</option></select>
+ <label>Aina ya Ruhusa</label><div class="ppills">
+ <button class="on" onclick="pSet(this,'Ugonjwa')">✚ Ugonjwa</button>
+ <button onclick="pSet(this,'Rasmi')">💼 Rasmi</button>
+ <button onclick="pSet(this,'Dharura')">⚠ Dharura</button></div>
+ <div class="prow"><div><label>Tarehe Kuanzia</label><input type="date" id="plvFrom"></div>
+ <div><label>Mpaka</label><input type="date" id="plvTo"></div></div>
+ <label>Sababu ya Ruhusa</label>
+ <textarea id="plvReason" rows="3" placeholder="Mfano: Mgonjwa, naomba ruhusa ya siku mbili..."></textarea>
+ <label>🖊 Sahihi ya Mkono</label><canvas id="psign"></canvas>
+ <button class="psend" onclick="pSave()">➤ TUMA RUHUSA</button></div>
+ <div class="pcard"><b>🕘 REKODI ZA BARUA</b><span id="ptotal" style="float:right"></span>
+ <div id="plist"></div></div>`;
+ var sb=document.getElementById('sidebar');if(sb)sb.classList.remove('open');
+ pInit();window.scrollTo(0,0);
+},true);
+function pSet(b,t){pType=t;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+async function pInit(){
+ var c=document.getElementById('psign'),x=c.getContext('2d'),d=false;
+ c.width=c.offsetWidth;c.height=135;x.lineWidth=2;
+ function pos(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]}
+ c.ontouchstart=c.onmousedown=function(e){d=true;var p=pos(e);x.beginPath();x.moveTo(p[0],p[1])};
+ c.ontouchmove=c.onmousemove=function(e){if(!d)return;e.preventDefault();var p=pos(e);x.lineTo(p[0],p[1]);x.stroke()};
+ c.ontouchend=c.onmouseup=function(){d=false};
+ var r=await pdb.from('staff').select('*');
+ if(!r.error)r.data.forEach(function(s){
+  var j=s.name||s.full_name||s.jina||s.teacher_name||'';if(!j)return;
+  var o=document.createElement('option');o.value=j;
+  o.textContent=j+(s.role?' - '+s.role:'');plvName.appendChild(o)});
+ pRender();
+}
+async function pSave(){
+ if(!plvName.value||!plvFrom.value||!plvTo.value)return alert('Chagua jina na tarehe');
+ var r=await pdb.from('staff_leaves').insert({name:plvName.value,type:pType,
+ date_from:plvFrom.value,date_to:plvTo.value,reason:plvReason.value,status:'Inasubiri'});
+ if(r.error)return alert(r.error.message);
+ alert('Ruhusa imetumwa ✅');pRender();}
+async function pStatus(id,s){await pdb.from('staff_leaves').update({status:s}).eq('id',id);pRender()}
+async function pRender(){
+ var r=await pdb.from('staff_leaves').select('*').order('id',{ascending:false});
+ if(r.error){plist.innerHTML=r.error.message;return}
+ ptotal.textContent='Jumla '+r.data.length;
+ plist.innerHTML=r.data.map(function(l){
+  return '<div class="prec"><span class="pav" style="width:45px;height:45px">'+l.name.slice(0,2).toUpperCase()+'</span> <b>'+l.name+'</b>'
+  +'<span class="pst">'+l.status+'</span><br><span style="margin-left:55px;color:#666">'
+  +l.type+' • '+l.date_from+' - '+l.date_to+'</span><div class="pact">'
+  +'<button style="background:#651fff;color:#fff" onclick="pStatus('+l.id+',\'Imekubaliwa\')">✓ Kubali</button>'
+  +'<button onclick="pStatus('+l.id+',\'Imekataliwa\')" style="margin-left:0;color:#d32f2f">✕ Kataa</button>'
+  +'</div></div>'}).join('');}
+</script>
