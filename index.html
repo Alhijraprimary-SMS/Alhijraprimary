@@ -1489,4 +1489,21 @@ async function renderLeaves(){
  }).join(''):'<p>Hakuna barua bado.</p>');
 }
 setTimeout(function(){var b=document.getElementById('leaveBox');if(b)b.remove()},2500);
+  </script><script>
+var permOpen=false;
+document.addEventListener('click',function(e){
+ var t=e.target.textContent||'';
+ if(t.indexOf('Permission')>-1)permOpen=true;
+ else if(e.target.closest&&e.target.closest('.sidebar button'))permOpen=false;
+});
+setInterval(function(){
+ var sec=document.getElementById('permission');
+ if(!sec||!permOpen)return;
+ sec.style.display='block';
+ if(!sec.querySelector('#leaveBox')){
+  sec.innerHTML='';
+  sec.appendChild(buildLeaveBox());
+  renderLeaves();
+ }
+},500);
   </script></body></html>
