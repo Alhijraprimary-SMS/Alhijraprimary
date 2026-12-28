@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permission - Alhijra</title>
+<style>body{font-family:Arial;background:#f3f3f3;padding:15px}
+.box{background:#fff;border:2px solid #6a1b9a;border-radius:12px;padding:15px;max-width:650px;margin:auto}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+button{padding:11px;border:0;border-radius:8px;background:#6a1b9a;color:#fff;width:100%}
+.card{border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0}
+.card button{width:auto;padding:7px 10px;margin:3px}</style></head><body>
+<div class="box"><h2 style="color:#6a1b9a">📝 RUHUSA ZA WAFANYAKAZI</h2>
+<a href="index.html">⬅ Rudi kwenye mfumo</a>
+<input id="lvName" placeholder="Jina la mfanyakazi">
+<select id="lvType"><option>Ugonjwa</option><option>Dharura</option>
+<option>Likizo</option><option>Binafsi</option><option>Msiba</option></select>
+<label>Kuanzia <input type="date" id="lvFrom"></label>
+<label>Mpaka <input type="date" id="lvTo"></label>
+<input id="lvReason" placeholder="Sababu">
+<button onclick="saveLeave()">💾 TUMA RUHUSA</button>
+<div id="leaveList"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var db=supabase.createClient("https://bgfjosqaasyafnqddcsx.supabase.co","sb_publishable_skKnH0tEehSyCO8IgQZpFQ_PvtIyE9d");
+async function saveLeave(){
+ if(!lvName.value.trim()||!lvFrom.value||!lvTo.value)return alert('Jaza jina na tarehe');
+ var r=await db.from('staff_leaves').insert({name:lvName.value.trim(),
+ type:lvType.value,date_from:lvFrom.value,date_to:lvTo.value,
+ reason:lvReason.value.trim(),status:'Inasubiri'});
+ if(r.error)return alert(r.error.message);
+ alert('Ruhusa imetumwa ✅');renderLeaves();}
+async function setStatus(id,s){await db.from('staff_leaves').update({status:s}).eq('id',id);renderLeaves();}
+async function delLeave(id){if(confirm('Futa?')){await db.from('staff_leaves').delete().eq('id',id);renderLeaves();}}
+async function renderLeaves(){
+ var r=await db.from('staff_leaves').select('*').order('id',{ascending:false});
+ if(r.error){leaveList.innerHTML='Hitilafu: '+r.error.message;return}
+ leaveList.innerHTML='<p>Jumla: <b>'+r.data.length+'</b></p>'+r.data.map(function(l){
+ return '<div class="card"><b>APS/RUH/'+l.id+' • '+l.name+'</b> - '+l.type+'<br>'
+ +l.date_from+' mpaka '+l.date_to+'<br>'+(l.reason||'')+'<br><b>'+l.status+'</b><br>'
+ +'<button onclick="setStatus('+l.id+',\'Imekubaliwa\')">✅ Kubali</button>'
+ +'<button onclick="setStatus('+l.id+',\'Imekataliwa\')">❌ Kataa</button>'
+ +'<button onclick="delLeave('+l.id+')">🗑️</button></div>'}).join('');}
+renderLeaves();
+</script></body></html>
