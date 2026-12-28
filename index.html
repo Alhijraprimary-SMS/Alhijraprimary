@@ -297,7 +297,7 @@ stuList.innerHTML='<h3>Orodha ya '+curClass+' ('+l.length+')</h3>'+(l.length?stu
 var resCls='Baby',RES_STU=[];
 function subjectsFor(c){
 if(c==='Baby'||c==='Nursery')return['Early Literacy','Early Life','Early Numeracy','Health Care and Environment','Creative Arts and Sport','Naipenda Nchi Yangu','Arabic','Quran'];
-if(c==='Class One'||c==='Class Two')return['Reading Skills','Writing Skills','Arithmetics','Learning English','Arts and Sports','Kusoma','Health Care and Environment','EDK','Arabic','Quran'];
+if(c==='Class One'||c==='Class Two')return['Reading Skills','Writing Skills','Arithmetics','Learning English','Arts and Sports','Kusoma','Health Care and Environment','EDK','Arabic','Quran'];if(c==='Class Seven')return['Mathematics','Science and Technology','Social Studies','Civic and Moral','Historia ya Tanzania na Maadili','Geography','Arts and Sports','V/Skills','Kiswahili','English','EDK','Arabic','Quran'];
 return['Mathematics','Science and Technology','Historia ya Tanzania na Maadili','Geography','Arts and Sports','V/Skills','Kiswahili','English','EDK','Arabic','Quran']}
 function gradeRes(m){return m>=75?'A':m>=65?'B':m>=50?'C':m>=35?'D':'F'}
 function initResults(){resClassBtns.innerHTML=CLASSES.map(function(c){
