@@ -1353,4 +1353,20 @@ setTimeout(function(){
  res.parentElement.appendChild(sec);
  renderLeaves();
 },1600);
+  </script><script>
+setTimeout(function(){
+ var oldShow=window.show;
+ window.show=function(id){
+  oldShow(id);
+  if(id==='permission'){
+   var sec=document.getElementById('permission');
+   if(sec){
+    document.body.appendChild(sec);
+    sec.style.display='block';
+    sec.style.padding='15px';
+    renderLeaves();
+   }
+  }
+ };
+},2000);
   </script></body></html>
