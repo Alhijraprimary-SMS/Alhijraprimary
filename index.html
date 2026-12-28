@@ -875,4 +875,38 @@ setInterval(function(){
  +'<div class="card">Imekusanywa<br><span>'+money(got)+'</span></div>'
  +'<div class="card">Deni Lililobaki<br><span>'+money(exp-got)+'</span></div>';
 },2000);
+</script><script>
+setTimeout(function(){
+ var p=document.getElementById('results');
+ if(!p||document.getElementById('overallBtn'))return;
+ var b=document.createElement('button');b.id='overallBtn';b.className='btn';
+ b.style.cssText='width:100%;background:#075e63;margin-top:10px';
+ b.textContent='🏆 CHAPISHA MATOKEO YA UJUMLA';
+ b.onclick=printOverall;p.appendChild(b);
+},1500);
+async function printOverall(){
+ var r=await db.from('results').select('*').eq('cls',resCls).eq('exam',resExam.value).eq('term',resTerm.value);
+ if(r.error)return alert(r.error.message);
+ if(!r.data.length)return alert('Hakuna matokeo yaliyohifadhiwa kwa darasa, mtihani na muhula huu');
+ var stu={},sub={};
+ r.data.forEach(function(x){
+  stu[x.student]=stu[x.student]||{name:x.student,tot:0,n:0};
+  stu[x.student].tot+=Number(x.marks);stu[x.student].n++;
+  sub[x.subject]=sub[x.subject]||{name:x.subject,tot:0,n:0,pass:0};
+  sub[x.subject].tot+=Number(x.marks);sub[x.subject].n++;
+  if(Number(x.marks)>=50)sub[x.subject].pass++;
+ });
+ var rank=Object.values(stu).map(function(s){s.avg=s.tot/s.n;return s})
+  .sort(function(a,b){return b.avg-a.avg});
+ var subs=Object.values(sub).map(function(s){s.avg=s.tot/s.n;s.rate=Math.round(s.pass/s.n*100);return s})
+  .sort(function(a,b){return b.avg-a.avg});
+ var best=subs[0];
+ printWin('MATOKEO YA UJUMLA - '+resCls+' ('+resExam.value+', '+resTerm.value+')',
+ '<p><b>Somo lililoongoza:</b> '+best.name+' | Wastani: <b>'+best.avg.toFixed(1)+'</b> | Ufaulu: <b>'+best.rate+'%</b></p>'
+ +'<h3>Nafasi za Wanafunzi</h3><table><tr><th>Nafasi</th><th>Jina</th><th>Masomo</th><th>Jumla</th><th>Wastani</th><th>Grade</th></tr>'
+ +rank.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.n+'</td><td>'+s.tot+'</td><td><b>'+s.avg.toFixed(1)+'</b></td><td><b>'+gradeRes(s.avg)+'</b></td></tr>'}).join('')
+ +'</table><h3>Ufaulu kwa Masomo</h3><table><tr><th>Nafasi</th><th>Somo</th><th>Wastani</th><th>Waliofaulu</th></tr>'
+ +subs.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.avg.toFixed(1)+'</td><td>'+s.rate+'%</td></tr>'}).join('')
+ +'</table>');
+}
 </script></body></html>
