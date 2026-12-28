@@ -998,4 +998,29 @@ async function printOverall3(){
  +subs.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.avg.toFixed(1)+'</td><td><b>'+grade81(s.avg)+'</b></td><td>'+s.rate+'%</td><td>'+s.hi+'</td><td>'+s.lo+'</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
  +'</table>');
 }
+   </script><script>
+async function printOneResult(i){
+ var s=RES_STU[i];
+ var all=await db.from('results').select('*').eq('cls',resCls).eq('exam',resExam.value).eq('term',resTerm.value);
+ if(all.error)return alert(all.error.message);
+ var mine=all.data.filter(function(x){return x.student===s.name});
+ if(!mine.length)return alert('Hifadhi matokeo kwanza, kisha print report');
+ var stu={};
+ all.data.forEach(function(x){
+  stu[x.student]=stu[x.student]||{name:x.student,tot:0,n:0};
+  stu[x.student].tot+=Number(x.marks);stu[x.student].n++;
+ });
+ var rank=Object.values(stu).map(function(x){x.avg=x.tot/x.n;return x}).sort(function(a,b){return b.avg-a.avg});
+ var pos=rank.findIndex(function(x){return x.name===s.name})+1;
+ var tot=mine.reduce(function(a,x){return a+Number(x.marks)},0);
+ var avg=tot/mine.length;
+ printWin('Report ya Mwanafunzi',
+ '<p><b>Jina:</b> '+s.name+'<br><b>Darasa:</b> '+resCls+'<br><b>Mtihani:</b> '+resExam.value+' - '+resTerm.value+'</p>'
+ +'<table><tr><th>Somo</th><th>Alama</th><th>Grade</th></tr>'
+ +mine.map(function(x){return '<tr><td>'+x.subject+'</td><td>'+x.marks+'</td><td><b>'+grade81(Number(x.marks))+'</b></td></tr>'}).join('')
+ +'</table><p><b>Jumla:</b> '+tot+' &nbsp; <b>Wastani:</b> '+avg.toFixed(1)
+ +' &nbsp; <b>Grade:</b> '+grade81(avg)
+ +' &nbsp; <b>Nafasi:</b> '+pos+' kati ya '+rank.length+'</p>'
+ +'<p>Mwalimu wa Darasa: .................... &nbsp; Mkuu wa Shule: ....................</p>');
+}
    </script></body></html>
