@@ -91,7 +91,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 <button onclick="show('attendance')">✅ 5. Staff Attendance</button>
 <button onclick="show('soon')">📝 6. Exams</button>
 <button onclick="show('results')">🏆 7. Students Results</button>
-<button onclick="show('soon')">✉️ 8. Permission</button>
+<button onclick="show('permission')">✉️ 8. Permission</button>
 <button onclick="show('fees')">💰 9. Fees</button>
 <button onclick="show('soon')">🚌 10. Transport</button>
 <button onclick="show('soon')">📦 11. Others</button>
@@ -1304,6 +1304,36 @@ document.addEventListener('click',function(e){
     card.innerHTML='';
     var box=document.getElementById('leaveBox');
     if(box)card.appendChild(box);
+    renderLeaves();
+    break;
+   }
+  }
+ },400);
+});
+  </script><script>
+function buildLeaveBox(){
+ var box=document.createElement('div');box.id='leaveBox';
+ box.style.cssText='background:#fff;border:2px solid #6a1b9a;border-radius:12px;padding:15px';
+ box.innerHTML='<h3 style="color:#6a1b9a;margin:0 0 10px">📝 RUHUSA ZA WAFANYAKAZI</h3>'
+ +'<input id="lvName" placeholder="Jina la mfanyakazi" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<select id="lvType" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<option>Ugonjwa</option><option>Dharura</option><option>Likizo</option><option>Binafsi</option><option>Msiba</option></select>'
+ +'<label>Kuanzia <input type="date" id="lvFrom" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px"></label>'
+ +'<label>Mpaka <input type="date" id="lvTo" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px"></label>'
+ +'<input id="lvReason" placeholder="Sababu" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<button class="btn" style="width:100%;background:#6a1b9a;color:#fff;padding:12px" onclick="saveLeave()">💾 TUMA RUHUSA</button>'
+ +'<div id="leaveList" style="margin-top:12px"></div>';
+ return box;
+}
+document.addEventListener('click',function(e){
+ if((e.target.textContent||'').indexOf('Permission')===-1)return;
+ setTimeout(function(){
+  var els=document.querySelectorAll('h1,h2,h3,div,p');
+  for(var i=0;i<els.length;i++){
+   if(els[i].textContent.trim()==='Sehemu hii inakuja'){
+    var card=els[i].parentElement;
+    card.innerHTML='';
+    card.appendChild(buildLeaveBox());
     renderLeaves();
     break;
    }
