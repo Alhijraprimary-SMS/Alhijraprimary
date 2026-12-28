@@ -1340,4 +1340,17 @@ document.addEventListener('click',function(e){
   }
  },400);
 });
+  </script><script>
+setTimeout(function(){
+ var old=document.getElementById('leaveBox');
+ if(old)old.remove();
+ if(document.getElementById('permission'))return;
+ var res=document.getElementById('results');
+ var sec=document.createElement('div');
+ sec.id='permission';sec.className='page';
+ sec.style.display='none';
+ sec.appendChild(buildLeaveBox());
+ res.parentElement.appendChild(sec);
+ renderLeaves();
+},1600);
   </script></body></html>
