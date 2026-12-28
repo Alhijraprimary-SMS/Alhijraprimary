@@ -1518,4 +1518,16 @@ setInterval(function(){
   sec.style.opacity='1';
  }
 },400);
+  </script><script>
+setInterval(function(){
+ var sec=document.getElementById('permission');
+ if(!sec)return;
+ var main=document.querySelector('.main');
+ if(main&&sec.parentElement!==main)main.appendChild(sec);
+ if(window.permOpen){
+  sec.style.setProperty('display','block','important');
+  sec.style.visibility='visible';
+  sec.style.opacity='1';
+ }
+},400);
   </script></body></html>
