@@ -1207,4 +1207,30 @@ function certHTML(title,line1,line2,teacher,role){
  +'</tr></table>'
  +'</div></div>';
 }
-   </script></body></html>
+   </script><script>
+setTimeout(function(){
+ var p=document.getElementById('results');
+ if(!p||document.getElementById('teachersBox'))return;
+ var subjects=['English','Kiswahili','Mathematics','Science','Social Studies','Civic and Moral','Historia ya Tanzania na Maadili','Maarifa ya Jamii','Stadi za Kazi','Michezo na Sanaa','Dini'];
+ var map={};
+ try{map=JSON.parse(localStorage.getItem('subjectTeachers')||'{}')}catch(e){}
+ var box=document.createElement('div');box.id='teachersBox';
+ box.style.cssText='background:#fff;border:2px solid #075e63;border-radius:12px;padding:15px;margin-top:15px';
+ box.innerHTML='<h3 style="color:#075e63;margin:0 0 10px">👩‍🏫 WAALIMU WA MASOMO</h3>'
+ +subjects.map(function(s){
+   return '<label style="display:block;margin:8px 0"><b>'+s+'</b>'
+   +'<input data-subject="'+s+'" value="'+(map[s]||'')+'" placeholder="Jina la mwalimu" '
+   +'style="width:100%;padding:10px;margin-top:4px;border:1px solid #bbb;border-radius:8px"></label>';
+  }).join('')
+ +'<button class="btn" style="width:100%;background:#075e63" onclick="saveSubjectTeachers()">💾 HIFADHI WAALIMU</button>';
+ p.appendChild(box);
+},1500);
+function saveSubjectTeachers(){
+ var map={};
+ document.querySelectorAll('#teachersBox input').forEach(function(i){
+  if(i.value.trim())map[i.dataset.subject]=i.value.trim();
+ });
+ localStorage.setItem('subjectTeachers',JSON.stringify(map));
+ alert('Waalimu wa masomo wamehifadhiwa ✅');
+}
+  </script></body></html>
