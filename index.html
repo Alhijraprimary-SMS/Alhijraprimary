@@ -1389,4 +1389,104 @@ setInterval(function(){
  if(soon&&soon.innerHTML.indexOf('Sehemu hii')===-1)
   soon.innerHTML='<h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p>';
 },600);
+  </script><script>
+function myName(){
+ var n=localStorage.getItem('myName');
+ if(!n){n=prompt('Andika jina lako kamili:')||'';localStorage.setItem('myName',n.trim())}
+ return n.trim();
+}
+function isHead(){
+ var n=myName().toLowerCase();
+ return n.indexOf('abasi')>-1||n.indexOf('mkuu')>-1
+     ||n.indexOf('mbowe')>-1||n.indexOf('mtaaluma')>-1;
+}
+var sigDrawn=false,thumbDone=false,ALL_LEAVES=[];
+function buildLeaveBox(){
+ var box=document.createElement('div');box.id='leaveBox';
+ box.style.cssText='background:#fff;border:2px solid #6a1b9a;border-radius:12px;padding:15px';
+ box.innerHTML='<h3 style="color:#6a1b9a;margin:0 0 5px">📝 RUHUSA ZA WAFANYAKAZI</h3>'
+ +'<p style="margin:0 0 10px;color:#555">Akaunti: <b>'+myName()+'</b>'
+ +(isHead()?' (unaona barua zote)':' (unaona zako tu)')
+ +' <button onclick="localStorage.removeItem(\'myName\');location.reload()">Badili</button></p>'
+ +'<input id="lvName" value="'+myName()+'" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<select id="lvType" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<option>Ugonjwa</option><option>Dharura</option><option>Likizo</option><option>Binafsi</option><option>Msiba</option></select>'
+ +'<label>Kuanzia <input type="date" id="lvFrom" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px"></label>'
+ +'<label>Mpaka <input type="date" id="lvTo" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px"></label>'
+ +'<input id="lvReason" placeholder="Sababu" style="width:100%;padding:10px;margin:5px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<p style="margin:10px 0 4px"><b>✍️ Chora saini yako:</b></p>'
+ +'<canvas id="sigPad" width="600" height="180" style="width:100%;height:130px;border:2px dashed #6a1b9a;border-radius:8px;touch-action:none"></canvas>'
+ +'<button onclick="clearSig()" style="margin:6px 0">🧹 Futa saini</button>'
+ +'<p style="margin:10px 0 4px"><b>👍 Bonyeza kidole gumba:</b></p>'
+ +'<canvas id="thumbPad" width="300" height="300" style="width:150px;height:150px;border:2px dashed #075e63;border-radius:50%;touch-action:none;background:#f4fbfb;display:block;margin:auto"></canvas>'
+ +'<p id="thumbMsg" style="text-align:center;color:#555">Weka kidole gumba katikati</p>'
+ +'<button class="btn" style="width:100%;background:#6a1b9a;color:#fff;padding:12px" onclick="saveLeave()">💾 TUMA RUHUSA</button>'
+ +'<h4 style="color:#6a1b9a;margin:18px 0 4px">🗄️ KUMBUKUMBU ZA BARUA ZOTE</h4>'
+ +'<input id="arcSearch" placeholder="🔍 Tafuta kwa jina..." oninput="renderLeaves()" style="width:100%;padding:10px;margin:6px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<select id="arcStatus" onchange="renderLeaves()" style="width:100%;padding:10px;margin:6px 0;border:1px solid #bbb;border-radius:8px">'
+ +'<option value="">Hali zote</option><option>Inasubiri</option><option>Imekubaliwa</option><option>Imekataliwa</option></select>'
+ +'<div id="leaveList"></div>';
+ setTimeout(initPads,300);
+ return box;
+}
+function initPads(){
+ var c=document.getElementById('sigPad');if(!c)return;
+ var x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';
+ var drawing=false;
+ function pos(e){var r=c.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
+ c.onpointerdown=function(e){drawing=true;var p=pos(e);x.beginPath();x.moveTo(p.x,p.y)};
+ c.onpointermove=function(e){if(!drawing)return;var p=pos(e);x.lineTo(p.x,p.y);x.stroke();sigDrawn=true};
+ c.onpointerup=c.onpointerleave=function(){drawing=false};
+ var t=document.getElementById('thumbPad'),tx=t.getContext('2d');
+ t.onpointerdown=function(){
+  tx.clearRect(0,0,300,300);tx.strokeStyle='#075e63';
+  for(var i=0;i<9;i++){tx.lineWidth=3;tx.beginPath();
+   tx.ellipse(150,150,18+i*13,26+i*13,0,Math.PI*0.15,Math.PI*1.85);tx.stroke()}
+  tx.fillStyle='#075e63';tx.beginPath();tx.ellipse(150,150,10,16,0,0,7);tx.fill();
+  thumbDone=true;
+  document.getElementById('thumbMsg').innerHTML='✅ Kidole gumba kimechukuliwa';
+ };
+}
+function clearSig(){var c=document.getElementById('sigPad');
+ c.getContext('2d').clearRect(0,0,c.width,c.height);sigDrawn=false}
+async function saveLeave(){
+ if(!lvName.value.trim()||!lvFrom.value||!lvTo.value)return alert('Jaza jina na tarehe');
+ if(!sigDrawn)return alert('Chora saini kwanza ✍️');
+ if(!thumbDone)return alert('Bonyeza kidole gumba kwanza 👍');
+ var r=await db.from('staff_leaves').insert({
+  name:lvName.value.trim(),type:lvType.value,
+  date_from:lvFrom.value,date_to:lvTo.value,
+  reason:lvReason.value.trim(),status:'Inasubiri',
+  signature:document.getElementById('sigPad').toDataURL(),
+  thumbprint:document.getElementById('thumbPad').toDataURL()});
+ if(r.error)return alert(r.error.message);
+ sigDrawn=false;thumbDone=false;clearSig();renderLeaves();
+ alert('Ruhusa imetumwa na kutunzwa kwenye kumbukumbu ✅');
+}
+async function renderLeaves(){
+ var el=document.getElementById('leaveList');if(!el)return;
+ var r=await db.from('staff_leaves').select('*').order('id',{ascending:false});
+ if(r.error){el.innerHTML='Hitilafu: '+r.error.message;return}
+ ALL_LEAVES=isHead()?r.data:r.data.filter(function(l){
+  return l.name.trim().toLowerCase()===myName().toLowerCase()});
+ var q=(document.getElementById('arcSearch')||{}).value||'';
+ var st=(document.getElementById('arcStatus')||{}).value||'';
+ LEAVES=ALL_LEAVES.filter(function(l){
+  return l.name.toLowerCase().indexOf(q.toLowerCase())>-1&&(!st||l.status===st)});
+ el.innerHTML='<p>Jumla ya barua kwenye kumbukumbu: <b>'+ALL_LEAVES.length+'</b></p>'
+ +(LEAVES.length?LEAVES.map(function(l,i){
+  return '<div style="border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0">'
+  +'<b>🗄️ APS/RUH/'+l.id+' • '+l.name+'</b> - '+l.type+'<br>'
+  +l.date_from+' mpaka '+l.date_to+'<br>'+(l.reason||'')+'<br><b>'+l.status+'</b>'
+  +'<div style="display:flex;align-items:center;gap:10px">'
+  +(l.signature?'<img src="'+l.signature+'" style="height:50px">':'')
+  +(l.thumbprint?'<img src="'+l.thumbprint+'" style="height:55px">':'')+'</div>'
+  +(isHead()?'<button onclick="setLeaveStatus('+l.id+',\'Imekubaliwa\')">✅ Kubali</button> '
+  +'<button onclick="setLeaveStatus('+l.id+',\'Imekataliwa\')">❌ Kataa</button> ':'')
+  +'<button onclick="printLeave('+i+')">👁️ Ona Barua</button> '
+  +'<button onclick="deleteLeave('+l.id+')">🗑️</button></div>';
+ }).join(''):'<p>Hakuna barua bado.</p>');
+}
+setTimeout(function(){var b=document.getElementById('leaveBox');if(b)b.remove()},2500);
   </script></body></html>
