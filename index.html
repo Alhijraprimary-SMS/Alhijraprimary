@@ -1659,3 +1659,31 @@ async function pRender(){
   +'<button onclick="pStatus('+l.id+',\'Imekataliwa\')" style="margin-left:0;color:#d32f2f">✕ Kataa</button>'
   +'</div></div>'}).join('');}
 </script>
+<script>
+setInterval(function(){
+ document.querySelectorAll('button,a,li').forEach(function(b){
+  var t=b.textContent.trim();
+  if(/^✉️?\s*8\.\s*Permission/.test(t)||t=='8. Permission')
+   b.style.display='none';
+  if(/4\.\s*Staff & Non Staff$/.test(t))
+   b.textContent=b.textContent.replace('Staff & Non Staff','Staff & Non Staff Service');
+  var m=t.match(/^(9|10|11|12|13|14|15)\.\s*(.+)/);
+  if(m&&b.dataset.renum!=1){b.dataset.renum=1;
+   b.textContent=b.textContent.replace(m[1]+'.',(m[1]-1)+'.')}
+ });
+},500);
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button,a,li');
+ if(!b||!/Staff & Non Staff/.test(b.textContent))return;
+ setTimeout(function(){
+  var page=[...document.querySelectorAll('.page')]
+   .find(p=>p.style.display!='none'&&p.offsetParent!==null);
+  if(!page||document.getElementById('staffTabs'))return;
+  var tabs=document.createElement('div');tabs.id='staffTabs';
+  tabs.style.cssText='display:flex;gap:8px;margin:12px 0';
+  tabs.innerHTML='<button style="flex:1;padding:14px;border:0;border-radius:12px;background:#651fff;color:#fff;font-weight:bold">👥 Taarifa za Staff</button>'
+  +'<button style="flex:1;padding:14px;border:0;border-radius:12px;background:#fff;font-weight:bold;box-shadow:0 2px 8px #0002">📄 Permission</button>';
+  page.prepend(tabs);
+ },700);
+});
+   </script>
