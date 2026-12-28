@@ -1053,4 +1053,87 @@ async function printSchoolSubjects(){
  +rows.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.n+'</td><td><b>'+s.avg.toFixed(1)+'</b></td><td><b>'+grade81(s.avg)+'</b></td><td><b>'+s.rate+'%</b></td><td>'+s.hi+'</td><td>'+s.lo+'</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
  +'</table>');
 }
+   </script><script>
+setTimeout(function(){
+ var p=document.getElementById('results');if(!p)return;
+ if(!document.getElementById('bestClassBtn')){
+  var b=document.createElement('button');b.id='bestClassBtn';b.className='btn';
+  b.style.cssText='width:100%;background:#e65100;margin-top:10px';
+  b.textContent='🏆 DARASA BORA + CHETI (3-7)';b.onclick=printBestClass;p.appendChild(b);
+ }
+ if(!document.getElementById('bestSubCertBtn')){
+  var c=document.createElement('button');c.id='bestSubCertBtn';c.className='btn';
+  c.style.cssText='width:100%;background:#2e7d32;margin-top:10px';
+  c.textContent='🏅 CHETI CHA SOMO BORA (3-7)';c.onclick=printBestSubjectCert;p.appendChild(c);
+ }
+},1500);
+async function get37(){
+ var classes=['Class Three','Class Four','Class Five','Class Six','Class Seven'];
+ var r=await db.from('results').select('*').eq('exam',resExam.value).eq('term',resTerm.value).in('cls',classes);
+ if(r.error){alert(r.error.message);return null}
+ if(!r.data.length){alert('Hakuna matokeo yaliyohifadhiwa darasa 3-7');return null}
+ return r.data;
+}
+function certHTML(title,line1,line2,teacher,role){
+ return '<div style="border:8px double #075e63;padding:45px 35px;text-align:center;margin-top:15px">'
+ +'<div style="font-size:42px">🏆</div>'
+ +'<h1 style="color:#075e63;margin:5px">'+title+'</h1>'
+ +'<p style="font-size:18px">Cheti hiki kinatolewa kwa</p>'
+ +'<h2 style="color:#e65100;font-size:32px;margin:8px">'+line1+'</h2>'
+ +'<p style="font-size:17px;line-height:1.7">'+line2+'</p>'
+ +'<p style="font-size:18px"><b>'+role+':</b> '+teacher+'</p>'
+ +'<p style="margin-top:35px">Mkuu wa Shule: ............................ &nbsp;&nbsp; Tarehe: '+new Date().toLocaleDateString()+'</p></div>';
+}
+async function printBestClass(){
+ var data=await get37();if(!data)return;
+ var g={};
+ data.forEach(function(x){
+  g[x.cls]=g[x.cls]||{name:x.cls,tot:0,n:0,pass:0};
+  var s=g[x.cls],m=Number(x.marks);s.tot+=m;s.n++;if(m>=41)s.pass++;
+ });
+ var rows=Object.values(g).map(function(s){s.avg=s.tot/s.n;s.rate=Math.round(s.pass/s.n*100);return s})
+  .sort(function(a,b){return b.avg-a.avg});
+ var best=rows[0];
+ var teacher=prompt('Andika jina la Mwalimu wa Darasa la '+best.name+':','');
+ if(teacher===null)return;
+ printWin('DARASA BORA SHULE NZIMA 3-7 ('+resExam.value+', '+resTerm.value+')',
+ '<table><tr><th>Nafasi</th><th>Darasa</th><th>Wastani</th><th>Grade</th><th>Ufaulu</th><th>Tathmini</th></tr>'
+ +rows.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td><b>'+s.avg.toFixed(1)+'</b></td><td><b>'+grade81(s.avg)+'</b></td><td>'+s.rate+'%</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
+ +'</table>'
+ +certHTML('CHETI CHA PONGEZI',best.name,
+  'kwa kuwa <b>Darasa Bora</b> shule nzima (Darasa la 3-7) katika mtihani wa <b>'+resExam.value+', '+resTerm.value+'</b>,<br>kwa wastani wa <b>'+best.avg.toFixed(1)+'</b> (Grade <b>'+grade81(best.avg)+'</b>) na ufaulu wa <b>'+best.rate+'%</b>. Hongereni sana!',
+  teacher||'............................','Mwalimu wa Darasa'));
+}
+async function printBestSubjectCert(){
+ var data=await get37();if(!data)return;
+ var g={};
+ data.forEach(function(x){
+  g[x.subject]=g[x.subject]||{name:x.subject,tot:0,n:0,pass:0};
+  var s=g[x.subject],m=Number(x.marks);s.tot+=m;s.n++;if(m>=41)s.pass++;
+ });
+ var rows=Object.values(g).map(function(s){s.avg=s.tot/s.n;s.rate=Math.round(s.pass/s.n*100);return s})
+  .sort(function(a,b){return b.rate-a.rate||b.avg-a.avg});
+ var best=rows[0];
+ var teacher=prompt('Andika jina la Mwalimu wa Somo la '+best.name+':','');
+ if(teacher===null)return;
+ printWin('CHETI CHA SOMO BORA',
+ certHTML('CHETI CHA PONGEZI',best.name,
+  'kwa kuwa <b>Somo Bora</b> shule nzima (Darasa la 3-7) katika mtihani wa <b>'+resExam.value+', '+resTerm.value+'</b>,<br>kwa ufaulu wa <b>'+best.rate+'%</b> na wastani wa <b>'+best.avg.toFixed(1)+'</b> (Grade <b>'+grade81(best.avg)+'</b>). Hongera sana!',
+  teacher||'............................','Mwalimu wa Somo'));
+}
+   </script><script>
+function certHTML(title,line1,line2,teacher,role){
+ return '<div style="border:8px double #075e63;padding:45px 35px;text-align:center;margin-top:15px">'
+ +'<div style="font-size:42px">🏆</div>'
+ +'<h1 style="color:#075e63;margin:5px">'+title+'</h1>'
+ +'<p style="font-size:18px">Cheti hiki kinatolewa kwa</p>'
+ +'<h2 style="color:#e65100;font-size:32px;margin:8px">'+line1+'</h2>'
+ +'<p style="font-size:17px;line-height:1.7">'+line2+'</p>'
+ +'<p style="font-size:18px"><b>'+role+':</b> '+teacher+'</p>'
+ +'<table style="margin-top:40px"><tr>'
+ +'<td style="border:none;text-align:center">............................<br><b>A. Abasi</b><br>Mkuu wa Shule</td>'
+ +'<td style="border:none;text-align:center">............................<br><b>H. Mbowe</b><br>Mtaaluma</td>'
+ +'</tr></table>'
+ +'<p>Tarehe: '+new Date().toLocaleDateString()+'</p></div>';
+}
    </script></body></html>
