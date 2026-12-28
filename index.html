@@ -1023,4 +1023,34 @@ async function printOneResult(i){
  +' &nbsp; <b>Nafasi:</b> '+pos+' kati ya '+rank.length+'</p>'
  +'<p>Mwalimu wa Darasa: .................... &nbsp; Mkuu wa Shule: ....................</p>');
 }
+   </script><script>
+setTimeout(function(){
+ var p=document.getElementById('results');
+ if(!p||document.getElementById('schoolSubBtn'))return;
+ var b=document.createElement('button');b.id='schoolSubBtn';b.className='btn';
+ b.style.cssText='width:100%;background:#6a1b9a;margin-top:10px';
+ b.textContent='🏫 SOMO BORA SHULE NZIMA (3-7)';
+ b.onclick=printSchoolSubjects;p.appendChild(b);
+},1500);
+async function printSchoolSubjects(){
+ var classes=['Class Three','Class Four','Class Five','Class Six','Class Seven'];
+ var r=await db.from('results').select('*').eq('exam',resExam.value).eq('term',resTerm.value).in('cls',classes);
+ if(r.error)return alert(r.error.message);
+ if(!r.data.length)return alert('Hakuna matokeo yaliyohifadhiwa darasa 3-7');
+ var sub={};
+ r.data.forEach(function(x){
+  sub[x.subject]=sub[x.subject]||{name:x.subject,tot:0,n:0,pass:0,hi:0,lo:100};
+  var s=sub[x.subject],m=Number(x.marks);
+  s.tot+=m;s.n++;if(m>=41)s.pass++;
+  if(m>s.hi)s.hi=m;if(m<s.lo)s.lo=m;
+ });
+ var rows=Object.values(sub).map(function(s){s.avg=s.tot/s.n;s.rate=Math.round(s.pass/s.n*100);return s})
+  .sort(function(a,b){return b.rate-a.rate||b.avg-a.avg});
+ printWin('MASOMO KWA UFAULU - SHULE NZIMA DARASA 3-7 ('+resExam.value+', '+resTerm.value+')',
+ '<p><b>Somo lenye ufaulu mkubwa:</b> '+rows[0].name+' (ufaulu '+rows[0].rate+'%, wastani '+rows[0].avg.toFixed(1)+', Grade '+grade81(rows[0].avg)+')<br>'
+ +'<b>Somo la mwisho:</b> '+rows[rows.length-1].name+' (ufaulu '+rows[rows.length-1].rate+'%, wastani '+rows[rows.length-1].avg.toFixed(1)+', Grade '+grade81(rows[rows.length-1].avg)+')</p>'
+ +'<table><tr><th>Nafasi</th><th>Somo</th><th>Wanafunzi</th><th>Wastani</th><th>Grade</th><th>Ufaulu</th><th>Ya Juu</th><th>Ya Chini</th><th>Tathmini</th></tr>'
+ +rows.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.n+'</td><td><b>'+s.avg.toFixed(1)+'</b></td><td><b>'+grade81(s.avg)+'</b></td><td><b>'+s.rate+'%</b></td><td>'+s.hi+'</td><td>'+s.lo+'</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
+ +'</table>');
+}
    </script></body></html>
