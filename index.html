@@ -36,18 +36,52 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1p
 .bar{flex:1;background:#2196f3;border-radius:6px 6px 0 0;text-align:center;color:#fff;font-size:11px;padding-top:5px}
 @media(max-width:650px){.sidebar{left:-270px}.sidebar.open{left:0}.main{margin-left:0}.row{grid-template-columns:1fr}.page{margin:10px;padding:14px}}
 </style></head><body>
-<div id="loginBox"><div class="hero"><span class="badge">KARIBU ALHIJRA</span>
-<h1>MFUMO WA KUSIMAMIA SHULE</h1>
-<div class="heroItems"><span>👥 Wanafunzi</span><span>👩‍🏫 Walimu</span><span>📅 Mahudhurio</span><span>📝 Mitihani</span><span>✉️ Ripoti</span><span>📊 Matokeo</span></div>
-<p class="motto">🏆 Together for Quality Education</p></div>
-<div class="loginForm"><div style="font-size:44px">🎓</div>
-<div class="schoolName">ALHIJRA PRIMARY SCHOOL</div><div class="smsBar">ALHIJRA-SMS</div>
-<p class="redSub">Mfumo wa Usimamizi wa Shule</p>
-<p style="color:#075e63;font-weight:bold">Toleo: Kadi v9</p>
-<input id="user" placeholder="Jina la mtumiaji au ID"><input id="pass" type="password" placeholder="Nenosiri">
-<button class="btn" style="width:100%" onclick="login()">INGIA</button>
-<p id="loginMsg" style="color:red;font-weight:bold"></p>
-<a href="#" onclick="forgotPass();return false">Umesahau neno la siri?</a></div></div>
+<style>
+#loginBox{min-height:100vh;background:linear-gradient(180deg,#eaf7f3,#fff 45%,#007a6e);font-family:Arial,sans-serif;text-align:center;padding:25px 16px;color:#075e54;box-sizing:border-box}
+#loginBox h1{font-size:21px;letter-spacing:2px;margin:8px 0 2px}
+#loginBox .loc{color:#b8860b;font-size:14px}
+#loginBox .banner{background:linear-gradient(180deg,#ffe27a,#d4a017);font-size:34px;font-weight:900;border-radius:50px;padding:12px;margin:18px 0;box-shadow:0 5px 15px #0003;border:2px solid #fff3b0}
+#loginBox .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
+#loginBox .card{background:#fff;border-radius:16px;padding:16px 5px;font-weight:bold;box-shadow:0 3px 10px #0001}
+#loginBox .ico{font-size:34px;background:#d9f2ec;width:64px;height:64px;line-height:64px;border-radius:50%;margin:0 auto 8px}
+#loginBox .gold{background:#fff0c2}
+#loginBox .box{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 8px 25px #0002;text-align:left}
+#loginBox .box h3{text-align:center;margin:0}
+#loginBox .box p{text-align:center;color:#666;margin:6px 0 16px}
+#loginBox input{width:100%;padding:15px;border:1px solid #ccc;border-radius:12px;margin:7px 0;font-size:16px;box-sizing:border-box}
+#loginBox .row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:14px}
+#loginBox .row a{color:#009688;text-decoration:none;font-weight:bold}
+#loginBox .btn{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,#009688,#075e54);color:#fff;font-size:20px;font-weight:900;letter-spacing:2px}
+#loginBox .foot{color:#fff;margin-top:18px;font-size:14px;line-height:1.7}
+#loginMsg{color:#c00;text-align:center;font-weight:bold}
+</style>
+<div id="loginBox">
+<div style="font-size:70px">🎓</div>
+<h1>ALHIJRA PRIMARY SCHOOL</h1>
+<div class="loc">📍 Kia, Tanzania</div>
+<div>📞 0713 324 868 • 0611 307 310</div>
+<div class="banner">🎓 ALHIJRA-SMS</div>
+<h2>Karibu ingia kuendelea</h2>
+<div>Tafadhali ingia ili kupata huduma za shule yako.</div>
+<div class="grid">
+<div class="card"><div class="ico">👥</div>Wanafunzi</div>
+<div class="card"><div class="ico gold">👨‍🏫</div>Walimu</div>
+<div class="card"><div class="ico">👛</div>Ada</div>
+<div class="card"><div class="ico">📊</div>Matokeo</div>
+<div class="card"><div class="ico gold">📅</div>Mahudhurio</div>
+<div class="card"><div class="ico">📈</div>Ripoti</div>
+</div>
+<div class="box">
+<h3>Ingia kwenye Akaunti Yako</h3>
+<p>Weka taarifa zako kuendelea.</p>
+<input id="user" placeholder="👤  Jina la mtumiaji au ID">
+<input id="pass" type="password" placeholder="🔒  Nenosiri">
+<div class="row"><label><input type="checkbox" checked style="width:auto"> Nikumbuke</label><a href="#" onclick="forgotPass();return false">Umesahau nenosiri?</a></div>
+<button class="btn" onclick="login()">INGIA ➜</button>
+<div id="loginMsg"></div>
+</div>
+<div class="foot">© 2027 Alhijra Primary School • Kia, Tanzania<br>0713 324 868 / 0611 307 310</div>
+</div>
 
 <div id="app"><div class="sidebar" id="sidebar"><h2>🎓 ALHIJRA<br>PRIMARY SCHOOL</h2>
 <button onclick="show('dashboard')">🏠 1. Dashboard</button>
