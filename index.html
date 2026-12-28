@@ -1136,4 +1136,57 @@ function certHTML(title,line1,line2,teacher,role){
  +'</tr></table>'
  +'<p>Tarehe: '+new Date().toLocaleDateString()+'</p></div>';
 }
+   </script><script>
+setTimeout(function(){
+ var p=document.getElementById('results');if(!p)return;
+ if(!document.getElementById('top5Btn')){
+  var b=document.createElement('button');b.id='top5Btn';b.className='btn';
+  b.style.cssText='width:100%;background:#ad1457;margin-top:10px';
+  b.textContent='🎖️ VYETI WANAFUNZI BORA 1-5';b.onclick=printTop5;p.appendChild(b);
+ }
+ if(!document.getElementById('bestPerSubBtn')){
+  var c=document.createElement('button');c.id='bestPerSubBtn';c.className='btn';
+  c.style.cssText='width:100%;background:#4527a0;margin-top:10px';
+  c.textContent='📚 CHETI MBORA KWA KILA SOMO';c.onclick=printBestPerSubject;p.appendChild(c);
+ }
+},1500);
+async function getClassResults(){
+ var r=await db.from('results').select('*').eq('cls',resCls).eq('exam',resExam.value).eq('term',resTerm.value);
+ if(r.error){alert(r.error.message);return null}
+ if(!r.data.length){alert('Hakuna matokeo yaliyohifadhiwa '+resCls);return null}
+ return r.data;
+}
+async function printTop5(){
+ var data=await getClassResults();if(!data)return;
+ var g={};
+ data.forEach(function(x){
+  g[x.student]=g[x.student]||{name:x.student,tot:0,n:0};
+  g[x.student].tot+=Number(x.marks);g[x.student].n++;
+ });
+ var top=Object.values(g).map(function(s){s.avg=s.tot/s.n;return s})
+  .sort(function(a,b){return b.avg-a.avg}).slice(0,5);
+ var teacher=prompt('Andika jina la Mwalimu wa Darasa la '+resCls+':','');
+ if(teacher===null)return;
+ printWin('VYETI WANAFUNZI BORA 1-5 - '+resCls,
+ top.map(function(s,i){
+  return certHTML('CHETI CHA PONGEZI',s.name,
+   'kwa kushika <b>Nafasi ya '+(i+1)+'</b> katika <b>'+resCls+'</b>, mtihani wa <b>'+resExam.value+', '+resTerm.value+'</b>,<br>kwa wastani wa <b>'+s.avg.toFixed(1)+'</b> (Grade <b>'+grade81(s.avg)+'</b>). Hongera sana!',
+   teacher||'............................','Mwalimu wa Darasa');
+ }).join('<div style="page-break-after:always"></div>'));
+}
+async function printBestPerSubject(){
+ var data=await getClassResults();if(!data)return;
+ var best={};
+ data.forEach(function(x){
+  if(!best[x.subject]||Number(x.marks)>best[x.subject].marks)
+   best[x.subject]={subject:x.subject,name:x.student,marks:Number(x.marks)};
+ });
+ var rows=Object.values(best).sort(function(a,b){return a.subject.localeCompare(b.subject)});
+ printWin('VYETI MBORA KWA KILA SOMO - '+resCls,
+ rows.map(function(s){
+  return certHTML('CHETI CHA PONGEZI',s.name,
+   'kwa kuwa <b>Mwanafunzi Bora wa Somo la '+s.subject+'</b> katika <b>'+resCls+'</b>,<br>mtihani wa <b>'+resExam.value+', '+resTerm.value+'</b>, kwa alama <b>'+s.marks+'</b> (Grade <b>'+grade81(s.marks)+'</b>). Hongera sana!',
+   '............................','Mwalimu wa Somo');
+ }).join('<div style="page-break-after:always"></div>'));
+}
    </script></body></html>
