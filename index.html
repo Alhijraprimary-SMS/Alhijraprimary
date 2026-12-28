@@ -226,9 +226,9 @@ window.myClass=staffUser?(staffUser.class_teacher||''):'';
 window.me=staffUser||null;
 welcome.textContent='Karibu, '+(staffUser?staffUser.name:u)+(window.myClass?' (Mwalimu wa '+window.myClass+')':'');
 topUser.textContent=staffUser?staffUser.name:u;show('dashboard');loadFees();loadAttendance()}
-async function forgotPass(){await loadAll();var u=user.value.trim(),s=STAFF.find(function(x){return x.id===u});
-loginMsg.textContent=s?('Habari '+s.name+', wasiliana na Mkuu wa Shule akukumbushe neno lako la siri.')
-:'Andika kwanza ID yako (mfano ALHJR-2027-0001) kisha bonyeza Umesahau neno la siri.'}
+async function forgotPass(){var u=user.value.trim().toUpperCase();if(!u){loginMsg.textContent='Andika kwanza ID yako (mfano ALHJR-2027-0001)';return}var r=await db.from('password_recovery').select('*').eq('username',u).maybeSingle();if(!r.data){loginMsg.textContent='Hujawahi kuweka swali la siri. Wasiliana na Mkuu wa Shule.';return}var a=prompt(r.data.question);if(a===null)return;if(a.trim().toLowerCase()!==String(r.data.answer).trim().toLowerCase()){loginMsg.textContent='Jibu si sahihi';return}var p=prompt('Andika namba mpya ya siri');if(!p)return;var e=await db.from('staff').update({password:p}).eq('id',u);loginMsg.textContent=e.error?('Imeshindikana: '+e.error.message):'Hongera! Namba mpya imehifadhiwa, ingia sasa.'}
+async function setSecret(){var me=JSON.parse(sessionStorage.getItem('mbs_user')||'{}');if(!me.id){alert('Ingia kwanza');return}var q=prompt('Andika swali lako la siri');if(!q)return;var a=prompt('Andika jibu la swali hilo');if(!a)return;var e=await db.from('password_recovery').upsert({username:me.id,question:q,answer:a.trim().toLowerCase()},{onConflict:'username'});alert(e.error?('Imeshindikana: '+e.error.message):'Swali la siri limehifadhiwa')}
+if(sessionStorage.getItem('mbs_user')){var b=document.createElement('button');b.textContent='🔐 Swali la Siri';b.style.cssText='position:fixed;bottom:15px;right:15px;z-index:9999;padding:10px 14px;border-radius:20px;border:0;background:#0a7a42;color:#fff;font-weight:bold';b.onclick=setSecret;document.body.appendChild(b)}
 function show(id){document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
 document.getElementById(id).style.display='block';sidebar.classList.remove('open');refresh();
 if(id==='results')initResults();if(id==='fees')loadFees();if(id==='attendance'){loadFees();loadAttendance()}}
