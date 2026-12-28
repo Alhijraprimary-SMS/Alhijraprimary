@@ -909,7 +909,7 @@ async function printOverall(){
  +subs.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.avg.toFixed(1)+'</td><td>'+s.rate+'%</td></tr>'}).join('')
  +'</table>');
 }
-</script<script>
+</script><script>
 setTimeout(function(){
  var b=document.getElementById('overallBtn');
  if(b)b.onclick=printOverall2;
@@ -954,4 +954,4 @@ async function printOverall2(){
  +subs.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.name+'</td><td>'+s.avg.toFixed(1)+'</td><td>'+s.rate+'%</td><td>'+s.hi+'</td><td>'+s.lo+'</td><td>'+tathmini(s.avg,s.rate)+'</td></tr>'}).join('')
  +'</table>');
 }
-   </script>></body></html>
+   </script></body></html>
