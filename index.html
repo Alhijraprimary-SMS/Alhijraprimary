@@ -216,7 +216,7 @@ if(a.error)alert(a.error.message);if(b.error)alert(b.error.message);
 STUDENTS=a.data||[];STAFF=(b.data||[]).map(function(s){s.id=s.code;s.relPhone=s.rel_phone;return s});refresh()}
 async function login(){var u=user.value.trim(),p=pass.value.trim();await loadAll();
 var staffUser=STAFF.find(function(s){return s.id===u});
-if(!((u==='admin'&&p==='admin123')||(u==='mtaaluma'&&p==='1234')||(staffUser&&p==='1234'))){
+if(staffUser&&p===(staffUser.password||'1234')){sessionStorage.setItem('mbs_user',JSON.stringify({role:'teacher',name:staffUser.name,id:staffUser.id,class:staffUser.class,photo:staffUser.photo||''}));location.reload();return;}
 loginMsg.textContent='⚠️ Username au password si sahihi, jaribu tena';return}
 loginBox.style.display='none';app.style.display='block';
 window.isHead=(u==='admin'||u==='mtaaluma'||(staffUser&&['MKUU WA SHULE','MTAALUMA','ACCOUNTANT'].includes(staffUser.title)));
