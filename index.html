@@ -1369,4 +1369,24 @@ setTimeout(function(){
   }
  };
 },2000);
+  </script><script>
+setInterval(function(){
+ var sec=document.getElementById('permission');
+ if(!sec){
+  sec=document.createElement('div');
+  sec.id='permission';sec.className='page';sec.style.display='none';
+  document.querySelector('.main').appendChild(sec);
+ }
+ document.querySelectorAll('#leaveBox').forEach(function(b){
+  if(!sec.contains(b))b.remove();
+ });
+ if(!sec.querySelector('#leaveBox')){
+  sec.innerHTML='';
+  sec.appendChild(buildLeaveBox());
+  if(sec.style.display==='block')renderLeaves();
+ }
+ var soon=document.getElementById('soon');
+ if(soon&&soon.innerHTML.indexOf('Sehemu hii')===-1)
+  soon.innerHTML='<h2>Sehemu hii inakuja</h2><p>Bado tunaijenga.</p>';
+},600);
   </script></body></html>
