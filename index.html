@@ -1233,4 +1233,63 @@ function saveSubjectTeachers(){
  localStorage.setItem('subjectTeachers',JSON.stringify(map));
  alert('Waalimu wa masomo wamehifadhiwa ✅');
 }
+  </script><script>
+var LEAVES=[];
+async function renderLeaves(){
+ var el=document.getElementById('leaveList');if(!el)return;
+ var r=await db.from('staff_leaves').select('*').order('id',{ascending:false});
+ if(r.error){el.innerHTML='Hitilafu: '+r.error.message;return}
+ LEAVES=r.data;
+ el.innerHTML=LEAVES.length?LEAVES.map(function(l,i){
+  return '<div style="border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0">'
+  +'<b>'+l.name+'</b> - '+l.type+'<br>'+l.date_from+' mpaka '+l.date_to+'<br>'+(l.reason||'')
+  +'<br><b>'+l.status+'</b><br>'
+  +'<button onclick="setLeaveStatus('+l.id+',\'Imekubaliwa\')">✅ Kubali</button> '
+  +'<button onclick="setLeaveStatus('+l.id+',\'Imekataliwa\')">❌ Kataa</button> '
+  +'<button onclick="printLeave('+i+')">🖨️ Barua</button> '
+  +'<button onclick="deleteLeave('+l.id+')">🗑️</button></div>';
+ }).join(''):'<p>Hakuna ruhusa bado.</p>';
+}
+async function saveLeave(){
+ if(!lvName.value.trim()||!lvFrom.value||!lvTo.value)return alert('Jaza jina na tarehe');
+ var r=await db.from('staff_leaves').insert({
+  name:lvName.value.trim(),type:lvType.value,
+  date_from:lvFrom.value,date_to:lvTo.value,
+  reason:lvReason.value.trim(),status:'Inasubiri'});
+ if(r.error)return alert(r.error.message);
+ renderLeaves();alert('Ruhusa imetumwa ✅ Mkuu na Mtaaluma wataiona');
+}
+async function setLeaveStatus(id,status){
+ var r=await db.from('staff_leaves').update({status:status}).eq('id',id);
+ if(r.error)return alert(r.error.message);
+ renderLeaves();
+}
+async function deleteLeave(id){
+ if(!confirm('Futa ruhusa hii?'))return;
+ var r=await db.from('staff_leaves').delete().eq('id',id);
+ if(r.error)return alert(r.error.message);
+ renderLeaves();
+}
+function printLeave(i){
+ var l=LEAVES[i];
+ printWin('BARUA YA RUHUSA',
+ '<div style="border:5px solid #075e63;padding:6px"><div style="border:2px solid #c9a227;padding:38px 30px;text-align:center">'
+ +'<div style="color:#075e63;font-size:30px;font-weight:bold">ALHIJRA PRIMARY SCHOOL</div>'
+ +'<h1 style="color:#075e63">BARUA YA RUHUSA</h1>'
+ +'<p style="font-size:17px;line-height:1.8;text-align:left">'
+ +'Jina la mfanyakazi: <b>'+l.name+'</b><br>'
+ +'Aina ya ruhusa: <b>'+l.type+'</b><br>'
+ +'Kuanzia: <b>'+l.date_from+'</b> &nbsp; Mpaka: <b>'+l.date_to+'</b><br>'
+ +'Sababu: '+(l.reason||'')+'<br>'
+ +'Hali: <b>'+l.status+'</b></p>'
+ +'<table style="margin-top:45px;width:100%"><tr>'
+ +'<td style="border:none;text-align:center">Saini: ............................<br><b>'+l.name+'</b><br>Mfanyakazi</td>'
+ +'<td style="border:none;text-align:center">Saini: ............................<br><b>H. Mbowe</b><br>Mtaaluma</td>'
+ +'<td style="border:none;text-align:center">Saini: ............................<br><b>A. Abasi</b><br>Mkuu wa Shule</td>'
+ +'</tr></table>'
+ +'<div style="margin:35px auto 5px;width:170px;height:170px;border:3px solid #075e63;border-radius:50%;color:#075e63;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold">MHURI<br>WA SHULE</div>'
+ +'<p>Tarehe: '+new Date().toLocaleDateString()+'</p>'
+ +'</div></div>');
+}
+setTimeout(renderLeaves,2000);
   </script></body></html>
