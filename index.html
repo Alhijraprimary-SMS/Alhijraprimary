@@ -1516,6 +1516,28 @@ tr:hover td{background:#f0f6ff}
     });
   };
 })();
+</script><script>
+async function deleteStudent2(i){
+  var s=STUDENTS[i];
+  if(!s)return;
+  if(!confirm('Una uhakika unataka kumfuta '+s.name+'?'))return;
+  await db.from('fees').delete().eq('student',s.name);
+  var r=await db.from('students').delete().eq('id',s.id).select();
+  if(r.error)return alert(r.error.message);
+  if(!r.data||!r.data.length)return alert('Hajafutwa. Angalia ruhusa ya DELETE Supabase.');
+  alert(s.name+' amefutwa');
+  loadAll();
+}
+function stuRows(list){
+  return '<table><tr><th>Jina</th><th>Jinsia</th><th>Mzazi</th><th>Simu</th><th>Vitendo</th></tr>'+
+  list.map(function(s){
+    var i=STUDENTS.indexOf(s);
+    return '<tr><td>'+s.name+'</td><td>'+s.gender+'</td><td>'+s.parent+'</td><td>'+s.phone1+
+    (s.phone2?'<br>'+s.phone2:'')+'</td><td>'+
+    '<button class="btn2" onclick="printOneStudent(STUDENTS['+i+'].name)">🖨️</button>'+
+    '<button class="btn2 del" onclick="deleteStudent2('+i+')">🗑️ Futa</button></td></tr>';
+  }).join('')+'</table>';
+}
 </script></body></html>
 
 
