@@ -1486,6 +1486,36 @@ tr:hover td{background:#f0f6ff}
  count('students','mdStudents');
  count('staff','mdStaff');
 })();
+</script><script>
+(function(){
+  var PHONE='255611307310';
+  var APIKEY='1183370';
+
+  function notify(table){
+    var msg='🔔 ALHIJRA PRIMARY SCHOOL\n'
+      +'Taarifa mpya imepandishwa.\n'
+      +'Sehemu: '+table+'\n'
+      +'Tarehe: '+new Date().toLocaleString('sw-TZ');
+    fetch('https://api.callmebot.com/whatsapp.php?phone='+PHONE
+      +'&text='+encodeURIComponent(msg)
+      +'&apikey='+APIKEY,{mode:'no-cors'}).catch(function(){});
+  }
+
+  var oldFetch=window.fetch;
+  window.fetch=function(url,opt){
+    var method=((opt&&opt.method)||'GET').toUpperCase();
+    return oldFetch.apply(this,arguments).then(function(res){
+      try{
+        var u=String(url);
+        if(res.ok && method==='POST' && u.includes('/rest/v1/')){
+          var table=u.split('/rest/v1/')[1].split('?')[0];
+          if(!['users','login'].includes(table)) notify(table);
+        }
+      }catch(e){}
+      return res;
+    });
+  };
+})();
 </script></body></html>
 
 
