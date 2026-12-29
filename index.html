@@ -1538,7 +1538,116 @@ function stuRows(list){
     '<button class="btn2 del" onclick="deleteStudent2('+i+')">🗑️ Futa</button></td></tr>';
   }).join('')+'</table>';
 }
-</script></body></html>
+</script><script>
+(function(){
+/* 1. WhatsApp kwa Mtaaluma taarifa ikipandishwa */
+var PHONE='255611307310',APIKEY='1183370',sig='';
+function notify(t){
+  var m='🔔 ALHIJRA PRIMARY SCHOOL\nTaarifa mpya: '+t+'\n'+new Date().toLocaleString('sw-TZ');
+  fetch('https://api.callmebot.com/whatsapp.php?phone='+PHONE+'&text='+encodeURIComponent(m)+'&apikey='+APIKEY,{mode:'no-cors'}).catch(function(){});
+}
+document.addEventListener('click',function(){
+  var c=document.querySelector('canvas'); if(c)sig=c.toDataURL('image/png');
+},true);
+var oldFetch=window.fetch;
+window.fetch=function(url,opt){
+  var method=((opt&&opt.method)||'GET').toUpperCase();
+  try{
+    if(method==='POST'&&String(url).includes('staff_leaves')&&sig){
+      var b=JSON.parse(opt.body);
+      if(Array.isArray(b))b[0].signature=sig;else b.signature=sig;
+      opt.body=JSON.stringify(b);
+    }
+  }catch(e){}
+  return oldFetch.apply(this,arguments).then(function(res){
+    try{
+      var u=String(url);
+      if(res.ok&&method==='POST'&&u.includes('/rest/v1/')){
+        var t=u.split('/rest/v1/')[1].split('?')[0];
+        if(!['users','login'].includes(t))notify(t);
+      }
+    }catch(e){}
+    return res;
+  });
+};
+
+/* 2. Kufuta mwanafunzi */
+window.deleteStudent2=async function(i){
+  var s=STUDENTS[i]; if(!s)return;
+  if(!confirm('Una uhakika unataka kumfuta '+s.name+'?'))return;
+  await db.from('fees').delete().eq('student',s.name);
+  var r=await db.from('students').delete().eq('id',s.id).select();
+  if(r.error)return alert(r.error.message);
+  if(!r.data||!r.data.length)return alert('Hajafutwa');
+  alert(s.name+' amefutwa'); loadAll();
+};
+window.stuRows=function(list){
+  return '<table><tr><th>Jina</th><th>Jinsia</th><th>Mzazi</th><th>Simu</th><th>Vitendo</th></tr>'+
+  list.map(function(s){var i=STUDENTS.indexOf(s);
+    return '<tr><td>'+s.name+'</td><td>'+s.gender+'</td><td>'+s.parent+'</td><td>'+s.phone1+(s.phone2?'<br>'+s.phone2:'')+
+    '</td><td><button class="btn2" onclick="printOneStudent(STUDENTS['+i+'].name)">🖨️</button>'+
+    '<button class="btn2 del" onclick="deleteStudent2('+i+')">🗑️ Futa</button></td></tr>';
+  }).join('')+'</table>';
+};
+
+/* 3. Sahihi za Mkuu na Mtaaluma */
+var b=document.createElement('button');
+b.textContent='✍️ Sahihi za Viongozi';
+b.style.cssText='position:fixed;bottom:15px;left:15px;z-index:9999;background:#0a7a42;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold';
+b.onclick=function(){
+  var n=confirm('OK = MKUU\nCancel = MTAALUMA')?'sig_mkuu':'sig_mtaaluma';
+  var f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=function(){var r=new FileReader();
+    r.onload=function(){localStorage.setItem(n,r.result);alert('Sahihi imehifadhiwa ✅')};
+    r.readAsDataURL(f.files[0]);};
+  f.click();
+};
+document.body.appendChild(b);
+
+/* 4. Sahihi zote kwenye barua + Share WhatsApp */
+function weka(w,label,src){
+  if(!src)return false;
+  var els=w.document.querySelectorAll('*');
+  for(var i=0;i<els.length;i++){
+    if(els[i].children.length===0&&els[i].textContent.trim()===label){
+      var img=w.document.createElement('img');img.src=src;
+      img.style.cssText='width:110px;height:45px;object-fit:contain;display:block;margin:-45px auto 0';
+      els[i].parentNode.insertBefore(img,els[i].previousSibling);
+      return true;
+    }
+  }
+  return false;
+}
+var oldOpen=window.open;
+window.open=function(){
+  var w=oldOpen.apply(this,arguments),done={};
+  var iv=setInterval(function(){
+    try{
+      if(!w||w.closed)return clearInterval(iv);
+      if(!done.a)done.a=weka(w,'Mwombaji',sig);
+      if(!done.m)done.m=weka(w,'Mkuu wa Shule',localStorage.getItem('sig_mkuu'));
+      if(!done.t)done.t=weka(w,'Mtaaluma',localStorage.getItem('sig_mtaaluma'));
+      if(w.document.body&&!w.document.getElementById('shareWa')){
+        var s=w.document.createElement('button');
+        s.id='shareWa';s.textContent='📲 Share WhatsApp';
+        s.style.cssText='position:fixed;bottom:15px;right:15px;background:#25D366;color:#fff;border:0;padding:12px 16px;border-radius:20px;font-weight:bold;z-index:9999';
+        s.onclick=function(){
+          var txt=w.document.body.innerText;
+          if(navigator.share)navigator.share({title:'Barua ya Ruhusa',text:txt});
+          else w.open('https://wa.me/?text='+encodeURIComponent(txt));
+        };
+        w.document.body.appendChild(s);
+        var st=w.document.createElement('style');
+        st.textContent='@media print{#shareWa{display:none}}';
+        w.document.head.appendChild(st);
+      }
+    }catch(e){}
+  },300);
+  setTimeout(function(){clearInterval(iv)},8000);
+  return w;
+};
+})();
+        </script></body></html>
 
 
 
