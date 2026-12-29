@@ -1647,7 +1647,42 @@ window.open=function(){
   return w;
 };
 })();
-        </script></body></html>
+        </script><script>
+(function(){
+var role=(localStorage.getItem('role')||'').toLowerCase();
+if(!role){role=(prompt('Andika: mkuu / mtaaluma / mwalimu')||'').toLowerCase();localStorage.setItem('role',role);}
+
+if(role==='mkuu')document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.includes('TUMA RUHUSA')){
+    var p=b.closest('form')||b.parentElement.parentElement;
+    if(p)p.style.display='none';
+  }
+});
+
+function pick(l,keys){for(var i=0;i<keys.length;i++)if(l[keys[i]])return l[keys[i]];return '-';}
+
+window.printLeave=function(l){
+  var ok=l.mkuu_approved&&l.mtaaluma_approved;
+  function sigBox(title,img,done){
+    return '<div style="flex:1;text-align:center">'+
+    (img?'<img src="'+img+'" style="width:130px;height:55px;object-fit:contain">':'<div style="height:55px;color:#c90;font-weight:bold;padding-top:20px">INASUBIRI ⏳</div>')+
+    '<div style="border-top:2px solid #000;margin:0 10px;padding-top:6px"><b>'+title+'</b><br>'+(done?'✅ Amepitisha':'⏳ Bado')+'</div></div>';
+  }
+  var w=window.open('','_blank');
+  w.document.write('<html><head><title>Barua ya Ruhusa</title><style>body{font-family:Arial;padding:40px}td{padding:8px;border-bottom:1px solid #ddd}@media print{button{display:none}}</style></head><body>'+
+  (ok?'<div style="float:right;border:3px solid green;color:green;padding:8px 14px;font-weight:bold;transform:rotate(-8deg)">IMEPITISHWA ✅</div>':'<div style="float:right;border:3px solid orange;color:orange;padding:8px 14px;font-weight:bold;transform:rotate(-8deg)">INASUBIRI ⏳</div>')+
+  '<h2 style="text-align:center;margin:0">ALHIJRA PRIMARY SCHOOL</h2>'+
+  '<h3 style="text-align:center;text-decoration:underline">BARUA YA KUOMBA RUHUSA</h3>'+
+  '<table style="width:100%;border-collapse:collapse;margin-top:25px">'+
+  '<tr><td><b>Jina la Mwalimu</b></td><td>'+pick(l,['name','teacher','jina','staff_name','full_name'])+'</td></tr>'+
+  '<tr><td><b>Sababu ya Ruhusa</b></td><td>'+pick(l,['reason','sababu','purpose'])+'</td></tr>'+
+  '<tr><td><b>Tarehe ya Kuanza</b></td><td>'+pick(l,['start_date','from_date','tarehe_kuanza','date_from'])+'</td></tr>'+
+  '<tr><td><b>Tarehe ya Kurudi</b></td><td>'+pick(l,['end_date','to_date','tarehe_kurudi','date_to','return_date'])+'</td></tr>'+
+  '<tr><td><b>Idadi ya Siku</b></td><td>'+pick(l,['days','siku','duration'])+'</td></tr></table>'+
+  '<div style="display:flex;gap:10px;margin-top:70px">'+
+  sigBox('1. Mwombaji',l.signature,true)+
+  sigBox('2. Mtaaluma',l.mtaaluma_signature,l.mtaaluma_approved)+
+  sigBox('3. Mkuu wa Shule',l.mkuu_signature,l.mkuu_approved</body></html>
 
 
 
