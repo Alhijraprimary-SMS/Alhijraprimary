@@ -2254,6 +2254,73 @@ var old=get('matokeo');if(old.length)showReport(old[0]);
   for(var i=0;i<a.length-1;i++)a[i].remove();
  });
 })();
+  </script><script>
+(function(){
+document.querySelectorAll('.nav').forEach(function(b){
+ if(b.textContent.includes('Staff Management'))
+  b.textContent='👥 Staff & Non Staff Service';
+});
+var staffPage=document.getElementById('staff');
+var tabs=document.createElement('div');
+tabs.style.cssText='display:flex;gap:8px;margin-bottom:14px';
+tabs.innerHTML='<button style="flex:1;padding:14px;border:0;border-radius:12px;background:#1565d8;color:#fff;font-weight:bold">👥 Taarifa za Staff</button>'
++'<button id="openPerm" style="flex:1;padding:14px;border:0;border-radius:12px;background:#e2ecfc;color:#0b2a5b;font-weight:bold">📄 Permission</button>';
+staffPage.prepend(tabs);
+
+var p=document.createElement('div');
+p.className='page';p.id='permission';p.style.display='none';
+p.innerHTML='<div style="background:linear-gradient(135deg,#0b2a5b,#1565d8);color:#fff;padding:20px;border-radius:16px;text-align:center">'
++'<div style="font-size:34px">✉️</div><h2 style="color:#fff;margin:6px">OMBI LA RUHUSA</h2><div>ALHIJRA PRIMARY SCHOOL</div></div>'
++'<label>Jina la Mwombaji</label><select id="prName"><option value="">Chagua jina</option></select>'
++'<label>Aina ya Ruhusa</label><select id="prType"><option>Ruhusa ya Kawaida</option><option>Ruhusa ya Ugonjwa</option><option>Ruhusa ya Dharura</option><option>Ruhusa ya Likizo</option></select>'
++'<label>Kuanzia Tarehe</label><input type="date" id="prFrom">'
++'<label>Mpaka Tarehe</label><input type="date" id="prTo">'
++'<label>Sababu</label><textarea id="prReason" rows="3" placeholder="Andika sababu"></textarea>'
++'<button id="prSend" style="width:100%;padding:15px;border:0;border-radius:12px;background:#1565d8;color:#fff;font-weight:bold;margin-top:10px">TUMA OMBI</button>'
++'<h3>Maombi Yaliyotumwa</h3><div id="prRecords">Inapakia...</div>';
+document.querySelector('.main').appendChild(p);
+
+async function loadNames(){
+ var r=await fetch(SB_URL+'/rest/v1/staff?select=full_name&order=full_name',{headers:headers()});
+ var d=await r.json();
+ if(Array.isArray(d))document.getElementById('prName').innerHTML='<option value="">Chagua jina</option>'
+ +d.map(function(x){return '<option>'+esc(x.full_name)+'</option>'}).join('');
+}
+async function loadRecords(){
+ var r=await fetch(SB_URL+'/rest/v1/staff_leaves?select=*&order=created_at.desc',{headers:headers()});
+ var d=await r.json(),box=document.getElementById('prRecords');
+ if(!Array.isArray(d)){box.textContent='Jedwali la staff_leaves halijapatikana Supabase.';return;}
+ box.innerHTML=d.map(function(x){
+  return '<div style="border:1px solid #bcd0ee;border-radius:12px;padding:12px;margin:8px 0"><b>'
+  +esc(x.name)+'</b> - '+esc(x.type)+'<br>'+x.date_from+' mpaka '+x.date_to+'<br>'
+  +esc(x.reason)+'<br><b>'+esc(x.status||'Inasubiri')+'</b><br>'
+  +'<button onclick="prStatus(\''+x.id+'\',\'Imekubaliwa\')">✅ Kubali</button> '
+  +'<button onclick="prStatus(\''+x.id+'\',\'Imekataliwa\')">❌ Kataa</button></div>';
+ }).join('')||'Hakuna ombi bado.';
+}
+window.prStatus=async function(id,s){
+ await fetch(SB_URL+'/rest/v1/staff_leaves?id=eq.'+id,
+ {method:'PATCH',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify({status:s})});
+ loadRecords();
+};
+document.getElementById('openPerm').onclick=function(){
+ document.querySelectorAll('.page').forEach(function(x){x.style.display='none'});
+ document.getElementById('dashboard').style.display='none';
+ p.style.display='block';
+ document.getElementById('pageTitle').textContent='📄 Permission';
+ loadNames();loadRecords();
+};
+document.getElementById('prSend').onclick=async function(){
+ var body={name:prName.value,type:prType.value,date_from:prFrom.value,
+  date_to:prTo.value,reason:prReason.value,status:'Inasubiri'};
+ if(!body.name||!body.date_from||!body.date_to||!body.reason)
+  return alert('Jaza taarifa zote.');
+ var r=await fetch(SB_URL+'/rest/v1/staff_leaves',
+ {method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify(body)});
+ if(r.ok){alert('Ombi limetumwa.');prReason.value='';loadRecords();}
+ else alert('Imeshindikana: '+await r.text());
+};
+})();
   </script>
 </body>
 </html>
