@@ -1682,7 +1682,68 @@ window.printLeave=function(l){
   '<div style="display:flex;gap:10px;margin-top:70px">'+
   sigBox('1. Mwombaji',l.signature,true)+
   sigBox('2. Mtaaluma',l.mtaaluma_signature,l.mtaaluma_approved)+
-  sigBox('3. Mkuu wa Shule',l.mkuu_signature,l.mkuu_approved</body></html>
+      sigBox('3. Mkuu wa Shule',l.mkuu_signature,l.mkuu_approved)+
+  '</div>'+
+  '<button onclick="window.print()" style="width:100%;padding:14px;margin-top:40px;background:#0a7a42;color:#fff;border:0;font-size:16px">🖨️ PRINT</button>'+
+  '</body></html>');
+  w.document.close();
+};
+
+var box=document.createElement('div');
+box.style.cssText='background:#fff;margin:15px;padding:15px;border-radius:10px';
+box.innerHTML='<h3>📩 Barua za Ruhusa</h3><div id="leaveList">Inapakia...</div>';
+document.body.prepend(box);
+
+window.signLeave=async function(id){
+  var upd={};upd[role+'_approved']=true;
+  upd[role+'_signature']=document.getElementById('c_'+id).toDataURL();
+  var r=await db.from('staff_leaves').update(upd).eq('id',id).select().single();
+  if(r.error)return alert(r.error.message);
+  if(r.data.mkuu_approved&&r.data.mtaaluma_approved)
+    await db.from('staff_leaves').update({status:'Imepitishwa'}).eq('id',id);
+  alert('✅ Sahihi imehifadhiwa');location.reload();
+};
+
+db.from('staff_leaves').select('*').order('id',{ascending:false}).then(function(r){
+  if(r.error)return document.getElementById('leaveList').textContent=r.error.message;
+  window.LEAVES=r.data;
+  document.getElementById('leaveList').innerHTML=r.data.map(function(l,i){
+    var ok=l.mkuu_approved&&l.mtaaluma_approved;
+    return '<div style="border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px">'+
+    '<b>'+pick(l,['name','teacher','jina','staff_name'])+'</b> - '+pick(l,['reason','sababu'])+
+    '<br>Mtaaluma: '+(l.mtaaluma_approved?'✅':'⏳')+' | Mkuu: '+(l.mkuu_approved?'✅':'⏳')+
+    ' | <b>'+(ok?'IMEPITISHWA ✅':'INASUBIRI ⏳')+'</b>'+
+    '<button onclick="printLeave(LEAVES['+i+'])" style="width:100%;padding:11px;margin-top:8px">👁️ Fungua / Print Barua</button>'+
+    ((role==='mkuu'||role==='mtaaluma')&&!l[role+'_approved']?
+    '<p>Chora sahihi yako:</p><canvas id="c_'+l.id+'" width="300" height="90" style="border:1px solid #999;width:100%;touch-action:none"></canvas>'+
+    '<button onclick="signLeave('+l.id+')" style="width:100%;padding:12px;margin-top:8px;background:#0a7a42;color:#fff;border:0">✍️ TIA SAHIHI NA PITISHA</button>':'')+
+    '</div>';
+  }).join('')||'Hakuna barua';
+  document.querySelectorAll('#leaveList canvas').forEach(function(c){
+    var x=c.getContext('2d');x.lineWidth=2;var on=false;
+    function pos(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*300/r.width,y:(e.clientY-r.top)*90/r.height}}
+    c.onpointerdown=function(e){on=true;var p=pos(e);x.beginPath();x.moveTo(p.x,p.y)};
+    c.onpointermove=function(e){if(on){var p=pos(e);x.lineTo(p.x,p.y);x.stroke()}};
+    c.onpointerup=function(){on=false};
+  });
+});
+})();
+</script>
+<script>
+(function(){
+  function toa(){
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.textContent && el.textContent.includes('Sahihi za Viongozi')){
+        var s=getComputedStyle(el);
+        if(s.position==='fixed' || el.tagName==='BUTTON') el.remove();
+      }
+    });
+  }
+  toa(); setInterval(toa,500);
+})();
+</script>
+</body>
+</html>
 
 
 
