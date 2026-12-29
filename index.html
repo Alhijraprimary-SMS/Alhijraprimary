@@ -1377,6 +1377,32 @@ function saveSubjectTeachers(){
  const oldShow=window.show;window.show=function(id){if(id==='permission'){openPermission();return;}if(oldShow)oldShow(id);};
  document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('#prRecords [data-action]');if(!b)return;const id=b.dataset.id;if(b.dataset.action==='approve')changeStatus(id,'Imekubaliwa');else if(b.dataset.action==='reject')changeStatus(id,'Imekataliwa');else printRequest(id);});
 })();
+</script><script>
+(function(){
+  var selects=document.querySelectorAll('select');
+  var jinsia=null;
+  selects.forEach(function(s){
+    if(s.textContent.includes('Jinsia')) jinsia=s;
+  });
+  if(!jinsia) return;
+
+  var old=jinsia.nextElementSibling;
+  while(old && old.tagName!=='SELECT') old=old.nextElementSibling;
+  if(!old) return;
+
+  var label=document.createElement('label');
+  label.textContent='Tarehe ya kuzaliwa';
+  label.style.cssText='display:block;font-weight:bold;margin:12px 0 6px;color:#0b2a5b';
+
+  var date=document.createElement('input');
+  date.type='date';
+  date.id=old.id;
+  date.name=old.name;
+  date.className=old.className;
+  date.style.cssText=old.style.cssText;
+
+  old.replaceWith(label,date);
+})();
 </script></body></html>
 
 
