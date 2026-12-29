@@ -1431,6 +1431,61 @@ tr:hover td{background:#f0f6ff}
  var s=document.querySelector('.sidebar,aside,.side');
  if(s)s.style.cssText+='background:linear-gradient(180deg,#ffffff,#eaf2ff)!important;box-shadow:8px 0 30px rgba(11,42,91,.12);border-radius:0 24px 24px 0';
 })();
+</script><style>
+#modernDash{font-family:'Segoe UI',Arial,sans-serif}
+.mdHero{background:linear-gradient(135deg,#071f45,#0b2a5b 55%,#1565d8);color:#fff;border-radius:24px;padding:24px;box-shadow:0 16px 35px rgba(11,42,91,.3);margin-bottom:16px}
+.mdHero h2{color:#fff!important;margin:4px 0;font-size:26px}
+.mdGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.mdCard{background:linear-gradient(145deg,#fff,#eef5ff);border:1px solid #d7e6fb;border-radius:20px;padding:18px;box-shadow:0 12px 28px rgba(11,42,91,.11)}
+.mdCard .ic{font-size:30px}.mdCard b{font-size:28px;color:#0b2a5b;display:block}
+.mdMenu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mdMenu button{padding:18px 10px;border:0;border-radius:18px;background:#fff;color:#0b2a5b;font-weight:bold;font-size:15px;box-shadow:0 10px 24px rgba(11,42,91,.12)}
+.mdMenu button:active{transform:scale(.97)}
+</style>
+<script>
+(function(){
+ var dash=document.getElementById('dashboard');
+ if(!dash)return;
+ var box=document.createElement('div');
+ box.id='modernDash';
+ box.innerHTML=
+ '<div class="mdHero"><div>🎓 ALHIJRA PRIMARY SCHOOL</div>'
+ +'<h2>Karibu Dashboard</h2><div>Mfumo wa Usimamizi wa Shule</div></div>'
+ +'<div class="mdGrid">'
+ +'<div class="mdCard"><span class="ic">🎒</span><b id="mdStudents">-</b>Wanafunzi</div>'
+ +'<div class="mdCard"><span class="ic">👥</span><b id="mdStaff">-</b>Staff</div>'
+ +'<div class="mdCard"><span class="ic">✅</span><b>Mahudhurio</b>Leo</div>'
+ +'<div class="mdCard"><span class="ic">💰</span><b>Ada</b>Malipo</div></div>'
+ +'<div class="mdMenu">'
+ +'<button data-go="Student">🎒 Wanafunzi</button>'
+ +'<button data-go="Staff">👥 Staff & Non Staff</button>'
+ +'<button data-go="Attendance">✅ Mahudhurio</button>'
+ +'<button data-go="Fee">💰 Ada</button>'
+ +'<button data-go="Result">📊 Matokeo</button>'
+ +'<button data-go="Permission">📄 Permission</button></div>';
+ dash.prepend(box);
+
+ box.querySelectorAll('[data-go]').forEach(function(b){
+  b.onclick=function(){
+   var word=b.dataset.go;
+   var nav=[].find.call(document.querySelectorAll('.nav,button'),function(x){
+     return x!==b && x.textContent.toLowerCase().includes(word.toLowerCase());
+   });
+   if(nav)nav.click();
+  };
+ });
+
+ async function count(table,id){
+  try{
+   var r=await fetch(SB_URL+'/rest/v1/'+table+'?select=id',
+     {headers:headers({'Prefer':'count=exact','Range':'0-0'})});
+   var total=(r.headers.get('content-range')||'').split('/')[1];
+   if(total)document.getElementById(id).textContent=total;
+  }catch(e){}
+ }
+ count('students','mdStudents');
+ count('staff','mdStaff');
+})();
 </script></body></html>
 
 
