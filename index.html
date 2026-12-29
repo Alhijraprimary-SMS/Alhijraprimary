@@ -1742,7 +1742,50 @@ db.from('staff_leaves').select('*').order('id',{ascending:false}).then(function(
   toa(); setInterval(toa,500);
 })();
 </script>
-</body>
+<script>
+(function(){
+  function roleNow(){
+    var m=document.body.innerText.toUpperCase().match(/KARIBU,\s*([A-Z ]+)/);
+    var j=m?m[1]:'';
+    if(j.includes('ABASI'))return 'mkuu';
+    if(j.includes('HATIBU'))return 'mtaaluma';
+    return 'mwalimu';
+  }
+  setInterval(function(){
+    var list=document.getElementById('leaveList');
+    if(!list||!window.LEAVES)return;
+    var role=roleNow();
+    Array.from(list.children).forEach(function(item,i){
+      var l=window.LEAVES[i];
+      if(!l)return;
+      var both=l.mkuu_approved&&l.mtaaluma_approved;
+
+      if(role==='mkuu' && !l.mtaaluma_approved){
+        item.style.display='none'; return;
+      }
+      item.style.display='block';
+
+      item.querySelectorAll('button').forEach(function(b){
+        if(b.textContent.includes('Fungua / Print')){
+          b.style.display=(role==='mtaaluma' && both)?'block':'none';
+          b.textContent='🖨️ Print / Share WhatsApp';
+        }
+      });
+
+      var tag=item.querySelector('.hatua');
+      if(!tag){tag=document.createElement('div');tag.className='hatua';
+        tag.style.cssText='margin-top:8px;padding:8px;border-radius:6px;font-weight:bold;text-align:center';
+        item.appendChild(tag);}
+      if(both){tag.textContent='✅ Imekamilika - Mtaaluma anaweza kuprint';
+        tag.style.background='#e6f7ec';tag.style.color='#0a7a42';}
+      else if(l.mtaaluma_approved){tag.textContent='📤 Imetumwa kwa Mkuu, inasubiri sahihi yake';
+        tag.style.background='#fff4e0';tag.style.color='#b26a00';}
+      else{tag.textContent='📩 Inasubiri sahihi ya Mtaaluma';
+        tag.style.background='#eef2ff';tag.style.color='#3347a3';}
+    });
+  },800);
+})();
+          </script></body>
 </html>
 
 
