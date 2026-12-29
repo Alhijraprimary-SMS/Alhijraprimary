@@ -1785,6 +1785,58 @@ db.from('staff_leaves').select('*').order('id',{ascending:false}).then(function(
     });
   },800);
 })();
+          </script><script>
+(function(){
+  function roleNow(){
+    var list=document.getElementById('leaveList');
+    var t=document.body.innerText.toUpperCase();
+    if(list)t=t.replace(list.innerText.toUpperCase(),'');
+    if(t.includes('HATIBU MOHAMED'))return 'mtaaluma';
+    if(t.includes('ABASI MSWAKI')||t.includes('ALHAJI ABASI'))return 'mkuu';
+    return 'mwalimu';
+  }
+  setInterval(function(){
+    var list=document.getElementById('leaveList');
+    if(!list||!window.LEAVES)return;
+    var box=list.parentElement;
+    var role=roleNow();
+
+    var target=null;
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.children.length===0 && el.textContent.trim()==='RUHUSA ZA WAFANYAKAZI' && el.offsetParent!==null)target=el;
+    });
+    if(!target){box.style.display='none';return;}
+    var card=target.closest('div');
+    while(card && card.parentElement && card.offsetWidth<document.body.offsetWidth*0.8)card=card.parentElement;
+    if(card && box.nextElementSibling!==card)card.before(box);
+    box.style.display='block';
+
+    Array.from(list.children).forEach(function(item,i){
+      var l=window.LEAVES[i]; if(!l)return;
+      var both=l.mkuu_approved&&l.mtaaluma_approved;
+      if(role==='mkuu' && !l.mtaaluma_approved){item.style.display='none';return;}
+      item.style.display='block';
+      item.querySelectorAll('button').forEach(function(b){
+        if(b.textContent.includes('Print')){
+          b.style.display=(role==='mtaaluma'&&both)?'block':'none';
+          b.textContent='🖨️ Print / Share WhatsApp';
+        }
+      });
+      if(role!=='mwalimu' && !l[role+'_approved'] && !item.querySelector('canvas')){
+        var d=document.createElement('div');
+        d.innerHTML='<p>Chora sahihi yako ('+(role==='mkuu'?'Mkuu':'Mtaaluma')+'):</p>'+
+        '<canvas id="cc_'+l.id+'" width="300" height="90" style="border:1px solid #999;width:100%;touch-action:none;background:#fff"></canvas>'+
+        '<button onclick="sign2('+l.id+',\''+role+'\')" style="width:100%;padding:12px;margin-top:8px;background:#0a7a42;color:#fff;border:0;border-radius:8px">✍️ TIA SAHIHI NA TUMA</button>';
+        item.appendChild(d);
+        var c=d.querySelector('canvas'),x=c.getContext('2d');x.lineWidth=2;var on=false;
+        function pos(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*300/r.width,y:(e.clientY-r.top)*90/r.height}}
+        c.onpointerdown=function(e){on=true;var p=pos(e);x.beginPath();x.moveTo(p.x,p.y)};
+        c.onpointermove=function(e){if(on){var p=pos(e);x.lineTo(p.x,p.y);x.stroke()}};
+        c.onpointerup=function(){on=false};
+      }
+    });
+  },800);
+})();
           </script></body>
 </html>
 
