@@ -1837,6 +1837,63 @@ db.from('staff_leaves').select('*').order('id',{ascending:false}).then(function(
     });
   },800);
 })();
+          </script><script>
+(function(){
+  var CLASSES=['Chekechea','Darasa la 1','Darasa la 2','Darasa la 3','Darasa la 4','Darasa la 5','Darasa la 6','Darasa la 7'];
+  var box=document.createElement('div');
+  box.id='examBox';
+  box.style.cssText='background:#fff;margin:12px;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none';
+  box.innerHTML='<h3>📚 Mitihani kwa Kila Darasa</h3>'+
+  '<select id="exClass" style="width:100%;padding:12px;margin:6px 0">'+CLASSES.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'+
+  '<input id="exSubject" placeholder="Somo, mfano Hisabati" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'+
+  '<select id="exTerm" style="width:100%;padding:12px;margin:6px 0"><option>Midterm</option><option>Terminal</option><option>Annual</option></select>'+
+  '<input type="file" id="exFile" accept=".pdf,.doc,.docx" style="width:100%;padding:12px;margin:6px 0">'+
+  '<button id="exUp" style="width:100%;padding:14px;background:#0a7a42;color:#fff;border:0;border-radius:8px;font-weight:bold">⬆️ PAKIA MTIHANI</button>'+
+  '<div id="exList" style="margin-top:16px">Inapakia orodha...</div>';
+  document.body.appendChild(box);
+
+  function folder(c){return c.replace(/ /g,'_')}
+  async function loadExams(){
+    var html='';
+    for(var i=0;i<CLASSES.length;i++){
+      var c=CLASSES[i];
+      var r=await db.storage.from('exams').list(folder(c),{limit:100,sortBy:{column:'created_at',order:'desc'}});
+      html+='<h4 style="margin:14px 0 6px">'+c+'</h4>';
+      if(!r.data||!r.data.length){html+='<p style="color:#888">Hakuna mtihani bado</p>';continue;}
+      r.data.forEach(function(f){
+        var url=db.storage.from('exams').getPublicUrl(folder(c)+'/'+f.name).data.publicUrl;
+        html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #eee;border-radius:8px;margin:6px 0">'+
+        '<span>'+(f.name.endsWith('.pdf')?'📕':'📘')+' '+f.name.replace(/_\d+\./,'.')+'</span>'+
+        '<a href="'+url+'" download style="background:#3347a3;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none">⬇️ Pakua</a></div>';
+      });
+    }
+    document.getElementById('exList').innerHTML=html;
+  }
+  document.getElementById('exUp').onclick=async function(){
+    var file=document.getElementById('exFile').files[0];
+    var subj=document.getElementById('exSubject').value.trim();
+    if(!file||!subj)return alert('Chagua faili na andika somo');
+    if(!/\.(pdf|doc|docx)$/i.test(file.name))return alert('PDF au Word tu');
+    var cls=document.getElementById('exClass').value;
+    var term=document.getElementById('exTerm').value;
+    var ext=file.name.split('.').pop();
+    var path=folder(cls)+'/'+subj.replace(/ /g,'_')+'_'+term+'_'+Date.now()+'.'+ext;
+    this.textContent='Inapakia...';
+    var r=await db.storage.from('exams').upload(path,file);
+    this.textContent='⬆️ PAKIA MTIHANI';
+    if(r.error)return alert(r.error.message);
+    alert('✅ Mtihani umepakiwa '+cls);
+    loadExams();
+  };
+  setInterval(function(){
+    var show=false;
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.children.length===0 && /^(Exams|Mitihani|MITIHANI)$/i.test(el.textContent.trim()) && el.offsetParent!==null)show=true;
+    });
+    if(show && box.style.display==='none'){box.style.display='block';loadExams();}
+    if(!show)box.style.display='none';
+  },800);
+})();
           </script></body>
 </html>
 
